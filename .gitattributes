@@ -1,0 +1,4 @@
+# Some legacy Dart files are stored with CRLF; treat the final CR as EOL.
+*.dart whitespace=cr-at-eol
+
+# Release binaries live outside Git (GitHub Releases).

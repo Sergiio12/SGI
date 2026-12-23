@@ -1,0 +1,126 @@
+name: second_brain
+description: SGI — Sistema de Gestión Integral
+
+publish_to: 'none'
+version: 8.0.2+1798059812
+
+environment:
+  sdk: '>=3.11.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  provider: ^6.1.1
+  uuid: ^4.2.1
+  intl: ^0.20.2
+  path: ^1.9.1
+  path_provider: ^2.1.5
+  file_picker: ^13.4.1
+  flutter_animate: ^4.5.2
+  flutter_slidable: ^4.0.3
+  flutter_local_notifications: ^21.0.0
+  timezone: ^0.11.0
+  flutter_timezone: ^5.1.1
+  fl_chart: ^0.69.2
+  flutter_quill: ^11.6.0
+  local_auth: ^3.0.2
+  cryptography: ^2.7.0
+  flutter_secure_storage: ^10.3.1
+  package_info_plus: ^10.2.2
+  url_launcher: ^6.3.3
+  share_plus: ^13.3.1
+  geolocator: ^12.0.0
+  http: ^1.2.0
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+  cached_network_image: ^3.4.1
+  flutter_cache_manager: ^3.4.1
+  image_picker: ^1.2.4
+  pdf: ^3.12.0
+  excel: ^4.0.6
+  archive: ^3.6.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/app_icon.png
+    - assets/changelog.json
+    - assets/help/
+    - LICENSE
+    - NOTICE
+    - assets/fonts/OFL.txt
+    - docs/PRIVACY_POLICY.md
+    - docs/PRIVACY_POLICY_EN.md
+    - docs/LEGAL_NOTICE.md
+    - docs/EULA_BINARIOS.md
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter.ttf
+        - asset: assets/fonts/Inter-Italic.ttf
+          style: italic
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto.ttf
+        - asset: assets/fonts/Roboto-Italic.ttf
+          style: italic
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito.ttf
+        - asset: assets/fonts/Nunito-Italic.ttf
+          style: italic
+    - family: Lora
+      fonts:
+        - asset: assets/fonts/Lora.ttf
+        - asset: assets/fonts/Lora-Italic.ttf
+          style: italic
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Poppins-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/Poppins-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: assets/fonts/Poppins-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: assets/fonts/Poppins-SemiBoldItalic.ttf
+          weight: 600
+          style: italic
+        - asset: assets/fonts/Poppins-BoldItalic.ttf
+          weight: 700
+          style: italic
+        - asset: assets/fonts/Poppins-ExtraBoldItalic.ttf
+          weight: 800
+          style: italic
+
+flutter_launcher_icons:
+  android: "ic_launcher"
+  ios: true
+  image_path: "assets/app_icon.png"
+  image_path_android: "assets/app_icon_android.png"
+  image_path_ios: "assets/app_icon.png"
+  remove_alpha_ios: true
+  background_color_ios: "#FFFFFF"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/app_icon.png"
+  adaptive_icon_foreground_inset: 14
+  adaptive_icon_monochrome: "assets/app_icon.png"
+  min_sdk_android: 21

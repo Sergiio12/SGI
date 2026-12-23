@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Sergio Asensio Rodriguez
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/Sergiio12/SGI/security/advisories/new
+    about: Report privately; do not open a public issue.
+  - name: Support and documentation
+    url: https://github.com/Sergiio12/SGI/blob/HEAD/SUPPORT.md
+    about: Read the support policy and documentation index first.
+  - name: Troubleshooting and FAQ
+    url: https://github.com/Sergiio12/SGI/blob/HEAD/docs/TROUBLESHOOTING.md
+    about: Recovery, backups, Finance import, notifications and signed channel issues.

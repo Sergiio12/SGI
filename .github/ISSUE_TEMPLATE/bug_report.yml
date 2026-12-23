@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 Sergio Asensio Rodriguez
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+name: Bug report
+description: Report a reproducible problem in SGI
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste personal data** (diary, finances, health, exact location, keys, backups, passphrases) or security vulnerabilities here. Check docs/TROUBLESHOOTING.md first. Use SECURITY.md for vulnerabilities.
+  - type: input
+    id: version
+    attributes:
+      label: SGI version
+      description: Settings → About (version, build and commit if available)
+      placeholder: "8.0.0+1797445137"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      placeholder: "Android 15 / Pixel 8, iOS 18, Windows 11, macOS 15, Linux"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open...
+2. Tap...
+3. See..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized diagnostics
+      description: Remove names, emails, paths, tokens and record content.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have removed personal data and secrets from this report.
+          required: true

@@ -1,0 +1,3529 @@
+{
+  "@@locale": "es",
+  "@@last_modified": "2026-05-19",
+  "appTitle": "SGI",
+  "@appTitle": {
+    "description": "El título de la aplicación"
+  },
+  "navDashboard": "Panel",
+  "navTasks": "Tareas",
+  "navProjects": "Proyectos",
+  "navGoals": "Objetivos",
+  "navNotes": "Notas",
+  "navDiary": "Diario",
+  "task": "Tarea",
+  "tasks": "Tareas",
+  "project": "Proyecto",
+  "projects": "Proyectos",
+  "goal": "Objetivo",
+  "goals": "Objetivos",
+  "note": "Nota",
+  "notes": "Notas",
+  "tag": "Etiqueta",
+  "tags": "Etiquetas",
+  "createTask": "Nueva tarea",
+  "createProject": "Nuevo proyecto",
+  "createGoal": "Nuevo objetivo",
+  "createNote": "Nueva nota",
+  "editTask": "Editar tarea",
+  "editProject": "Editar proyecto",
+  "editGoal": "Editar objetivo",
+  "editNote": "Editar nota",
+  "delete": "Eliminar",
+  "cancel": "Cancelar",
+  "save": "Guardar",
+  "search": "Buscar",
+  "searchTasks": "Buscar tareas...",
+  "filter": "Filtrar",
+  "clearFilters": "Limpiar filtros",
+  "sortBy": "Ordenar por",
+  "generalProgress": "Progreso general",
+  "projectsGlobalProgress": "Tu progreso global",
+  "projectsAll": "Todos",
+  "projectsActiveCount": "Activos",
+  "projectsPausedCount": "En pausa",
+  "projectsCompletedCount": "Completados",
+  "projectsSecondaryTitle": "Tus proyectos",
+  "projectsViewAll": "Ver todos",
+  "projectsShowLess": "Ver menos",
+  "projectsFilterEmpty": "No hay proyectos en este estado",
+  "projectPlanned": "Planificado",
+  "projectTasksLabel": "Tareas",
+  "projectTargetDate": "Fecha objetivo",
+  "projectLinkedGoal": "Objetivo",
+  "allCaughtUp": "No hay tareas pendientes",
+  "allCaughtUpMessage": "Tu lista de tareas está al día.",
+  "statusPending": "Pendiente",
+  "statusInProgress": "En progreso",
+  "statusCompleted": "Completado",
+  "statusCancelled": "Anulada",
+  "priorityLow": "Baja",
+  "priorityMedium": "Media",
+  "priorityHigh": "Alta",
+  "priorityUrgent": "Urgente",
+  "dueDate": "Fecha de vencimiento",
+  "noDueDate": "Sin fecha",
+  "noProject": "Sin proyecto",
+  "overdue": "Vencida",
+  "today": "Hoy",
+  "tomorrow": "Mañana",
+  "thisWeek": "Esta semana",
+  "all": "Todas",
+  "subtasks": "Subtareas",
+  "addSubtask": "Añadir subtarea",
+  "taskCompleted": "Tarea completada",
+  "taskCreated": "Tarea creada",
+  "taskDeleted": "Tarea eliminada",
+  "noteSaved": "Nota guardada",
+  "noteDeleted": "Nota eliminada",
+  "trash": "Papelera",
+  "emptyTrash": "Vaciar papelera",
+  "restore": "Restaurar",
+  "permanentlyDelete": "Eliminar permanentemente",
+  "settings": "Ajustes",
+  "appearance": "Apariencia",
+  "theme": "Tema",
+  "themeLight": "Claro",
+  "themeDark": "Oscuro",
+  "themeSystem": "Sistema",
+  "notifications": "Notificaciones",
+  "about": "Acerca de",
+  "version": "Versión",
+  "totalTasks": "Tareas totales",
+  "completedTasks": "Completadas",
+  "pendingTasks": "Pendientes",
+  "overdueTasks": "Vencidas",
+  "activeProjects": "Proyectos activos",
+  "recentNotes": "Notas recientes",
+  "noData": "Sin datos disponibles",
+  "loading": "Cargando...",
+  "itemCreated": "Creado",
+  "itemUpdated": "Actualizado",
+  "emptyState": "No hay nada aquí aún",
+  "emptyStateDescription": "Empieza creando tu primer elemento",
+  "confirm": "Confirmar",
+  "yes": "Sí",
+  "no": "No",
+  "retry": "Reintentar",
+  "errorOccurred": "Ocurrió un error",
+  "invalidNumber": "Introduce un número válido",
+  "unexpectedError": "Error inesperado",
+  "sortPriority": "Prioridad",
+  "sortDueDate": "Fecha de vencimiento",
+  "sortCreatedAt": "Fecha de creación",
+  "sortTitle": "Título",
+  "sortAlphabetical": "Alfabético",
+  "status": "Estado",
+  "onlyWithDescription": "Con descripción",
+  "onlyWithProject": "Con proyecto",
+  "active": "Activo",
+  "paused": "Pausado",
+  "abandoned": "Abandonado",
+  "allItems": "Todos los elementos",
+  "details": "Detalles",
+  "description": "Descripción",
+  "objective": "Objetivo",
+  "metric": "Métrica",
+  "horizon": "Horizonte",
+  "color": "Color",
+  "emoji": "Emoji",
+  "notebook": "Cuaderno",
+  "content": "Contenido",
+  "attachments": "Archivos adjuntos",
+  "calendar": "Calendario",
+  "dataManagement": "Gestión de datos",
+  "exportData": "Exportar copia",
+  "importData": "Restaurar copia",
+  "clearAllData": "Borrar todos los datos",
+  "noTasks": "Sin tareas",
+  "tagColor": "Color de etiqueta",
+  "tagName": "Nombre de la etiqueta",
+  "noResults": "Sin resultados",
+  "searchInNotes": "Buscar en notas",
+  "searchInProjects": "Buscar en proyectos",
+  "searchInGoals": "Buscar en objetivos",
+  "page": "Página",
+  "quickCapture": "Captura rápida",
+  "statistics": "Estadísticas",
+  "tasksByStatus": "Tareas por estado",
+  "projectsProgress": "Progreso de proyectos",
+  "goalsProgress": "Progreso de objetivos",
+  "productivityTrend": "Tendencia de productividad",
+  "last7Days": "Últimos 7 días",
+  "thisMonth": "Este mes",
+  "widgets": "Widgets de inicio",
+  "goalMonthly": "Mensual",
+  "goalQuarterly": "Trimestral",
+  "goalYearly": "Anual",
+  "goalsFeatured": "Objetivos destacados",
+  "goalsOthers": "Otros objetivos",
+  "goalsMain": "Objetivo principal",
+  "goalsHorizonEmpty": "Aún no hay objetivos en este periodo",
+  "goalsOnTrackTitle": "¡Vamos por buen camino!",
+  "goalsOnTrackBody": "Has completado {completed} de {total} objetivos",
+  "@goalsOnTrackBody": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "allYears": "Todos los años",
+  "allYearsShort": "Todos",
+  "moveToTrashTitle": "Mover a papelera",
+  "moveToTrashContent": "Podrás restaurarlo después desde la papelera.",
+  "sortRecent": "Reciente",
+  "goalAdd": "Añadir",
+  "goalUpdateProgress": "Actualizar progreso",
+  "goalNameHint": "Nombre del objetivo",
+  "goalProgressMetric": "Métrica de progreso",
+  "goalCurrent": "Actual",
+  "goalTarget": "Meta",
+  "goalChooseColor": "Elegir color",
+  "goalLinkedProjects": "Proyectos asociados",
+  "goalNoLinkedProjects": "Sin proyectos asociados",
+  "goalNoTagsAvailable": "No hay etiquetas disponibles. Crea una desde Ajustes.",
+  "goalPaused": "Pausado",
+  "goalAbandoned": "Abandonado",
+  "goalNeedsName": "El objetivo necesita un nombre",
+  "goalNotStarted": "Sin empezar",
+  "goalInProgress": "En progreso",
+  "goalCurrentPeriod": "Periodo actual",
+  "goalPeriodEndsOn": "Termina el {date}",
+  "@goalPeriodEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalExpectedProgress": "Esperado hoy: {percent}%",
+  "@goalExpectedProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "goalBehindSchedule": "Atrasado",
+  "goalOnTrack": "A tiempo",
+  "goalProgressUpdated": "Progreso actualizado",
+  "startDate": "Fecha de inicio",
+  "projectPause": "Pausar",
+  "projectResume": "Reanudar",
+  "projectReopen": "Reabrir",
+  "projectOverdue": "Vencido",
+  "projectDueSoon": "Próximo",
+  "justNow": "ahora",
+  "allNotebooks": "Todos los cuadernos",
+  "listView": "Vista lista",
+  "gridView": "Vista cuadrícula",
+  "emptyNotes": "Sin notas",
+  "emptyNotesSubtitle": "Captura tus ideas, referencias y pensamientos",
+  "titleRequired": "El título es obligatorio",
+  "discardTitle": "¿Descartar cambios?",
+  "discardContent": "Tienes cambios sin guardar. ¿Seguro que quieres salir?",
+  "discard": "Descartar",
+  "notesDeleted": "nota(s) eliminada(s)",
+  "undo": "Deshacer",
+  "selectNotebook": "Seleccionar cuaderno",
+  "moveToNotebook": "Mover a cuaderno",
+  "noTags": "Sin etiquetas",
+  "createNewTag": "Crear nueva etiqueta",
+  "accept": "Aceptar",
+  "searchNotebook": "Buscar cuaderno...",
+  "newNotebook": "Nuevo cuaderno...",
+  "unscheduled": "Sin programar",
+  "heatmap": "Mapa de actividad",
+  "newTaskWithStatus": "Nueva tarea · {status}",
+  "@newTaskWithStatus": {
+    "placeholders": {
+      "status": {
+        "type": "Object"
+      }
+    }
+  },
+  "onboardingContinue": "Continuar",
+  "onboardingStart": "Comenzar",
+  "onboardingAccentColor": "Color de acento",
+  "onboardingChooseLanguage": "Elige tu idioma",
+  "onboardingLanguageDesc": "Selecciona el idioma en el que deseas usar la aplicación.",
+  "onboardingSpanish": "Español",
+  "onboardingEnglish": "English",
+  "loadingReady": "Todo listo",
+  "notificationTaskUpdated": "Tarea actualizada",
+  "notificationProjectCreated": "Proyecto creado: {title}",
+  "@notificationProjectCreated": {
+    "placeholders": {
+      "title": {
+        "type": "Object"
+      }
+    }
+  },
+  "notificationTrashEmptied": "Papelera vaciada",
+  "notificationErrorTaskCreate": "Error al crear tarea",
+  "notificationErrorTaskUpdate": "Error al actualizar tarea",
+  "notificationErrorTaskToggle": "Error al cambiar estado de tarea",
+  "notificationErrorTaskMove": "Error al mover tarea",
+  "notificationErrorTaskDelete": "Error al eliminar tarea",
+  "notificationErrorTaskRestore": "Error al restaurar tarea",
+  "notificationErrorTaskPermanentDelete": "Error al eliminar tarea permanentemente",
+  "weekdayMonday": "Lunes",
+  "weekdayTuesday": "Martes",
+  "weekdayWednesday": "Miércoles",
+  "weekdayThursday": "Jueves",
+  "weekdayFriday": "Viernes",
+  "weekdaySaturday": "Sábado",
+  "weekdaySunday": "Domingo",
+  "greetingMorning": "Buenos días",
+  "greetingAfternoon": "Buenas tardes",
+  "greetingEvening": "Buenas noches",
+  "dailyIntention": "Intención del día",
+  "dailyPlanSaveFailed": "No se pudo guardar este día. Tus cambios siguen aquí; inténtalo de nuevo.",
+  "weeklyCalendar": "Calendario Semanal",
+  "estimatedHours": "Horas estimadas",
+  "actualHours": "Horas reales",
+  "reminderMinutes": "Recordatorio (min)",
+  "titleField": "Título",
+  "estimated": "Estimado",
+  "actual": "Real",
+  "searchAllTypes": "Todos",
+  "searchTypeTask": "Tareas",
+  "searchTypeProject": "Proyectos",
+  "searchTypeNote": "Notas",
+  "searchTypeGoal": "Objetivos",
+  "searchTypeDiary": "Diario",
+  "searchTypeEvent": "Eventos",
+  "searchTypeBook": "Libros",
+  "searchTypeMedia": "TV y Cine",
+  "searchTypeGame": "Juegos",
+  "searchTypeTrip": "Viajes",
+  "searchTypeFinance": "Finanzas",
+  "linkedItems": "Elementos vinculados",
+  "linkedTasks": "Tareas vinculadas",
+  "linkedNotes": "Notas vinculadas",
+  "linkedGoals": "Objetivos vinculados",
+  "linkedProjects": "Proyectos vinculados",
+  "noLinkedItems": "Sin elementos vinculados",
+  "linkToGoal": "Vincular a objetivo",
+  "linkNotes": "Vincular notas",
+  "selectProjects": "Seleccionar proyectos",
+  "unlink": "Desvincular",
+  "settingsSearch": "Buscar en ajustes...",
+  "settingsHeroTagline": "Tu espacio, a tu manera",
+  "settingsNoResults": "Sin resultados",
+  "settingsNoResultsFor": "No se encontraron ajustes para \"{query}\"",
+  "@settingsNoResultsFor": {
+    "placeholders": {
+      "query": {
+        "type": "Object"
+      }
+    }
+  },
+  "settingsData": "Datos",
+  "settingsResetTitle": "Restablecer ajustes",
+  "settingsResetDesc": "Vuelve a la configuración de fábrica",
+  "settingsResetConfirm": "Se borrarán todas las preferencias guardadas. Los datos no se verán afectados.",
+  "settingsResetSuccess": "Ajustes restablecidos",
+  "settingsAboutDesc": "Tu segundo cerebro digital para organizar tareas, proyectos, objetivos y notas.",
+  "settingsAppearanceSubtitle": "Tema, colores y tipografía",
+  "settingsNotificationsSubtitle": "Gestiona tus alertas y recordatorios",
+  "settingsWidgetsSubtitle": "Vista previa del futuro widget de inicio",
+  "settingsDataSubtitle": "Copias, restauración y almacenamiento",
+  "settingsCurrency": "Moneda",
+  "settingsLanguage": "Idioma",
+  "settingsHapticFeedback": "Vibración háptica",
+  "settingsHapticFeedbackSubtitle": "Vibración en las interacciones",
+  "settingsPrivacy": "Privacidad y Seguridad",
+  "settingsCompactMode": "Modo compacto",
+  "settingsCompactModeSubtitle": "Reduce el espaciado para mostrar más contenido",
+  "settingsReduceMotion": "Reducir animaciones",
+  "settingsReduceMotionSubtitle": "Minimiza las transiciones y efectos visuales",
+  "settingsFontSize": "Tamaño de fuente",
+  "settingsFontScaleSmall": "Pequeño",
+  "settingsFontScaleNormal": "Normal",
+  "settingsFontScaleLarge": "Grande",
+  "settingsFontScaleExtraLarge": "Muy grande",
+  "settingsSectionTheme": "TEMA",
+  "settingsSectionAccent": "COLOR DE ACENTO",
+  "settingsSectionLayout": "DISTRIBUCIÓN",
+  "settingsSectionFontScale": "ESCALA DE FUENTE",
+  "settingsSectionPreview": "VISTA PREVIA",
+  "settingsPrivacySecurity": "Privacidad y seguridad",
+  "settingsInfoSupport": "Información y soporte",
+  "settingsLockTimeout": "Tiempo de bloqueo",
+  "settingsLockAfter": "Bloquear después de",
+  "settingsImmediately": "Inmediatamente",
+  "progress": "Progreso",
+  "settingsAbout": "Acerca de",
+  "settingsAboutSubtitle": "Versión, licencias y créditos",
+  "sectionMainMenu": "Menú principal",
+  "sectionPlanning": "Planificación",
+  "dailySummary": "Resumen diario",
+  "dailySummaryTime": "Horario de la notificación",
+  "dailySummaryTimezone": "Zona horaria",
+  "archive": "Archivar",
+  "diary": "Diario",
+  "diaryNewEntry": "Nueva entrada",
+  "diaryEditEntry": "Editar entrada",
+  "diaryViewYear": "Año",
+  "diaryViewMonth": "Mes",
+  "diaryViewWeek": "Semana",
+  "diaryWriteHere": "Escribe aquí tus pensamientos...",
+  "diaryEntryDeleted": "Entrada eliminada",
+  "diaryEntrySaved": "Entrada guardada",
+  "diaryDeleteConfirm": "¿Eliminar esta entrada?",
+  "diaryDeleteConfirmMsg": "Esta acción no se puede deshacer.",
+  "diaryUnsavedTitle": "Descartar cambios",
+  "diaryUnsavedMsg": "Tienes cambios sin guardar. ¿Seguro que quieres salir?",
+  "diaryKeepEditing": "Seguir editando",
+  "diarySaveAndExit": "Guardar y salir",
+  "diaryDiscard": "Descartar",
+  "diarySaved": "Guardado",
+  "diaryUnsaved": "Sin guardar",
+  "diaryHowFeel": "¿Cómo te sientes?",
+  "diaryRating": "Valoración",
+  "diaryWords": "{count} palabras",
+  "@diaryWords": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "diaryCharacters": "{count} caracteres",
+  "@diaryCharacters": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "diarySearchHint": "Buscar en entradas...",
+  "diaryEmptySubtitle": "Escribe tus pensamientos, ideas y recuerdos",
+  "diaryTitleHint": "Título...",
+  "diaryDeleteEntryTitle": "Eliminar entrada",
+  "diaryAllTags": "Todas las etiquetas",
+  "diaryPinned": "Fijados",
+  "diaryWordGoalSet": "Establecer meta diaria",
+  "diaryWordGoalHint": "Meta de palabras por día",
+  "diaryAddImage": "Añadir imagen",
+  "diaryRemoveImage": "Eliminar imagen",
+  "diaryExportPDF": "Exportar como PDF",
+  "diaryExportMarkdown": "Exportar como Markdown",
+  "diaryExportJSON": "Exportar como JSON",
+  "diaryExportSuccess": "Exportación completada",
+  "diaryExportError": "Error al exportar",
+  "diaryTemplates": "Plantillas",
+  "diaryTemplateFree": "Escritura libre",
+  "diaryTemplateGratitude": "Diario de gratitud",
+  "diaryTemplateReflection": "Reflexión diaria",
+  "diaryTemplateDream": "Diario de sueños",
+  "diaryTemplateMeeting": "Notas de reunión",
+  "diaryTemplateFreeHint": "Escribe lo que tengas en mente...",
+  "diaryTemplateGratitudeHint": "¿Por qué estás agradecido hoy?",
+  "diaryTemplateReflectionHint": "¿Qué salió bien? ¿Qué puedo mejorar?",
+  "diaryTemplateDreamHint": "Describe tu sueño...",
+  "diaryTemplateMeetingHint": "Tema de la reunión, asistentes, acuerdos...",
+  "diaryTemplateMood": "Registro de estado de ánimo",
+  "diaryTemplateMoodHint": "¿Cómo te sientes hoy y por qué?",
+  "diaryTemplateIdea": "Captura de ideas",
+  "diaryTemplateIdeaHint": "Una nueva idea, proyecto o inspiración",
+  "diaryTemplateWeek": "Revisión semanal",
+  "diaryTemplateWeekHint": "Reflexiona sobre tu semana y planifica la siguiente",
+  "diaryTemplateGratitudeBody": "## Hoy estoy agradecido por…\n\n1.  \n2.  \n3.  \n\n## ¿Qué hizo especial este día?\n\n \n\n## ¿A quién podría agradecer hoy?\n\n \n\n## ¿Qué momento me sacó una sonrisa?\n\n \n",
+  "diaryTemplateReflectionBody": "## ¿Qué salió bien hoy?\n\n-  \n-  \n-  \n\n## ¿Qué puedo mejorar?\n\n-  \n-  \n\n## ¿Qué aprendí hoy?\n\n \n\n## Mis 3 prioridades para mañana\n\n1.  \n2.  \n3.  \n",
+  "diaryTemplateDreamBody": "## ¿Qué soñé?\n\n \n\n## ¿Qué emociones sentí en el sueño?\n\n \n\n## ¿Había personas conocidas? ¿Quiénes?\n\n \n\n## ¿Cómo me sentí al despertar?\n\n \n\n## Posible interpretación o relación con mi vida\n\n \n",
+  "diaryTemplateMeetingBody": "## Información general\n\n**Tema:**  \n\n**Fecha:**  \n\n**Asistentes:**  \n\n## Puntos tratados\n\n1.  \n2.  \n3.  \n\n## Acuerdos y decisiones\n\n-  \n-  \n\n## Próximos pasos\n\n- [ ]  \n- [ ]  \n- [ ]  \n\n## Notas adicionales\n\n \n",
+  "diaryTemplateMoodBody": "## ¿Cómo me siento hoy?\n\n \n\n## ¿Por qué me siento así?\n\n \n\n## ¿Qué puedo hacer para mejorar mi estado de ánimo?\n\n \n\n## Algo positivo que me haya pasado hoy\n\n \n",
+  "diaryTemplateIdeaBody": "## ¿Cuál es la idea?\n\n \n\n## ¿Por qué es importante?\n\n \n\n## ¿Qué recursos necesito?\n\n \n\n## Primeros pasos para hacerla realidad\n\n1.  \n2.  \n3.  \n\n## ¿Quién más podría estar involucrado?\n\n \n",
+  "diaryTemplateWeekBody": "## Resumen de la semana\n\n**Tres cosas que logré:**\n1.  \n2.  \n3.  \n\n**El mejor momento de la semana:**  \n\n**El mayor desafío:**  \n\n**Lo que aprendí esta semana:**  \n\n**Algo que me gustaría mejorar la próxima semana:**  \n\n**Mis intenciones para la próxima semana:**\n-  \n-  \n-  \n",
+  "diaryPromptMorning": "¿Cuál es tu intención para hoy?",
+  "diaryTapToCreate": "Toca para crear entrada",
+  "diaryNoEntriesDay": "Sin entradas este día",
+  "diaryEntrySingular": "entrada",
+  "diaryEntryPlural": "entradas",
+  "navFinance": "Finanzas",
+  "financeTitle": "Finanzas",
+  "financeReportTitle": "Informe financiero",
+  "financeIncome": "Ingresos",
+  "financeExpense": "Gastos",
+  "financeNewTransaction": "Nueva transacción",
+  "financeEditTransaction": "Editar transacción",
+  "financeTransactionDetails": "Detalle de la transacción",
+  "financeAmount": "Monto",
+  "financeDescription": "Descripción",
+  "financeCategory": "Categoría",
+  "financeDate": "Fecha",
+  "financeNotes": "Notas",
+  "financeAdd": "Agregar",
+  "financeUpdate": "Actualizar",
+  "financeNoTransactions": "Sin transacciones",
+  "financeDaily": "Día",
+  "financeMonthly": "Mes",
+  "financeYearly": "Año",
+  "financeExpensesByCategory": "Gastos por categoría",
+  "financeTransactions": "Transacciones",
+  "financeEvolution": "Evolución mensual",
+  "financeSeeAll": "Ver todas",
+  "financeConfigure": "Configurar",
+  "navTrips": "Viajes",
+  "trip": "Viaje",
+  "trips": "Viajes",
+  "createTrip": "Nuevo viaje",
+  "editTrip": "Editar viaje",
+  "tripDestination": "Destino",
+  "tripStartDate": "Fecha de inicio",
+  "tripEndDate": "Fecha de fin",
+  "tripCompanion": "Acompañante",
+  "tripRating": "Valoración",
+  "tripNotes": "Notas",
+  "tripUpcoming": "Próximos viajes",
+  "tripHistory": "Historial",
+  "tripNoUpcoming": "No hay viajes planeados",
+  "tripNoHistory": "No hay viajes pasados",
+  "tripStatusPending": "Pendiente",
+  "tripStatusInProgress": "En curso",
+  "tripStatusCompleted": "Completado",
+  "tripStatusCancelled": "Cancelado",
+  "tripPhotos": "Fotos del lugar",
+  "tripDeleteConfirm": "¿Eliminar este viaje?",
+  "tripDeleteConfirmMsg": "Esta acción no se puede deshacer.",
+  "tripDeleted": "Viaje eliminado",
+  "tripOpenInMaps": "Abrir en Google Maps",
+  "tripUseCurrentLocation": "Usar ubicación actual",
+  "tripsLocationWarningTitle": "Ubicación apagada",
+  "tripsLocationWarningBody": "Activa la ubicación del dispositivo y concede el permiso a SGI. La sección de viajes podría no funcionar correctamente.",
+  "financeSearchHint": "Buscar transacciones...",
+  "financeAll": "Todo",
+  "financeNoResults": "Sin resultados",
+  "financeNoResultsMsg": "Prueba con otros filtros o limpia la búsqueda",
+  "financeDeleted": "Transacción eliminada",
+  "financeUndo": "Deshacer",
+  "financeExport": "Exportar",
+  "financeExportSuccess": "Archivo listo para compartir",
+  "financeExportError": "No se pudo exportar el archivo",
+  "financeAnalysis": "Análisis de gastos",
+  "financeAnalysisFor": "Gastos de {category}",
+  "@financeAnalysisFor": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "financeAnalysisTotal": "Total gastado",
+  "financeAnalysisEmpty": "Sin gastos en este periodo",
+  "financeAnalyze": "Analizar",
+  "financeMonthlyBudget": "Presupuesto mensual",
+  "financePlannedIncome": "Ingreso planeado",
+  "financePlannedExpenses": "Gasto planeado",
+  "financeTapToSetBudget": "Toca para establecer tu presupuesto",
+  "financeCategoryLimits": "Límites por categoría",
+  "financeCategoryLimitsHint": "Opcional. El gasto que supera un límite se resalta.",
+  "financeLimit": "Límite",
+  "financeOverLimit": "Límite superado",
+  "financeSaveBudget": "Guardar presupuesto",
+  "financeManageCategories": "Gestionar categorías",
+  "financeEditCategory": "Editar categoría",
+  "financeCategoryName": "Nombre de la categoría",
+  "financeAddCategory": "Añadir categoría",
+  "financeSaveChanges": "Guardar cambios",
+  "financeDeleteCategoryTitle": "Eliminar categoría",
+  "financeDeleteCategoryMsg": "Se eliminará la categoría \"{name}\" de forma permanente.",
+  "@financeDeleteCategoryMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "financeCategoryNameEmpty": "El nombre no puede estar vacío",
+  "financeCategoryExists": "Ya existe una categoría con ese nombre",
+  "financeRecurring": "Recurrentes",
+  "financeRecurringTransactions": "Transacciones recurrentes",
+  "financeNewRecurring": "Nueva transacción recurrente",
+  "financeEditRecurring": "Editar transacción recurrente",
+  "financeFrequency": "Frecuencia",
+  "financeFreqDaily": "Diaria",
+  "financeFreqWeekly": "Semanal",
+  "financeFreqMonthly": "Mensual",
+  "financeFreqYearly": "Anual",
+  "financeRepeatEvery": "Repetir cada",
+  "financePeriodDays": "días",
+  "financePeriodWeeks": "semanas",
+  "financePeriodMonths": "meses",
+  "financePeriodYears": "años",
+  "financeEndDate": "Fecha de fin",
+  "financeNoEndDate": "Sin fecha de fin",
+  "financeNext": "Próxima",
+  "financeNoRecurring": "Sin transacciones recurrentes",
+  "financeNoRecurringMsg": "Crea plantillas para gastos que se repiten (alquiler, suscripciones...)",
+  "financeRecurringSaved": "Transacción recurrente guardada",
+  "financeRecurringDeleted": "Transacción recurrente eliminada",
+  "financePause": "Pausar",
+  "financeResume": "Reanudar",
+  "financeTypeExpense": "Gasto",
+  "financeTypeIncome": "Ingreso",
+  "financeSelectCategory": "Selecciona una categoría",
+  "financeNotesOptional": "Notas (opcional)",
+  "financeInvalidAmount": "Introduce un importe válido",
+  "financeClearFilters": "Limpiar filtros",
+  "financeStartDate": "Fecha inicio",
+  "newEvent": "Nuevo evento",
+  "editEvent": "Editar evento",
+  "events": "Eventos",
+  "holidays": "Festivos",
+  "noActivities": "Día sin actividades",
+  "longPressToAdd": "Mantén presionado un día para agregar",
+  "whatToCreate": "¿Qué quieres crear?",
+  "favoritesOnly": "Solo favoritos",
+  "eventSearchHint": "Buscar eventos...",
+  "filterEvents": "Filtrar eventos",
+  "agendaList": "Agenda",
+  "upcomingEvents": "Próximos eventos",
+  "noUpcomingEvents": "No hay eventos próximos",
+  "eventDuplicated": "Evento duplicado",
+  "openLink": "Abrir enlace",
+  "calendarChangeView": "Cambiar vista",
+  "recurrenceCountInvalid": "Indica un número de repeticiones válido",
+  "recurrenceEndDateRequired": "Elige una fecha final",
+  "recurrenceEndDateInvalid": "La fecha final debe ser posterior al inicio",
+  "edit": "Editar",
+  "author": "Autor",
+  "bookTitle": "Título",
+  "bookPageCount": "Número de páginas",
+  "bookCurrentPage": "Página actual",
+  "seasonCount": "Temporadas",
+  "episodeCount": "Episodios",
+  "tripDateRangeInvalid": "La fecha de fin no puede ser anterior a la de inicio",
+  "eventEndBeforeStart": "El final no puede ser anterior al inicio",
+  "categories": "Categorías",
+  "unknownAuthor": "Desconocido",
+  "movie": "Película",
+  "series": "Serie",
+  "synopsis": "Sinopsis",
+  "score": "Puntuación",
+  "genres": "Géneros",
+  "mediaStatusWatching": "Viendo",
+  "mediaStatusCompleted": "Completada",
+  "mediaStatusPlanned": "Planeada",
+  "mediaStatusDropped": "Abandonada",
+  "gameStatusPlaying": "Jugando",
+  "gameStatusCompleted": "Completado",
+  "gameStatusPlanned": "Lista de deseos",
+  "gameStatusDropped": "Abandonado",
+  "gamePlatforms": "Plataformas",
+  "gamePlatformRequired": "Elige al menos una plataforma",
+  "game": "Videojuego",
+  "bookStatusReading": "Leyendo",
+  "bookStatusCompleted": "Completado",
+  "bookStatusDropped": "Abandonado",
+  "noContent": "Sin contenido",
+  "emptyMediaSubtitle": "Añade películas y series para empezar",
+  "emptyGamesSubtitle": "Añade videojuegos para empezar",
+  "emptyBooksSubtitle": "Añade libros para empezar",
+  "wantToRead": "Quiero leer",
+  "statusPaused": "En pausa",
+  "myNotes": "Mis notas",
+  "myRating": "Mi valoración",
+  "notRated": "Sin valorar",
+  "readingProgress": "Progreso de lectura",
+  "searchMediaHint": "Buscar películas y series...",
+  "searchNotificationsHint": "Buscar avisos...",
+  "searchGamesHint": "Busca tus videojuegos...",
+  "personalRating": "Valoración personal",
+  "yourImpressions": "Tus impresiones...",
+  "searchMediaEmpty": "Busca tu película o serie",
+  "searchGamesEmpty": "Busca un videojuego",
+  "editBook": "Editar libro",
+  "searchOpenLibrary": "Buscar libros o autores...",
+  "loadMoreResults": "Cargar más resultados",
+  "searchBookEmpty": "Busca tu libro",
+  "bookSearchFailed": "No se pudo conectar con Open Library. Comprueba tu conexión o añade el libro manualmente.",
+  "mediaSearchFailed": "No se pudo conectar con el catálogo. Comprueba tu conexión o añade el título manualmente.",
+  "gamesSearchFailed": "No se pudo conectar con el catálogo. Comprueba tu conexión o añade el título manualmente.",
+  "catalogManualEntry": "Añadir manualmente",
+  "catalogManualEntryHint": "Escribe el título arriba y pulsa «Añadir manualmente». Podrás completar el resto después.",
+  "pinnedNotes": "Ancladas",
+  "metricsTasksSubtitle": "Vistas clave para tus tareas",
+  "metricsProjectsSubtitle": "Visión completa de tus proyectos",
+  "metricsGoalsSubtitle": "Rendimiento y progreso de tus objetivos",
+  "metricsNotesSubtitle": "Resumen rápido de tus notas y cuadernos",
+  "untitled": "Sin título",
+  "clearDay": "Día despejado",
+  "noTasksForDate": "No tienes tareas programadas para esta fecha.",
+  "dueThisDay": "Vencen este día",
+  "reflection": "Reflexión",
+  "navMedia": "TV y Cine",
+  "navGames": "Videojuegos",
+  "navBooks": "Libros",
+  "helpTitle": "Ayuda",
+  "helpQuickCapture": "Crea tareas, notas, proyectos y más desde cualquier pantalla con el botón +.",
+  "quickCaptureHint": "¿Qué tienes en mente?",
+  "quickCaptureSyntax": "Escríbelo natural: «Llamar al gestor mañana a las 18:30 #trabajo !alta @lanzamiento»",
+  "quickCaptureMenuHint": "Captura en una línea o elige dónde va.",
+  "appearanceThemeLightSubtitle": "Fondo claro, texto oscuro",
+  "appearanceThemeDarkSubtitle": "Fondo oscuro, texto claro",
+  "appearanceThemeSystemSubtitle": "Sigue la configuración del dispositivo",
+  "appearanceDynamicColor": "Color del sistema",
+  "appearanceDynamicColorSubtitle": "Genera una paleta Material 3 desde tu color de acento",
+  "appearanceAccentNote": "Los acentos se mantienen en ambos modos",
+  "settingsSectionEffects": "EFECTOS",
+  "appearanceCornerRadius": "Radio de esquinas",
+  "appearanceCornerRadiusSubtitle": "Redondeo de tarjetas, campos y botones",
+  "appearanceAnimationSpeed": "Velocidad de animación",
+  "appearanceAnimationSpeedSubtitle": "Los valores altos animan más rápido",
+  "appearanceOledBlack": "Negro puro (OLED)",
+  "appearanceOledBlackSubtitle": "Fondo negro puro para ahorrar batería",
+  "appearanceReduceTransparency": "Reducir transparencias",
+  "appearanceReduceTransparencySubtitle": "Sustituye las superficies difusas por colores sólidos",
+  "clearSearch": "Limpiar búsqueda",
+  "intentionHint": "¿Qué es lo más importante que quieres lograr hoy?",
+  "cancelledTasks": "Anuladas",
+  "startTime": "Inicio",
+  "endTime": "Fin",
+  "metricsTasksTitle": "Métricas de Tareas",
+  "metricsProjectsTitle": "Métricas de Proyectos",
+  "metricsGoalsTitle": "Métricas de Objetivos",
+  "metricsNotesTitle": "Métricas de Notas",
+  "total": "Total",
+  "overallProgress": "Progreso general",
+  "focusTasks": "Tareas de foco",
+  "nothingUrgent": "Nada urgente",
+  "noFocusTasksMsg": "No hay tareas destacadas para enfocarte ahora.",
+  "withOverdueTasks": "Con tareas vencidas",
+  "upcomingDeadlines": "Próximos plazos",
+  "noUpcomingDeadlines": "Sin fechas próximas",
+  "noUpcomingDeadlinesMsg": "No hay proyectos con fecha límite próxima.",
+  "average": "Promedio",
+  "mostAdvancedGoals": "Objetivos más avanzados",
+  "noActiveGoals": "Sin objetivos activos",
+  "noActiveGoalsMsg": "Crea tus primeros objetivos para ver más métricas.",
+  "topNotebooks": "Cuadernos principales",
+  "noNotebooks": "Sin cuadernos",
+  "noNotebooksMsg": "Crea notas para empezar a organizar tus ideas.",
+  "activeNotebook": "Cuaderno activo",
+  "booksSubtitle": "Tu biblioteca personal",
+  "addMediaItem": "Añadir película o serie",
+  "addGameItem": "Añadir videojuego",
+  "addBookItem": "Añadir libro",
+  "labelWithCount": "{label} ({count})",
+  "@labelWithCount": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteConfirmTitle": "¿Eliminar \"{name}\"?",
+  "@deleteConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsCount": "{count} resultados",
+  "@resultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "changelogSubtitle": "Descubre las últimas mejoras y funciones añadidas en esta actualización.",
+  "changelogGotIt": "¡Entendido!",
+  "changelogFullNotes": "Ver notas técnicas completas",
+  "changelogTechnicalTitle": "Notas técnicas completas",
+  "changelogSectionFeatures": "Nuevas funciones",
+  "changelogSectionImprovements": "Mejoras y rendimiento",
+  "changelogSectionSecurity": "Seguridad y privacidad",
+  "changelogTitle": "Novedades",
+  "changelogVersion": "Versión {version}",
+  "@changelogVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdatesSection": "Novedades de la app",
+  "appUpdatesTitle": "Cambios importantes",
+  "appUpdatesSubtitle": "Mostrar un aviso cuando haya cambios importantes en la app",
+  "appUpdateDialogTitle": "Novedades en SGI",
+  "appUpdateDialogMessage": "Hay cambios nuevos en la aplicación. Conviene echarles un vistazo.",
+  "appUpdateViewChanges": "Ver en GitHub",
+  "appUpdateDisable": "No mostrar más",
+  "appUpdateSettingsHint": "Puedes desactivar estos avisos en Ajustes > Notificaciones.",
+  "updatePolicyTitleOptional": "Actualización opcional disponible",
+  "updatePolicyTitleRecommended": "Actualización recomendada",
+  "updatePolicyTitleMandatory": "Actualización obligatoria",
+  "updatePolicyMessageOptional": "Hay una nueva versión de SGI disponible. Puedes actualizarla cuando te venga bien.",
+  "updatePolicyMessageRecommended": "Hay una nueva versión de SGI disponible y se recomienda actualizarla.",
+  "updatePolicyMessageMandatory": "Esta versión de SGI ya no es compatible. Para seguir usando la app, descarga e instala la nueva versión. Tus datos locales se conservan.",
+  "updatePolicyVersionLine": "Instalada: {installedVersion} (build {installedBuild}) · Disponible: {latestVersion} (build {latestBuild})",
+  "@updatePolicyVersionLine": {
+    "description": "Installed and available versions shown by the update policy gate.",
+    "placeholders": {
+      "installedVersion": {
+        "type": "String"
+      },
+      "installedBuild": {
+        "type": "int"
+      },
+      "latestVersion": {
+        "type": "String"
+      },
+      "latestBuild": {
+        "type": "int"
+      }
+    }
+  },
+  "updatePolicyDownload": "Descargar actualización",
+  "updatePolicyLater": "Más tarde",
+  "updatePolicyReasonLabel": "Motivo",
+  "updatePolicyShaLabel": "SHA-256 verificado",
+  "updatePolicyInstallHint": "La instalación se realiza desde el instalador oficial de Android. SGI no instala APK silenciosamente ni borra tus datos locales.",
+  "officialChannelSection": "Canal oficial",
+  "officialChannelTitle": "Canal oficial",
+  "officialChannelUsingGitHub": "Usando GitHub Gist (heredado)",
+  "officialChannelDialogTitle": "Configurar canal oficial",
+  "officialChannelDialogHelp": "URL del canal oficial. Por defecto se usa el canal del repositorio original SGI (raw.githubusercontent.com/Sergiio12/SGI/HEAD/channel). Puedes cambiarla por un canal propio HTTPS o dejarla vacía para usar GitHub Gists (heredado). Los feeds deben estar firmados con la clave oficial.",
+  "officialChannelHint": "https://mi-servidor.example.com/sgi",
+  "officialChannelUseGitHub": "Usar GitHub Gist (heredado)",
+  "officialChannelInvalid": "Introduce una URL https:// válida",
+  "requiredUpdateTitle": "Actualización obligatoria",
+  "requiredUpdateCommitMessage": "Se ha publicado un cambio {tag} en el repositorio SGI ({subject}). Debes actualizar la aplicación para continuar.",
+  "@requiredUpdateCommitMessage": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "pagesCount": "{count} páginas",
+  "@pagesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookReadingUnknown": "{current} / ? páginas ({percent}%)",
+  "@bookReadingUnknown": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "bookPagesProgress": "{current} / {total} págs",
+  "@bookPagesProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "bookReadingPages": "{current} / {total} páginas ({percent}%)",
+  "@bookReadingPages": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "completedCount": "{count} completadas",
+  "@completedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "metricsCompletionSummary": "Completaste el {percent}% de las tareas registradas.",
+  "@metricsCompletionSummary": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "previousDay": "Día anterior",
+  "nextDay": "Día siguiente",
+  "agendaForDate": "Agenda para {date}",
+  "@agendaForDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "totalCount": "{count} total",
+  "@totalCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressOfTotal": "{done} de {total}",
+  "@progressOfTotal": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "deliveryDate": "Entrega: {date}",
+  "@deliveryDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "metricsShareOfTotal": "{count} de {total}",
+  "metricsCompletedPercent": "Completado: {percent}%",
+  "@metricsShareOfTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@metricsCompletedPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "metricsCompletedOfTotal": "Finalizados: {completed}/{total}",
+  "@metricsCompletedOfTotal": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "metricsAverageProgress": "Progreso medio: {percent}%",
+  "@metricsAverageProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "notebooksCount": "{count} cuadernos",
+  "@notebooksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notesCount": "{count} notas",
+  "@notesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventTypeLabel": "Tipo de evento",
+  "locationLabel": "Ubicación",
+  "linkLabel": "Enlace",
+  "reminderLabel": "Recordatorio",
+  "repetitionLabel": "Repetición",
+  "repeatLabel": "Repetir",
+  "endsLabel": "Finaliza",
+  "allDay": "Todo el día",
+  "eventTitleHint": "Título del evento",
+  "eventDescriptionHint": "Añade una descripción...",
+  "manageTypes": "Gestionar tipos",
+  "dateAndTime": "Fecha y hora",
+  "searchLocationHint": "Buscar ubicación...",
+  "addLinkHint": "Añadir enlace",
+  "unsavedChangesMessage": "Tienes cambios sin guardar. ¿Quieres descartarlos?",
+  "deleteEventTitle": "Eliminar evento",
+  "noReminder": "Sin recordatorio",
+  "reminderAtTime": "En el momento",
+  "reminderOneHour": "1 hora antes",
+  "reminderOneDay": "1 día antes",
+  "noRepeat": "No repetir",
+  "everyDay": "Cada día",
+  "everyWeek": "Cada semana",
+  "everyMonth": "Cada mes",
+  "everyYear": "Cada año",
+  "recurrenceDaily": "Diario",
+  "recurrenceWeekly": "Semanal",
+  "recurrenceMonthly": "Mensual",
+  "recurrenceYearly": "Anual",
+  "recurrenceDueDateRequired": "Elige una fecha de vencimiento para programar esta tarea recurrente y sus recordatorios.",
+  "everyLabel": "Cada",
+  "occurrences": "ocurrencias",
+  "neverLabel": "Nunca",
+  "afterLabel": "Después de",
+  "onLabel": "El",
+  "unitDays": "días",
+  "unitWeeks": "semanas",
+  "unitMonths": "meses",
+  "unitYears": "años",
+  "reminderMinutesBefore": "{count} minutos antes",
+  "@reminderMinutesBefore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderHoursBefore": "{count} horas antes",
+  "@reminderHoursBefore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderDaysBefore": "{count} días antes",
+  "@reminderDaysBefore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "everyInterval": "Cada {count} {period}",
+  "@everyInterval": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "timesCount": "{count} veces",
+  "@timesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "untilDate": "hasta {date}",
+  "@untilDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "onWeekday": "(los {day})",
+  "@onWeekday": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "onDayOfMonth": "(el día {day})",
+  "@onDayOfMonth": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "onMonthDay": "(el {date})",
+  "@onMonthDay": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "saveChanges": "Guardar cambios",
+  "navbarLayoutTitle": "Distribución navbar",
+  "navbarLabelsTitle": "Etiquetas de la barra",
+  "navbarLabelsAlways": "Siempre",
+  "navbarLabelsSelected": "Solo la activa",
+  "navbarLabelsNever": "Nunca",
+  "navbarLayoutSaved": "Distribución guardada",
+  "navbarLayoutRestored": "Distribución restablecida",
+  "navbarNoItemsMsg": "No hay elementos. Añade desde los disponibles abajo.",
+  "resetLayout": "Restablecer",
+  "showNavbar": "Mostrar navbar",
+  "navbarVisible": "La barra inferior está visible",
+  "navbarHidden": "La barra inferior está oculta",
+  "availableLabel": "Disponibles",
+  "fixedLabel": "Fijo",
+  "removeLabel": "Quitar",
+  "navbarDragHint": "Arrastra para reordenar. Mínimo {min}, máximo {max} elementos. Panel siempre visible.",
+  "@navbarDragHint": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "navbarMainSection": "NAVEGACIÓN PRINCIPAL ({count} · mín {min} / máx {max})",
+  "@navbarMainSection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "navbarMinimumItems": "Mínimo {count} elementos",
+  "@navbarMinimumItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "favorite": "Favorita",
+  "favorites": "Favoritos",
+  "addToFavorites": "Añadir a favoritos",
+  "removeFromFavorites": "Quitar de favoritos",
+  "pin": "Anclar",
+  "unpin": "Desanclar",
+  "share": "Compartir",
+  "sharePdf": "Compartir PDF",
+  "copyContent": "Copiar contenido",
+  "duplicate": "Duplicar",
+  "linked": "Vinculado",
+  "noteDuplicated": "Nota duplicada",
+  "contentCopiedForSharing": "Contenido copiado para compartir",
+  "contentCopiedToClipboard": "Contenido copiado al portapapeles",
+  "noteMovedToNotebook": "Nota movida a \"{name}\"",
+  "@noteMovedToNotebook": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "taskNotFound": "Tarea no encontrada",
+  "notificationErrorTaskFavorite": "Error al cambiar estado de favorito",
+  "notificationErrorTaskSubtask": "Error al cambiar subtarea",
+  "notificationErrorTaskSubtaskAdd": "Error al añadir subtarea",
+  "notificationErrorTaskBatchDelete": "Error al eliminar las tareas seleccionadas",
+  "notificationErrorTaskBatchComplete": "Error al completar las tareas seleccionadas",
+  "taskCopyTitle": "{name} (copia)",
+  "@taskCopyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectCopyTitle": "{name} (copia)",
+  "@projectCopyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dateLabel": "Fecha",
+  "moveLabel": "Mover",
+  "selectionToggle": "Seleccionar elemento",
+  "selectionSummary": "{count, plural, =0{Ningún elemento} =1{1 elemento} other{{count} elementos}}",
+  "@selectionSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectionHeaderSummary": "{count, plural, =0{Ningún elemento seleccionado} =1{1 seleccionado} other{{count} seleccionados}}",
+  "@selectionHeaderSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportExcel": "Exportar a Excel",
+  "pause": "Pausar",
+  "resume": "Reanudar",
+  "complete": "Completar",
+  "notificationErrorNoteCreate": "Error al crear nota",
+  "noteNotFound": "Nota no encontrada",
+  "notificationErrorNoteUpdate": "Error al actualizar nota",
+  "notificationErrorNotePin": "Error al cambiar anclaje de nota",
+  "notificationErrorNoteFavorite": "Error al cambiar estado de favorito",
+  "notificationErrorNoteDelete": "Error al eliminar nota",
+  "notificationErrorNoteRestore": "Error al restaurar nota",
+  "notificationErrorNotePermanentDelete": "Error al eliminar nota permanentemente",
+  "notificationErrorNotebookRename": "Error al renombrar cuaderno",
+  "notificationErrorNotebookDelete": "Error al eliminar cuaderno",
+  "noteCopyTitle": "{name} (copia)",
+  "@noteCopyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noteFormatBold": "Negrita",
+  "noteFormatItalic": "Cursiva",
+  "noteFormatUnderline": "Subrayado",
+  "noteFormatBullet": "Lista con viñetas",
+  "noteFormatChecklist": "Lista de tareas",
+  "noteFormatHeading": "Encabezado",
+  "noteFormatImage": "Insertar imagen",
+  "noteTitleHint": "Título de la nota...",
+  "noteContentHint": "Escribe tu nota aquí...",
+  "uploading": "Subiendo...",
+  "noteColor": "Color de nota",
+  "taskColor": "Color agenda",
+  "taskCardColorPriority": "Por prioridad",
+  "taskCardColorCustom": "Personalizado",
+  "tagEmptyHint": "Crea tu primera etiqueta",
+  "tagEditTitle": "Editar etiqueta",
+  "moveToTrashBody": "Se moverá a la papelera.",
+  "allowedFormats": "Formatos permitidos: PDF, DOC, DOCX, XLS, XLSX, TXT, imágenes (PNG, JPG, GIF, WEBP), audio, video, ZIP",
+  "notificationErrorFilePick": "Error al seleccionar archivos",
+  "notificationErrorFilePickUnexpected": "Error inesperado al seleccionar archivos",
+  "filesUploadedSummary": "{uploaded} archivo(s) subido(s), {failed} fallaron",
+  "@filesUploadedSummary": {
+    "placeholders": {
+      "uploaded": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "filesUploadFailed": "Error al subir {count} archivo(s)",
+  "@filesUploadFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesAttached": "{count} archivo(s) adjuntado(s)",
+  "@filesAttached": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attachFile": "Adjuntar archivo",
+  "type": "Tipo",
+  "newLabel": "Nuevo",
+  "fromDate": "Desde",
+  "toDate": "Hasta",
+  "openFile": "Abrir archivo",
+  "ascending": "Ascendente",
+  "descending": "Descendente",
+  "apply": "Aplicar",
+  "other": "Otros",
+  "startAProject": "Comienza un proyecto",
+  "projectsEmptySubtitle": "Organiza tu trabajo y da vida a tus ideas",
+  "selectTasks": "Seleccionar tareas",
+  "selectNotes": "Seleccionar notas",
+  "noGoals": "Sin objetivos",
+  "defineAGoal": "Define un objetivo",
+  "goalsEmptySubtitle": "Traza tus metas y sigue tu progreso",
+  "goalDuplicated": "Objetivo duplicado",
+  "goalDeleted": "Objetivo eliminado",
+  "goalsDeleted": "objetivo(s) eliminado(s)",
+  "projectDeleted": "Proyecto eliminado",
+  "projectsDeleted": "proyecto(s) eliminado(s)",
+  "allProjects": "Todos los proyectos",
+  "clear": "Limpiar",
+  "adjustFilters": "Ajusta los filtros para ver más resultados",
+  "taskDuplicated": "Tarea duplicada",
+  "moveTaskToProject": "Mover tarea a proyecto",
+  "taskMovedToProject": "Tarea movida a {name}",
+  "@taskMovedToProject": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchGoalsHint": "Buscar objetivos...",
+  "afterOccurrences": "Después de N ocurrencias",
+  "specificDate": "Fecha específica",
+  "selectDate": "Seleccionar fecha",
+  "noSubtasks": "Sin subtareas",
+  "inProgressTasks": "En curso",
+  "removePin": "Eliminar PIN",
+  "pinRemoveConfirm": "¿Seguro que quieres eliminar el bloqueo por PIN?",
+  "createPin": "Crear PIN",
+  "enterPin": "Ingresar PIN",
+  "pinHint": "PIN de 4-6 dígitos",
+  "pinMinLength": "Mínimo 4 dígitos",
+  "pinMaxLength": "Máximo 6 dígitos",
+  "confirmPin": "Confirmar PIN",
+  "pinMismatch": "Los PIN no coinciden",
+  "appLockSection": "BLOQUEO DE APP",
+  "pinLockTitle": "Bloqueo por PIN",
+  "pinConfigured": "PIN configurado",
+  "pinLockSubtitle": "Protege la app con un PIN",
+  "lockTimeoutSection": "TIEMPO DE BLOQUEO",
+  "advancedPrivacySection": "PRIVACIDAD AVANZADA",
+  "hideInMultitasking": "Ocultar contenido en multitarea",
+  "hideInMultitaskingSubtitle": "Oculta el contenido en la vista de recientes y, en Android, bloquea capturas de pantalla. Útil si compartes dispositivo.",
+  "oneMinute": "1 minuto",
+  "oneHour": "1 hora",
+  "minutesCount": "{count} minutos",
+  "@minutesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsToggleAllSubtitle": "Activar o desactivar todas las notificaciones",
+  "notificationsDisabledTitle": "Avisos desactivados",
+  "notificationsDisabledBanner": "Las notificaciones están desactivadas. No recibirás recordatorios de tareas.",
+  "taskRemindersSection": "RECORDATORIOS DE TAREAS",
+  "reminder24hBefore": "24 horas antes",
+  "reminder24hSubtitle": "Recibir notificación un día antes del vencimiento",
+  "reminder1hSubtitle": "Recibir notificación una hora antes del vencimiento",
+  "badgeOnAppIcon": "Badge en icono de app",
+  "badgeOnAppIconSubtitle": "Muestra el número de notificaciones pendientes en el icono",
+  "quietHoursSection": "HORARIO SILENCIOSO",
+  "quietHours": "Horario silencioso",
+  "quietHoursSubtitle": "No recibir notificaciones durante este período",
+  "preferencesSection": "PREFERENCIAS",
+  "overdueTasksTitle": "Tareas vencidas",
+  "overdueTasksSubtitle": "Notificar cuando una tarea queda vencida",
+  "groupNotifications": "Agrupar notificaciones",
+  "groupNotificationsSubtitle": "Agrupa notificaciones del mismo tipo",
+  "testNotificationTitle": "¡Notificación de prueba!",
+  "testNotificationBody": "Esta es una notificación de prueba desde SGI.",
+  "testNotificationSent": "Notificación de prueba enviada",
+  "sendTestNotification": "Enviar notificación de prueba",
+  "dailySummarySection": "RESUMEN DIARIO",
+  "dailySummarySubtitle": "Notificación diaria con las tareas de ese día",
+  "hourLabel": "Hora",
+  "notificationsApplyHint": "Los cambios se aplican al momento y reprograman los recordatorios pendientes.",
+  "notificationsTimeZoneSection": "ZONA HORARIA",
+  "notificationsTimezoneSubtitle": "Los recordatorios, el horario de silencio y el resumen diario usan esta zona horaria.",
+  "notificationsExactAlarmsTitle": "Recordatorios exactos",
+  "notificationsExactAlarmsChecking": "Comprobando el acceso a alarmas exactas…",
+  "notificationsExactAlarmsEnabled": "Android puede entregar los recordatorios al minuto exacto.",
+  "notificationsExactAlarmsDisabled": "Android puede retrasarlos. Toca para permitir alarmas exactas.",
+  "timezoneUseDevice": "Usar la zona horaria del dispositivo",
+  "timezoneAutomatic": "Automática",
+  "timezoneSearchHint": "Buscar ciudad o región",
+  "timezoneNoResults": "No se encontraron zonas horarias",
+  "defaultReminder": "Recordatorio por defecto",
+  "defaultReminderSubtitle": "Tiempo antes del vencimiento para nuevas tareas",
+  "muteBetween": "Silenciar notificaciones entre",
+  "selectTimezone": "Seleccionar zona horaria",
+  "oneDay": "1 día",
+  "hoursCount": "{count} horas",
+  "@hoursCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "preferencesCalendarSection": "CALENDARIO",
+  "preferencesCountry": "País",
+  "preferencesCountrySubtitle": "Usado para mostrar los días festivos en el calendario",
+  "preferencesShowHolidays": "Mostrar festivos",
+  "preferencesShowHolidaysSubtitle": "Muestra los festivos nacionales y los de la región seleccionada",
+  "holidayRegion": "Región festiva",
+  "holidayRegionSubtitle": "Elige tu comunidad autónoma para incluir sus festivos. Sin región solo se muestran los nacionales.",
+  "holidayRegionAllCountry": "Todo el país (solo nacionales)",
+  "preferencesNavigationSection": "NAVEGACIÓN",
+  "preferencesNavbarLayout": "Distribución navbar",
+  "preferencesNavbarHidden": "Navbar oculto · Tocar para configurar",
+  "preferencesStartScreen": "Pantalla de inicio",
+  "preferencesStartScreenHint": "Pestaña que se abre al iniciar la aplicación",
+  "preferencesSidebarVisibility": "Pestañas en la barra lateral",
+  "preferencesSidebarVisibilityHint": "Oculta las que no quieras ver",
+  "holidayColor": "Color de festivos",
+  "countrySpain": "España",
+  "countryMexico": "México",
+  "countryArgentina": "Argentina",
+  "countryColombia": "Colombia",
+  "countryChile": "Chile",
+  "countryPeru": "Perú",
+  "countryUnitedStates": "Estados Unidos",
+  "countryUnitedKingdom": "Reino Unido",
+  "countryFrance": "Francia",
+  "countryGermany": "Alemania",
+  "countryItaly": "Italia",
+  "countryPortugal": "Portugal",
+  "countryBrazil": "Brasil",
+  "preferencesNavbarItemsCount": "{count} elementos · Tocar para personalizar",
+  "@preferencesNavbarItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "informationSection": "INFORMACIÓN",
+  "nameLabel": "Nombre",
+  "aboutAuthor": "Autor",
+  "aboutBuild": "Compilación",
+  "aboutPackage": "Paquete",
+  "aboutPlatform": "Plataforma",
+  "aboutCopyDetails": "Copiar versión y datos de diagnóstico",
+  "aboutCopyDetailsSubtitle": "Versión, compilación, plataforma, commit y huella",
+  "aboutLinkFailed": "No se pudo abrir el enlace",
+  "copyLabel": "Copiar",
+  "aboutLicenseName": "PolyForm Noncommercial License 1.0.0",
+  "aboutViewLicense": "Ver licencia completa",
+  "aboutViewSource": "Ver código fuente",
+  "aboutProjectSection": "Proyecto",
+  "legalSection": "Legal",
+  "privacyPolicy": "Política de privacidad",
+  "privacyPolicySubtitle": "Versión 2.1 · 23 de diciembre de 2026",
+  "legalNotice": "Aviso legal",
+  "legalNoticeSubtitle": "Versión 2.1 · 23 de diciembre de 2026",
+  "termsOfUse": "Términos de uso",
+  "termsOfUseSubtitle": "Términos del binario oficial · Versión 2.1",
+  "legalDocumentLoadFailed": "No se pudo cargar el documento.",
+  "acknowledgementsSection": "RECONOCIMIENTOS",
+  "openSourceLicenses": "Licencias externas",
+  "openSourceLicensesSubtitle": "Paquetes y fuentes de terceros",
+  "contactDeveloper": "Contactar con el desarrollador",
+  "contactDeveloperSubtitle": "Al pulsar aquí se abrirá la app de email para contactar con el desarrollador.",
+  "aboutTechnicalDetails": "Detalles técnicos",
+  "aboutEmailSubject": "Soporte SGI · {version}",
+  "@aboutEmailSubject": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutEmailGreeting": "Hola,",
+  "aboutEmailIntro": "Estoy usando SGI {version}. Quiero comentar lo siguiente:",
+  "@aboutEmailIntro": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutEmailPlaceholder": "Describe aquí el problema o la sugerencia. Si es un error, indica qué estabas haciendo, qué esperabas que ocurriera y qué ocurrió en su lugar.",
+  "aboutEmailDiagnosticsTitle": "Datos técnicos",
+  "aboutEmailDiagnosticsNote": "Se incluyen automáticamente para poder reproducir el problema; no hace falta que los edites.",
+  "permissionsTitle": "Permisos de SGI",
+  "permissionsEyebrow": "CONFIGURACIÓN RÁPIDA",
+  "permissionsHeroTitle": "Activa SGI al completo",
+  "permissionsHeroBody": "Solo pedimos los permisos que usan las funciones de la app. Puedes cambiarlos cuando quieras en los ajustes del sistema.",
+  "permissionsProgress": "{granted} de {total} activos",
+  "@permissionsProgress": {
+    "placeholders": {
+      "granted": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "permissionsReadyTitle": "Todo listo",
+  "permissionsReadyBody": "SGI tiene todo lo que necesita para funcionar con normalidad.",
+  "permissionsWarningTitle": "Revisa los permisos",
+  "permissionsWarningBody": "Si no aceptas estos permisos, algunas funciones como los recordatorios a su hora o los mapas podrían no estar disponibles. Puedes activarlos más tarde desde Ajustes > Permisos.",
+  "permissionsNotificationsTitle": "Notificaciones",
+  "permissionsNotificationsBody": "Recordatorios de tareas y eventos, resumen diario y avisos de vencimiento.",
+  "permissionsExactAlarmsTitle": "Alarmas exactas",
+  "permissionsExactAlarmsBody": "En Android 12 o superior, permiten que los avisos lleguen a la hora exacta aunque el móvil esté inactivo.",
+  "permissionsLocationTitle": "Ubicación",
+  "permissionsLocationBody": "Guarda el lugar donde aparcas y muestra sitios cercanos en el mapa.",
+  "permissionsGranted": "Activado",
+  "permissionsPending": "Pendiente",
+  "permissionsAllow": "Permitir",
+  "permissionsRequestAll": "Activar permisos",
+  "permissionsContinue": "Continuar",
+  "permissionsLater": "Ahora no",
+  "permissionsError": "No se pudo abrir este permiso. Inténtalo desde los ajustes del sistema.",
+  "permissionsWhyTitle": "¿Por qué estos permisos?",
+  "permissionsWhyBody": "SGI funciona en tu dispositivo y no envía tus datos al desarrollador. Cada permiso solo se usa para la función que se explica aquí.",
+  "permissionsBannerTitle": "Faltan permisos",
+  "permissionsBannerBody": "SGI podría no funcionar con normalidad. Actívalos para que todo funcione.",
+  "permissionsBannerAction": "Revisar",
+  "permissionsSettingsSubtitle": "Notificaciones, alarmas exactas y ubicación",
+  "helpChapterStart": "EMPIEZA AQUÍ",
+  "helpChapterOrganize": "ORGANIZA TU TRABAJO",
+  "helpChapterPlan": "PLANIFICA Y REVISA",
+  "helpChapterMoney": "DINERO",
+  "helpChapterCollections": "COLECCIONES",
+  "helpChapterHealth": "SALUD Y BIENESTAR",
+  "helpChapterSettings": "AJUSTES Y PRIVACIDAD",
+  "helpDashboardDesc": "Tu día de un vistazo: intención, revisión semanal, progreso, resumen de módulos, agenda y próximas acciones.",
+  "helpTasksDesc": "Prioridades, vencimientos, recordatorios, subtareas y vistas de lista, tablero y agenda. Pulsa + para capturar una tarea en una línea.",
+  "helpCalendarDesc": "Vistas de mes, semana, día y agenda con eventos, tareas y plazos de proyectos; festivos opcionales para tu región.",
+  "helpProjectsDesc": "Agrupa tareas en proyectos, sigue su progreso y empieza desde plantillas integradas.",
+  "helpGoalsDesc": "Objetivos medibles mensuales, trimestrales o anuales, vinculados a tus proyectos.",
+  "helpNotesDesc": "Notas enriquecidas con cuadernos, etiquetas, adjuntos y enlaces a tareas, proyectos y objetivos.",
+  "helpDiaryDesc": "Una entrada diaria con estado de ánimo, valoración y plantillas; expórtala a PDF, Markdown o JSON.",
+  "helpFinanceDesc": "Ingresos, gastos, presupuestos y límites por categoría; importa CSV/XLSX y exporta un mes a XLSX o PDF.",
+  "helpTripsDesc": "Viajes y destinos, con portada y recuerdos opcionales.",
+  "helpParkingDesc": "Guarda dónde has aparcado con una foto cifrada opcional y repasa las plazas recientes.",
+  "helpMediaDesc": "Tu biblioteca de series y películas, con búsqueda en catálogos y seguimiento de estados.",
+  "helpGamesDesc": "Tu biblioteca de videojuegos con estado, valoración personal, plataformas y búsqueda en catálogos.",
+  "helpBooksDesc": "Tu biblioteca de lectura, con búsqueda en catálogos, progreso y estados.",
+  "helpMedicationsDesc": "Tomas diarias y pautas de tratamiento con varias horas al día; pausa una pauta sin perder su historial.",
+  "helpGymDesc": "Entrenamientos con ejercicios, récords de peso y vistas de progreso; copia la última sesión o reutiliza ejercicios recientes.",
+  "helpSettingsDesc": "Apariencia, navegación, notificaciones, permisos, privacidad, copias, fuentes de datos y documentos legales sin conexión.",
+  "helpTourStepOf": "Paso {current} de {total}",
+  "@helpTourStepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "helpTourSkip": "Omitir recorrido",
+  "helpTourFinish": "Listo",
+  "helpTourNext": "Siguiente",
+  "helpCenterTitle": "Centro de ayuda",
+  "helpCenterSubtitle": "Guías y respuestas para que SGI trabaje como tú.",
+  "helpSearchHint": "Buscar respuestas de ayuda",
+  "helpSearchEmpty": "No hay resultados para «{query}». Prueba otra palabra o borra la búsqueda.",
+  "@helpSearchEmpty": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "helpSearchOnly": "Solo dentro de la ayuda",
+  "helpSearchSuggestions": "Búsquedas frecuentes",
+  "helpSearchSuggestionReminders": "recordatorios",
+  "helpSearchSuggestionBackup": "copia de seguridad",
+  "helpSearchSuggestionLock": "bloqueo",
+  "helpSearchSuggestionPermissions": "permisos",
+  "helpSearchSuggestionOffline": "sin conexión",
+  "helpSearchSuggestionSync": "sincronización",
+  "helpSearchResults": "{count, plural, =0{No hay resultados en la ayuda} =1{1 resultado en la ayuda} other{{count} resultados en la ayuda}}",
+  "@helpSearchResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "helpQuickStartTitle": "Primeros pasos",
+  "helpQuickStartSubtitle": "Tres pasos para pasar de una app vacía a un sistema que funciona.",
+  "helpQuickStart1Title": "Captura en segundos",
+  "helpQuickStart2Title": "Dale un sitio a todo",
+  "helpQuickStart2Body": "Agrupa tareas en proyectos, enlaza notas y metas, y revisa tus objetivos cada semana.",
+  "helpQuickStart3Title": "Revisa y ajusta",
+  "helpQuickStart3Body": "Consulta el panel, cierra la semana con la revisión semanal y afina tus recordatorios.",
+  "helpFaqTitle": "Preguntas frecuentes",
+  "helpFaqSubtitle": "Respuestas breves a lo que más se pregunta.",
+  "helpFaqNotificationsQ": "¿Por qué ha llegado tarde una notificación?",
+  "helpFaqNotificationsA": "Android solo garantiza la hora exacta si SGI tiene el permiso de alarmas exactas. Actívalo en Ajustes > Notificaciones. Al concederlo, SGI reprograma los recordatorios pendientes.",
+  "helpFaqPermissionsQ": "¿Qué permisos necesita SGI y por qué?",
+  "helpFaqPermissionsA": "Solo notificaciones, alarmas exactas y ubicación. Revísalos y actívalos en Ajustes > Permisos de SGI; si falta alguno, verás un aviso en la parte superior del inicio.",
+  "helpFaqDataQ": "¿Dónde se guardan mis datos?",
+  "helpFaqDataA": "En este dispositivo, cifrados con AES-256-GCM. SGI no tiene cuenta ni servidor propio; no se sube nada al autor. Las consultas opcionales solo contactan con terceros cuando las usas.",
+  "helpFaqBackupQ": "¿Cómo hago una copia de seguridad?",
+  "helpFaqBackupA": "Ve a Ajustes > Datos > Gestión de datos y pulsa Exportar copia (contraseña de al menos 12 caracteres). Guarda bien la contraseña: sin ella la copia no se puede restaurar, ni siquiera por el desarrollador.",
+  "helpFaqOfflineQ": "¿Funciona sin conexión?",
+  "helpFaqOfflineA": "Sí. Los registros, la búsqueda global, los recordatorios, los ajustes, las copias y los documentos legales incluidos funcionan sin conexión. Las consultas opcionales como catálogos, mapas, festivos e imágenes de destino necesitan internet.",
+  "helpFaqLicenseQ": "¿Qué licencia tiene SGI?",
+  "helpFaqLicenseA": "La licencia estándar PolyForm Noncommercial 1.0.0. Permite el uso no comercial, el estudio personal, los cambios y la distribución para fines no comerciales, siempre que se conserven la licencia y los avisos Required Notice. El uso comercial no está permitido. Lee el texto completo en Ajustes > Acerca de > Licencia.",
+  "helpFaqLockQ": "¿Cómo protejo la app?",
+  "helpFaqLockA": "En Ajustes > Privacidad y seguridad activa el bloqueo con PIN o biometría y oculta la app en el conmutador de tareas.",
+  "helpFaqSyncQ": "¿SGI sincroniza entre dispositivos o necesita una cuenta?",
+  "helpFaqSyncA": "No. No hay cuenta, nube ni sincronización entre dispositivos. Para trasladar tus datos, exporta una copia portable cifrada con contraseña en Ajustes > Gestión de datos y restáurala en el otro dispositivo. Las copias internas se quedan en esta instalación.",
+  "helpFaqWidgetsQ": "¿Hay widgets de pantalla de inicio o sincronización con el calendario del sistema?",
+  "helpFaqWidgetsA": "Todavía no. La página Widgets de Ajustes es una vista previa y los widgets nativos no están disponibles. El calendario es interno: SGI no lee ni escribe el calendario del sistema.",
+  "helpFaqLegalQ": "¿Dónde puedo leer la política de privacidad y las condiciones legales?",
+  "helpFaqLegalA": "Abre Ajustes > Acerca de para leer la Política de privacidad, el Aviso legal y los Términos de uso incluidos en la app; puedes leerlos sin conexión. El visor de licencias también lista las licencias de terceros y de fuentes.",
+  "helpTourCardTitle": "Tour guiado",
+  "helpTourCardBody": "Recorre los quince módulos y Ajustes con capturas reales y una breve explicación.",
+  "helpTourStart": "Iniciar tour",
+  "helpNotificationsTitle": "Notificaciones a su hora",
+  "helpNotificationsBody": "Android puede retrasar los avisos si falta el permiso de alarmas exactas. Actívalo en los ajustes de notificaciones; SGI reprograma los recordatorios pendientes en cuanto se concede.",
+  "helpNotificationsOpen": "Abrir ajustes de notificaciones",
+  "notificationContent": "Contenido de notificaciones",
+  "notificationContentSubtitle": "Personaliza los iconos y textos de las notificaciones",
+  "settingsMailLaunchFailed": "No se pudo abrir una app de correo. Escribe a {email}",
+  "@settingsMailLaunchFailed": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetsTodaySection": "WIDGET DE HOY",
+  "todayTasksWidget": "Widget de tareas del día",
+  "todayTasksWidgetSubtitle": "Muestra el resumen de tus tareas en la pantalla de inicio",
+  "widgetsPreviewNotice": "Los widgets de pantalla de inicio todavía no están disponibles. Esta pantalla es una vista previa del widget previsto; no hay nada que instalar.",
+  "notificationCustomReminderSection": "RECORDATORIO PERSONALIZADO",
+  "notification24hSection": "24 HORAS ANTES",
+  "notification1hSection": "1 HORA ANTES",
+  "notificationRecurringSection": "TAREAS RECURRENTES",
+  "notificationTaskOverdueSection": "TAREA VENCIDA",
+  "notificationEventsSection": "EVENTOS",
+  "notificationContentSaved": "Contenido de notificaciones guardado",
+  "defaultsRestored": "Se han restaurado los valores por defecto",
+  "restoreDefaultsTitle": "¿Restaurar notificaciones por defecto?",
+  "restoreDefaultsConfirmation": "Tus textos de notificación personalizados se sustituirán por los predeterminados. Esta acción no se puede deshacer.",
+  "titleLabel": "Título",
+  "bodyLabel": "Texto",
+  "bodyWithTasks": "Texto (con tareas)",
+  "bodyWithoutTasks": "Texto (sin tareas)",
+  "restoreDefaults": "Restaurar valores por defecto",
+  "percentCompleted": "{percent}% completado",
+  "@percentCompleted": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "calculating": "Calculando...",
+  "storageDocuments": "Documentos",
+  "storageMetadata": "Metadatos",
+  "storageBackups": "Respaldos",
+  "storageTemporary": "Temporales",
+  "storageFiles": "Archivos",
+  "unknown": "Desconocido",
+  "exportSubtitle": "Crea una copia cifrada con contraseña para guardarla fuera del dispositivo o moverla a otro.",
+  "importSubtitle": "Restaura una copia automática de este dispositivo o un archivo cifrado exportado antes. Sustituye los datos actuales.",
+  "deleteAllDataSubtitle": "BORRA TODAS las tareas, proyectos, notas, ajustes y copias automáticas. Esta acción NO se puede deshacer.",
+  "storageDistribution": "Distribución del almacenamiento",
+  "noStoredData": "No hay datos almacenados",
+  "cannotDeleteMetadata": "Los metadatos no se pueden eliminar individualmente",
+  "deleteDataTitle": "Eliminar datos",
+  "restoreReplaceWarning": "Esta acción sustituirá los datos actuales por los del archivo seleccionado.",
+  "continueLabel": "Continuar",
+  "dataRestored": "Datos restaurados",
+  "deleteAllWarning": "Esta acción borrará permanentemente todas tus tareas, proyectos, objetivos, notas, ajustes y copias automáticas. No podrás recuperarlos.",
+  "allDataDeleted": "Todos los datos han sido eliminados",
+  "storageTitle": "Almacenamiento",
+  "storageSubtitle": "Toca para ver distribución",
+  "manageSection": "Gestionar",
+  "deleteSectionConfirm": "¿Eliminar todos los archivos de \"{name}\"?\n\n({size})",
+  "@deleteSectionConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCreated": "Copia creada. Compártela o guárdala en un lugar seguro.",
+  "exportFailed": "No se pudieron exportar los datos. Inténtalo de nuevo.",
+  "restoreFailed": "No se pudo restaurar la copia. Compruébala e inténtalo de nuevo.",
+  "deleteDataFailed": "No se pudieron eliminar los datos. Inténtalo de nuevo.",
+  "waitSecondsConfirm": "Espera {count} segundos para confirmar",
+  "@waitSecondsConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yesterday": "Ayer",
+  "older": "Anterior",
+  "noItemsOfType": "No hay elementos de este tipo",
+  "deleteAllConfirm": "Eliminar todo",
+  "autoDeleteHint": "· 30 días auto-eliminación",
+  "searchTrashHint": "Buscar en papelera...",
+  "deletePermanently": "Eliminar permanentemente",
+  "noResultsForQuery": "Sin resultados para \"{query}\"",
+  "@noResultsForQuery": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "restoredItem": "\"{title}\" restaurado",
+  "@restoredItem": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteItemsCount": "Eliminar {count} elemento(s)",
+  "@deleteItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteItemsConfirm": "{count} elemento(s) serán eliminados permanentemente. Esta acción no se puede deshacer.",
+  "@deleteItemsConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyTrashCount": "{count} elemento(s) serán eliminados permanentemente:",
+  "@emptyTrashCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "permanentDeleteConfirmOne": "Se eliminará \"{title}\" de forma permanente. Esta acción no se puede deshacer.",
+  "@permanentDeleteConfirmOne": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingLastTitle": "Personaliza tu Experiencia",
+  "parkingTabActive": "Activo",
+  "parkingTabHistory": "Historial",
+  "parkingSubtitle": "Registra dónde has aparcado y vuelve a tu coche sin estrés",
+  "parkingRegister": "Registrar aparcamiento",
+  "parkingEmptyActive": "Sin aparcamientos activos",
+  "parkingEmptyActiveSubtitle": "Registra tu aparcamiento para no perderlo nunca",
+  "parkingEmptyHistory": "Sin historial",
+  "parkingEmptyHistorySubtitle": "Tus aparcamientos finalizados aparecerán aquí",
+  "parkingDeleteTitle": "Eliminar aparcamiento",
+  "parkingFinishTitle": "Finalizar aparcamiento",
+  "parkingFinishQuestion": "¿Has vuelto a tu vehículo?",
+  "parkingFinish": "Finalizar",
+  "unknownLocation": "Ubicación desconocida",
+  "currentLocation": "Ubicación actual",
+  "parkingVehicleSection": "Estado del vehículo",
+  "parkingDetailsSection": "Detalles adicionales",
+  "parkingDetectingLocation": "Detectando ubicación...",
+  "parkingInteractiveMap": "Mapa interactivo",
+  "parkingLocation": "Ubicación",
+  "parkingGettingAddress": "Obteniendo dirección...",
+  "parkingAddPhoto": "Añadir foto",
+  "parkingSelectOption": "Selecciona una opción",
+  "parkingCamera": "Cámara",
+  "parkingGallery": "Galería",
+  "parkingPhotoOptional": "Foto (opcional)",
+  "parkingAddVehiclePhoto": "Añadir foto del vehículo",
+  "parkingTapToAdd": "Toca para agregar",
+  "parkingSpotHint": "Plaza / Zona (ej: A12, Sótano 2)",
+  "parkingPlateHint": "Matrícula (opcional)",
+  "parkingSave": "Guardar aparcamiento",
+  "parkingDetailTitle": "Detalle de aparcamiento",
+  "parkingParked": "Aparcado",
+  "parkingFinished": "Aparcamiento finalizado",
+  "parkingLive": "EN VIVO",
+  "parkingAddress": "Dirección",
+  "parkingParkedAt": "Aparcado el",
+  "parkingFinishedAt": "Finalizado el",
+  "parkingSpot": "Plaza",
+  "parkingPlate": "Matrícula",
+  "parkingVehiclePhoto": "Foto del vehículo",
+  "parkingDeleteRecord": "Eliminar registro",
+  "parkingTitle": "Aparcamiento",
+  "timeAgoMinute": "Hace 1 minuto",
+  "timeAgoHour": "Hace 1 hora",
+  "timeAgoDay": "Hace 1 día",
+  "timeAgoWeek": "Hace 1 semana",
+  "expired": "Expiró",
+  "expiresToday": "Expira hoy",
+  "expiresTomorrow": "Expira mañana",
+  "timeAgoMinutes": "Hace {count} minutos",
+  "@timeAgoMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeAgoHours": "Hace {count} horas",
+  "@timeAgoHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeAgoDays": "Hace {count} días",
+  "@timeAgoDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeAgoWeeks": "Hace {count} semanas",
+  "@timeAgoWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expiresInDays": "Expira en {count} días",
+  "@expiresInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectDeadline": "Fecha límite",
+  "projectAreas": "Áreas",
+  "fieldPinned": "Anclada",
+  "transactionLabel": "Transacción",
+  "pdfGeneratedBy": "Generado por SGI - Second Brain App",
+  "pdfReportSummary": "Resumen",
+  "pdfReportMetadata": "Metadatos",
+  "pdfReportNotSet": "Sin definir",
+  "pdfReportAttachments": "Adjuntos",
+  "pdfReportConfidential": "Confidencial",
+  "pdfReportDateRange": "Rango de fechas",
+  "pdfReportEntryCount": "{count, plural, =0{Sin entradas} =1{1 entrada} other{{count} entradas}}",
+  "@pdfReportEntryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfReportAverageRating": "Valoración media",
+  "pdfReportBalance": "Balance",
+  "pdfReportGeneratedOn": "Generado el {date}",
+  "@pdfReportGeneratedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfReportPageOf": "Página {current} de {total}",
+  "@pdfReportPageOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfReportDisclaimerTitle": "Aviso",
+  "pdfReportDisclaimer": "Documento generado automáticamente por SGI a partir de los datos guardados en este dispositivo. Puede contener información personal y confidencial: compártelo únicamente con las personas que corresponda. SGI no verifica la exactitud ni la vigencia de los datos introducidos por el usuario.",
+  "financeDateRange": "Rango de fecha",
+  "financeMonthlyBalance": "Balance mensual {year}",
+  "@financeMonthlyBalance": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "eventTypeSectionPredefined": "Predefinidos",
+  "eventTypeResetDefaults": "Restablecer valores por defecto",
+  "eventTypeManageTitle": "Gestionar tipos de evento",
+  "eventTypeEmpty": "No hay tipos de evento",
+  "eventTypeDeleteTitle": "Eliminar tipo",
+  "eventTypeDeleteConfirm": "¿Eliminar \"{name}\"?",
+  "@eventTypeDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventTypeResetTitle": "Restablecer tipos",
+  "eventTypeResetWarning": "Se perderán los tipos personalizados y los cambios en predefinidos.",
+  "eventTypeEditTitle": "Editar tipo",
+  "eventTypeNameHint": "Nombre del tipo",
+  "eventTypeDescriptionHint": "Descripción (opcional)",
+  "eventTypeMonochromeIcon": "Icono monocromático",
+  "eventTypeNotificationsEnabled": "Notificaciones activadas",
+  "eventTypeLeadTime": "Anticipación",
+  "eventTypeSound": "Sonido",
+  "eventTypeRespectQuietHours": "Respetar horas de silencio",
+  "eventTypeRemindSameDay": "Recordar el mismo día",
+  "eventTypeAdditionalReminders": "Recordatorios adicionales",
+  "eventTypeChooseIcon": "Elige un icono",
+  "eventTypeAddReminder": "Añadir recordatorio",
+  "eventTypeDurationOneDay": "1 día",
+  "eventTypeDurationDays": "{count} días",
+  "@eventTypeDurationDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventTypeSoundDefault": "Por defecto",
+  "eventTypeSoundSilent": "Silencio",
+  "eventTypeSoundVibration": "Vibración",
+  "eventTypeSoundRingtone": "Tono",
+  "eventTypeChooseColor": "Elige un color",
+  "eventTypeSelect": "Seleccionar",
+  "mapGpsDisabled": "El GPS está desactivado. Actívalo para usar esta función",
+  "mapPermissionDenied": "Permiso de ubicación denegado. Actívalo en Ajustes > Permisos",
+  "mapPermissionDeniedForever": "Permiso de ubicación denegado permanentemente. Para usarlo, ve a Ajustes > Permisos de la app y actívalo",
+  "mapLocationUnavailable": "No se pudo obtener la ubicación. Comprueba que los permisos de ubicación estén activados",
+  "mapSelectLocation": "Seleccionar ubicación",
+  "mapSearchHint": "Buscar lugar...",
+  "mapOpenInGoogleMaps": "Tocar para abrir en Google Maps",
+  "mapGettingLocation": "Obteniendo ubicación...",
+  "mapConnectionError": "Error de conexión. Verifica tu conexión a internet e intenta de nuevo",
+  "mapNoResultsHint": "Sin resultados. Prueba con otro término",
+  "fileOpenExternally": "Abrir externamente",
+  "fileReadError": "Error al leer el archivo",
+  "fileOpenWithApp": "Abrir con aplicación externa",
+  "fileCannotPreview": "No se puede mostrar el archivo",
+  "fileTooLarge": "El archivo es demasiado grande para abrirlo aquí. Puedes compartirlo externamente.",
+  "attachmentStorageFull": "No hay espacio para más adjuntos. Elimina algunos para que las copias de seguridad sigan siendo posibles.",
+  "fileOpenFailed": "No se pudo abrir el archivo. Inténtalo de nuevo.",
+  "notifChannelTasksName": "Recordatorios de tareas",
+  "notifChannelTasksDesc": "Notificaciones cuando una tarea se acerca a su fecha límite",
+  "notifChannelSummaryName": "Resumen diario",
+  "notifChannelSummaryDesc": "Resumen diario de tareas programado por el usuario",
+  "notifDefaultCustomTitle": "Recordatorio: {title}",
+  "@notifDefaultCustomTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDefaultCustomBody": "Vence {time}.",
+  "@notifDefaultCustomBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDefaultTwentyFourTitle": "Vence mañana: {title}",
+  "@notifDefaultTwentyFourTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDefaultTwentyFourBody": "La tarea vence el {date}.",
+  "@notifDefaultTwentyFourBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDefaultOneHourTitle": "¡Vence en 1 hora!: {title}",
+  "@notifDefaultOneHourTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDefaultOneHourBody": "Tienes poco tiempo para completar esta tarea",
+  "notifDefaultRecurringBody": "Vence el {date}.",
+  "@notifDefaultRecurringBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDefaultDailyTitle": "Resumen diario",
+  "notifDefaultDailyBodyWithTasks": "Tienes {count} tarea(s) para hoy",
+  "@notifDefaultDailyBodyWithTasks": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDefaultDailyBodyNoTasks": "No tienes tareas pendientes para hoy",
+  "notifDefaultOverdueTitle": "¡Tarea vencida!: {title}",
+  "@notifDefaultOverdueTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDefaultOverdueBody": "Esta tarea venció el {date}.",
+  "@notifDefaultOverdueBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDefaultEventBody": "El evento empieza el {date}.",
+  "@notifDefaultEventBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPreviewTaskTitle": "Comprar el pan",
+  "notifPreviewDueTime": "en 2 horas",
+  "notifPreviewEventType": "Reunión",
+  "notificationErrorEventCreate": "Error al crear evento",
+  "notificationErrorEventUpdate": "Error al actualizar evento",
+  "notificationErrorEventFavorite": "Error al cambiar estado de favorito",
+  "notificationErrorEventDelete": "Error al eliminar evento",
+  "notificationErrorEventRestore": "Error al restaurar evento",
+  "notificationErrorEventDeletePermanent": "Error al eliminar evento permanentemente",
+  "timeAgoShortMinute": "m",
+  "timeAgoShortHour": "h",
+  "timeAgoShortDay": "d",
+  "timeAgoShortWeek": "sem",
+  "close": "Cerrar",
+  "goBack": "Volver",
+  "moreOptions": "Más opciones",
+  "previousPeriod": "Periodo anterior",
+  "nextPeriod": "Periodo siguiente",
+  "notificationErrorTripCreate": "Error al crear viaje",
+  "notificationErrorTripUpdate": "Error al actualizar viaje",
+  "notificationErrorTripStatus": "Error al cambiar estado de viaje",
+  "notificationErrorTripDelete": "Error al eliminar viaje",
+  "notificationErrorParkingCreate": "Error al registrar aparcamiento",
+  "notificationErrorParkingFinish": "Error al finalizar aparcamiento",
+  "notificationErrorParkingUpdate": "Error al actualizar aparcamiento",
+  "notificationErrorParkingDelete": "Error al eliminar aparcamiento",
+  "notificationErrorProjectCreate": "Error al crear proyecto",
+  "notificationErrorProjectUpdate": "Error al actualizar proyecto",
+  "notificationErrorProjectFavorite": "Error al cambiar estado de favorito",
+  "notificationErrorProjectDelete": "Error al eliminar proyecto",
+  "notificationErrorProjectRestore": "Error al restaurar proyecto",
+  "notificationErrorProjectPermanentDelete": "Error al eliminar proyecto permanentemente",
+  "notificationErrorGoalCreate": "Error al crear objetivo",
+  "notificationErrorGoalUpdate": "Error al actualizar objetivo",
+  "notificationErrorGoalFavorite": "Error al cambiar estado de favorito",
+  "notificationErrorGoalDelete": "Error al eliminar objetivo",
+  "notificationErrorGoalRestore": "Error al restaurar objetivo",
+  "notificationErrorGoalPermanentDelete": "Error al eliminar objetivo permanentemente",
+  "notificationErrorMediaCreate": "Error al añadir película/serie",
+  "notificationErrorMediaUpdate": "Error al actualizar",
+  "notificationErrorMediaDelete": "Error al eliminar",
+  "notificationErrorGameCreate": "Error al añadir videojuego",
+  "notificationErrorGameUpdate": "Error al actualizar",
+  "notificationErrorGameDelete": "Error al eliminar",
+  "notificationErrorDiaryCreate": "Error al crear entrada del diario",
+  "notificationErrorDiaryUpdate": "Error al actualizar entrada del diario",
+  "notificationErrorDiaryDelete": "Error al eliminar entrada del diario",
+  "notificationErrorBookCreate": "Error al añadir libro",
+  "notificationErrorBookUpdate": "Error al actualizar libro",
+  "notificationErrorBookDelete": "Error al eliminar libro",
+  "notificationErrorTransactionCreate": "Error al crear la transacción",
+  "notificationErrorTransactionUpdate": "Error al actualizar la transacción",
+  "notificationErrorTransactionDuplicate": "Error al duplicar la transacción",
+  "notificationErrorTransactionFavorite": "Error al cambiar el estado de favorito",
+  "notificationErrorRecurringCreate": "Error al crear la transacción recurrente",
+  "notificationErrorRecurringUpdate": "Error al actualizar la transacción recurrente",
+  "goalNotFound": "Objetivo no encontrado",
+  "eventNotFound": "Evento no encontrado",
+  "transactionNotFound": "Transacción no encontrada",
+  "recurringTransactionNotFound": "Transacción recurrente no encontrada",
+  "eventCopyTitle": "{name} (copia)",
+  "@eventCopyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationErrorDashboardCompute": "Error al calcular datos del panel",
+  "goalCopyTitle": "{name} (copia)",
+  "@goalCopyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "paginationRange": "{start}-{end} de {total}",
+  "@paginationRange": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "paginationItemsPerPage": "Elementos por página",
+  "removeFromRecent": "Eliminar de recientes",
+  "selectProject": "Seleccionar proyecto",
+  "searchProjectHint": "Buscar proyecto...",
+  "@taskWithProject": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@goalProgressLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "noteWithNotebook": "Nota · {notebook}",
+  "@noteWithNotebook": {
+    "placeholders": {
+      "notebook": {
+        "type": "String"
+      }
+    }
+  },
+  "goalWithHorizon": "Objetivo · {horizon}",
+  "@goalWithHorizon": {
+    "placeholders": {
+      "horizon": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationTypeSuccess": "Éxito",
+  "notificationTypeInfo": "Información",
+  "notificationTypeWarning": "Advertencia",
+  "errorBoundaryTitle": "Algo salió mal",
+  "errorDialogDetails": "Detalles técnicos",
+  "errorDialogDetailsNote": "Esta información se queda en el dispositivo. Solo se incluye en el informe si decides enviarlo.",
+  "errorDialogType": "Tipo: {type}",
+  "errorDialogMessage": "Mensaje",
+  "errorDialogStackTrace": "Traza",
+  "errorDialogContext": "Contexto",
+  "errorDialogNoTechnicalInfo": "No hay información técnica adicional disponible.",
+  "@errorDialogType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "errorDialogSendReport": "Informar del problema",
+  "errorDialogSendReportHelp": "Se abrirá tu aplicación de correo con la descripción y la traza técnica. Puedes revisar el mensaje antes de enviarlo.",
+  "errorReportEmailSubject": "Informe de error SGI · {id}",
+  "@errorReportEmailSubject": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "errorReportEmailGreeting": "Hola,",
+  "errorReportEmailIntro": "SGI ha registrado un error inesperado. Envío el informe para que puedas revisarlo.",
+  "errorReportEmailPlaceholder": "Qué estabas haciendo cuando ocurrió el error:",
+  "errorReportEmailDetailsTitle": "Información del error",
+  "errorReportEmailErrorType": "Tipo de error",
+  "errorReportEmailDescription": "Descripción",
+  "errorReportEmailStack": "Traza técnica",
+  "errorReportEmailApp": "Aplicación",
+  "errorReportEmailPlatform": "Plataforma",
+  "tripSearchPhotos": "Buscar fotos",
+  "tripSearchPhotosHint": "Lugar para buscar fotos...",
+  "tripSearchingPhotos": "Buscando fotos...",
+  "tripSearchMore": "Buscar más",
+  "tripLoadMorePhotos": "Cargar más fotos",
+  "tripPhotosEmpty": "Todavía no hay fotos. Puedes guardar el viaje igualmente o reintentar la búsqueda.",
+  "tripDestinationHint": "Escribe o busca un destino",
+  "tripViewOnGoogleMaps": "Ver en Google Maps",
+  "tripNotFound": "Viaje no encontrado",
+  "tripNoDestination": "Sin destino",
+  "tripDestinationUnspecified": "Destino no especificado",
+  "tripsEmptyUpcoming": "Planifica tu próxima aventura",
+  "tripsEmptyCompleted": "Tus viajes completados aparecerán aquí",
+  "readingTimeUnderMinute": "< 1 min",
+  "readingTimeMinutes": "{count} min",
+  "@readingTimeMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addTagHint": "Añadir etiqueta...",
+  "moreItems": "+{count} más",
+  "@moreItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchFieldHint": "Buscar en todo",
+  "searchRecentTitle": "Búsquedas recientes",
+  "searchEmptyTitle": "Busca en toda tu base de conocimiento",
+  "searchScopeHint": "Tareas, proyectos, diario, eventos, libros, media, viajes y finanzas",
+  "searchShowAllResults": "Mostrar todos los resultados",
+  "searchClearAll": "Borrar todo",
+  "searchViewAll": "Ver todo",
+  "searchViewLess": "Ver menos",
+  "searchCategoryDiaryNotes": "Diario y Notas",
+  "searchCategoryBooksMedia": "Libros y Media",
+  "searchOperatorType": "tipo:",
+  "searchOperatorTag": "etiqueta:",
+  "searchOperatorStatus": "estado:",
+  "searchOperatorLinked": "relacionado:",
+  "searchOperatorBefore": "antes:",
+  "searchOperatorAfter": "después:",
+  "searchOperatorOn": "día:",
+  "searchFilterCategory": "Filtrar por categoría",
+  "searchLoadMore": "Mostrar más resultados",
+  "searchLinkedTo": "Relacionado con",
+  "searchBeforeDate": "Antes de",
+  "searchAfterDate": "Después de",
+  "searchOnDate": "En la fecha",
+  "searchAny": "Cualquiera",
+  "searchNoTags": "No hay etiquetas creadas",
+  "parkingDeleteMessage": "¿Eliminar este registro de aparcamiento?",
+  "parkingConditionsHint": "¿En qué condiciones lo has dejado?\nEj: junto a farola, ventanillas bajadas, parcela nº...",
+  "lockUnlockReason": "Desbloquear SGI",
+  "lockEnterPin": "Introduce tu PIN",
+  "extraFilters": "Filtros extra",
+  "trashEmptySubtitle": "Los elementos que elimines aparecerán aquí.\nSe eliminarán permanentemente después de 30 días.",
+  "trashItemSingular": "elemento",
+  "trashItemPlural": "elementos",
+  "diaryExportTitle": "Exportación del diario",
+  "exportedOn": "Exportado el",
+  "moodLabel": "Ánimo",
+  "ratingLabel": "Valoración",
+  "markAsDone": "Marcar como hecha",
+  "markAsPending": "Marcar como pendiente",
+  "myLocation": "Usar mi ubicación",
+  "addTag": "Añadir etiqueta",
+  "previousPage": "Página anterior",
+  "nextPage": "Página siguiente",
+  "selectAll": "Seleccionar todo",
+  "deselectAll": "Deseleccionar",
+  "previousMonth": "Mes anterior",
+  "nextMonth": "Mes siguiente",
+  "selectMonth": "Elegir mes o año",
+  "pinEntry": "Fijar entrada",
+  "eventTypeNameBirthday": "Cumpleaños",
+  "eventTypeNameAppointment": "Cita",
+  "eventTypeNameMeeting": "Reunión",
+  "eventTypeNameReminder": "Recordatorio",
+  "eventTypeNamePersonal": "Personal",
+  "eventTypeNameHoliday": "Festivo",
+  "eventTypeNameTravel": "Viaje",
+  "eventTypeNameHealth": "Salud",
+  "eventTypeNameSocial": "Social",
+  "eventTypeNameOther": "Otro",
+  "eventTypeDescBirthday": "Cumpleaños de familiares y amigos",
+  "eventTypeDescAppointment": "Citas médicas, reuniones personales",
+  "eventTypeDescMeeting": "Reuniones de trabajo o estudio",
+  "eventTypeDescReminder": "Recordatorios personales",
+  "eventTypeDescPersonal": "Eventos personales",
+  "eventTypeDescHoliday": "Días festivos y celebraciones",
+  "eventTypeDescTravel": "Viajes y desplazamientos",
+  "eventTypeDescHealth": "Citas médicas, medicación, ejercicio",
+  "eventTypeDescSocial": "Eventos sociales y reuniones",
+  "eventTypeDescOther": "Otros eventos",
+  "tasksCount": "{count} tareas",
+  "@tasksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "create": "Crear",
+  "pinIncorrectRetry": "PIN incorrecto. Inténtalo de nuevo.",
+  "pinTryAgainInSeconds": "Demasiados intentos. Inténtalo de nuevo en {seconds} s.",
+  "@pinTryAgainInSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "loadingInitFailed": "Error durante la inicialización",
+  "currencyNameUSD": "Dólar USD",
+  "currencyNameEUR": "Euro EUR",
+  "currencyNameGBP": "Libra GBP",
+  "currencyNameJPY": "Yen JPY",
+  "currencyNameKRW": "Won KRW",
+  "currencyNameRUB": "Rublo RUB",
+  "currencyNameINR": "Rupia INR",
+  "currencyNameBRL": "Real BRL",
+  "currencyNameMXN": "Peso MXN",
+  "currencyNamePEN": "Sol PEN",
+  "format": "Formato",
+  "view": "Ver",
+  "photos": "Fotos",
+  "coverPhoto": "Portada",
+  "statusDistribution": "Distribución por estado",
+  "tripDates": "Fechas",
+  "notificationDueDaysIn": "en {count} día(s)",
+  "@notificationDueDaysIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationDueHoursIn": "en {count} hora(s)",
+  "@notificationDueHoursIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationDueMinutesIn": "en {count} minuto(s)",
+  "@notificationDueMinutesIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "loadErrorTitle": "No se pudieron cargar tus datos",
+  "loadErrorBody": "La información guardada sigue en este dispositivo y no se ha modificado. Vuelve a intentarlo para cargarla.",
+  "loadErrorRetry": "Reintentar",
+  "entityGoneTitle": "Este objetivo ya no está disponible",
+  "entityGoneBody": "Es posible que se haya eliminado desde otra pantalla.",
+  "moveToTrashNamed": "¿Mover \"{name}\" a la papelera? Podrás restaurarlo después.",
+  "@moveToTrashNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tasksDeleted": "{count} tarea(s) eliminada(s)",
+  "@tasksDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "saveBlockedUnreadable": "No se guardó: no se pudieron leer tus datos guardados.",
+  "itemGoneTitle": "Este elemento ya no está disponible",
+  "itemGoneBody": "Es posible que se haya eliminado desde otra pantalla.",
+  "saving": "Guardando...",
+  "bookDeleted": "Libro eliminado",
+  "mediaDeleted": "Contenido eliminado",
+  "gamesDeleted": "Videojuego eliminado",
+  "eventDeleted": "Evento eliminado",
+  "parkingDeleted": "Registro de aparcamiento eliminado",
+  "financeCategoryDeleted": "Categoría eliminada",
+  "backupPassphraseTitle": "Contraseña de la copia",
+  "backupPassphraseHelp": "Esta contraseña cifra la copia para poder restaurarla en otro dispositivo. Usa al menos 12 caracteres y guárdala en un lugar seguro; no se puede recuperar si la pierdes.",
+  "backupPassphraseField": "Contraseña",
+  "backupPassphraseConfirmField": "Confirma la contraseña",
+  "backupPassphraseTooShort": "Usa al menos 12 caracteres.",
+  "backupPassphraseMismatch": "Las contraseñas no coinciden.",
+  "restoreEncryptedBackup": "Restaurar una copia cifrada",
+  "missingLocalEncryptionKey": "SGI encontró datos protegidos, pero este dispositivo ya no tiene la clave necesaria para leerlos. Restaura una copia portable protegida con contraseña para recuperarlos. La copia seleccionada sustituirá los datos locales inaccesibles.",
+  "storageRecoveryRequired": "SGI no ha podido cargar algunos datos guardados de forma segura. Vuelve a intentarlo o restaura una copia anterior si el problema continúa. La restauración sustituirá los datos locales.",
+  "restoreSameDeviceBackupHelp": "Las copias automáticas solo se pueden restaurar en este dispositivo mientras esté disponible la clave de cifrado local.",
+  "noSameDeviceBackups": "No hay copias de este dispositivo disponibles.",
+  "restoreBackupConfirm": "¿Restaurar la copia del {date} ({size})? Se sustituirán los datos actuales.",
+  "@restoreBackupConfirm": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStatusTitle": "Copia automática",
+  "backupStatusLast": "Última copia: {date} · {size}",
+  "@backupStatusLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStatusCount": "{count} de {max} copias guardadas",
+  "@backupStatusCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "backupStatusEmpty": "Aún no hay copias automáticas. SGI crea una al día al abrir la app.",
+  "backupStatusStale": "La última copia tiene más de 2 días. Se renovará la próxima vez que abras la app.",
+  "backupStatusFailed": "No se pudo leer el estado de las copias.",
+  "backupStatusAutomaticFailed": "La última copia automática no terminó. Puede que los datos superen el límite de la copia o que falte espacio. Abre Exportar para crear una copia portable ahora.",
+  "backupSectionTitle": "Copias de seguridad",
+  "dangerZoneTitle": "Zona de peligro",
+  "storageSectionDeleted": "{name} eliminados",
+  "@storageSectionDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseBackupFile": "Elegir un archivo de copia",
+  "notificationPermissionDenied": "Para recibir recordatorios, permite las notificaciones de SGI en los ajustes del sistema.",
+  "backupPassphraseRequired": "Introduce la contraseña con la que se creó esta copia.",
+  "backupPassphraseRestoreHelp": "Introduce la contraseña que usaste al crear esta copia. Las copias antiguas pueden tener menos de 12 caracteres.",
+  "unexpectedErrorBody": "Ha ocurrido un error. Inténtelo más tarde y, si persiste, contacte con el desarrollador.",
+  "errorReference": "Referencia: {id}",
+  "@errorReference": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "preferencesDashboardSection": "Secciones del panel",
+  "preferencesDashboardVisibilityHint": "Muestra u oculta esta sección en el panel.",
+  "dashboardCalendar": "Calendario semanal",
+  "dashboardTimeline": "Agenda del día",
+  "dashboardStats": "Tarjetas de estadísticas",
+  "dashboardSparkline": "Tendencia de productividad",
+  "dashboardHeatmap": "Mapa de actividad",
+  "dashboardTaskStatus": "Gráfico del estado de tareas",
+  "dashboardWeeklyActivity": "Gráfico de actividad semanal",
+  "dashboardOverdue": "Tareas vencidas",
+  "dashboardRecentNotes": "Notas recientes",
+  "dashboardModuleOverview": "Resumen de módulos",
+  "dashboardModuleOverviewSubtitle": "El estado de SGI de un vistazo.",
+  "dashboardModuleLoading": "Cargando…",
+  "dashboardModuleEmpty": "Sin registros todavía",
+  "dashboardFinanceBalance": "Balance",
+  "dashboardFinanceIncome": "Ingresos",
+  "dashboardFinanceExpenses": "Gastos",
+  "dashboardModuleOfTotal": "{count} de {total}",
+  "dashboardModuleEntries": "entradas",
+  "dashboardModuleReading": "en lectura",
+  "dashboardModuleInProgress": "en curso",
+  "dashboardModuleEvents": "eventos",
+  "dashboardModuleThisWeek": "esta semana",
+  "dashboardModuleUpcoming": "próximos",
+  "dashboardModuleSessions": "sesiones",
+  "dashboardModuleDosesToday": "tomas hoy",
+  "dashboardDiaryWords": "{count, plural, =1{1 palabra este mes} other{{count} palabras este mes}}",
+  "dashboardGymMinutes": "{count} min esta semana",
+  "dashboardMedicationsWeek": "{count} esta semana",
+  "@dashboardModuleOfTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@dashboardDiaryWords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@dashboardGymMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@dashboardMedicationsWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeDeleteRecurringTitle": "¿Eliminar la regla recurrente?",
+  "financeDeleteRecurringConfirm": "Esto detendrá las transacciones futuras. Las ya creadas se conservarán.",
+  "financeInvalidInterval": "Introduce un intervalo de repetición de al menos 1.",
+  "financeEndDateBeforeStart": "La fecha de fin debe ser igual o posterior a la fecha de inicio.",
+  "rescheduleTask": "Reprogramar tarea",
+  "dragTaskHint": "Arrastra esta tarea a Mi día o a un bloque horario",
+  "projectTemplateSectionTitle": "Usar una plantilla de proyecto",
+  "projectTemplateBrowse": "Ver plantillas",
+  "projectTemplateSheetTitle": "Plantillas de proyecto integradas",
+  "projectTemplateSummary": "Tareas: {taskCount} • Hitos: {milestoneCount}",
+  "@projectTemplateSummary": {
+    "placeholders": {
+      "taskCount": {
+        "type": "int"
+      },
+      "milestoneCount": {
+        "type": "int"
+      }
+    }
+  },
+  "projectTemplateTasks": "Tareas iniciales",
+  "projectTemplateChange": "Cambiar plantilla",
+  "projectTemplateRemove": "Quitar plantilla",
+  "taskMilestone": "Hito",
+  "projectTemplateLaunchName": "Plan de lanzamiento",
+  "projectTemplateLaunchObjective": "Define el alcance y prepara los materiales para un lanzamiento claro.",
+  "projectTemplateLaunchTag": "Lanzamiento",
+  "projectTemplateLaunchScopeTask": "Definir el alcance y el resultado",
+  "projectTemplateLaunchMaterialsTask": "Preparar los materiales de lanzamiento",
+  "projectTemplateLaunchReviewTask": "Revisar el lanzamiento",
+  "projectTemplateLearningName": "Plan de aprendizaje",
+  "projectTemplateLearningObjective": "Avanza desde un objetivo de aprendizaje hasta una habilidad demostrable.",
+  "projectTemplateLearningTag": "Aprendizaje",
+  "projectTemplateLearningGoalTask": "Elegir un resultado de aprendizaje",
+  "projectTemplateLearningResourcesTask": "Reunir recursos y planificar la práctica",
+  "projectTemplateLearningDemonstrateTask": "Demostrar la nueva habilidad",
+  "projectTemplateEventName": "Plan de evento",
+  "projectTemplateEventObjective": "Planifica el evento desde el público y la fecha hasta su realización.",
+  "projectTemplateEventTag": "Evento",
+  "projectTemplateEventScopeTask": "Definir la fecha, el público y el presupuesto",
+  "projectTemplateEventLogisticsTask": "Coordinar el espacio y la logística",
+  "projectTemplateEventHostTask": "Celebrar el evento",
+  "settingsHomeLayout": "Inicio y navegación",
+  "settingsHomeLayoutSubtitle": "Elige las secciones del panel y ordena las pestañas de navegación",
+  "settingsLanguageRegion": "Idioma y región",
+  "settingsLanguageRegionSubtitle": "Idioma, moneda, país del calendario y festivos",
+  "settingsAccessibilityInteractions": "Accesibilidad e interacción",
+  "settingsAccessibilityInteractionsSubtitle": "Tamaño del texto, movimiento y respuesta háptica",
+  "settingsBehavior": "Comportamiento",
+  "settingsBehaviorSubtitle": "Efectos de carga, duración de mensajes y vistas por defecto",
+  "settingsLayout": "Distribución y navegación",
+  "settingsScreenDefaults": "Vistas y ordenación por defecto",
+  "settingsInterfaceSection": "Interfaz",
+  "settingsResumeLastTab": "Reanudar la última pestaña",
+  "settingsResumeLastTabSubtitle": "Abre la app en el módulo que estabas usando",
+  "settingsCompactCollectionHeaders": "Encabezados de lista compactos",
+  "settingsCompactCollectionHeadersSubtitle": "Las listas empiezan con la búsqueda y los filtros ocultos",
+  "settingsShimmer": "Efecto de carga",
+  "settingsNotesAutosave": "Guardado automático",
+  "settingsNotesAutosaveSubtitle": "Guarda los cambios de la nota automáticamente cada pocos segundos",
+  "notesAutosaveOnHint": "El guardado automático está activado. Puedes cambiarlo en Ajustes > Comportamiento.",
+  "settingsShimmerSubtitle": "Animar las tarjetas de placeholder mientras se carga el contenido",
+  "settingsToastDuration": "Duración de los mensajes",
+  "settingsToastDurationSubtitle": "Cuánto tiempo permanecen visibles los mensajes temporales (éxito, avisos e información)",
+  "settingsSuccessMessages": "Mensajes de éxito",
+  "settingsSuccessMessagesSubtitle": "Confirmar las acciones completadas. Los avisos, advertencias y errores se muestran siempre",
+  "settingsMessages": "Mensajes y avisos",
+  "settingsMessagesSubtitle": "Mensajes de éxito, duración y notificaciones",
+  "agendaView": "Vista de agenda",
+  "tasksListView": "Lista",
+  "tasksAgendaView": "Agenda",
+  "settingsSeconds": "{seconds} s",
+  "@settingsSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsViewBoard": "Vista de tablero",
+  "settingsSortUpdated": "Última actualización",
+  "settingsTabsVisibleCount": "{visible} de {total} pestañas",
+  "@settingsTabsVisibleCount": {
+    "placeholders": {
+      "visible": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "stateOn": "Activo",
+  "stateOff": "Inactivo",
+  "settingsFormat": "Formato",
+  "settingsWeekStart": "Primer día de la semana",
+  "settingsWeekStartSubtitle": "La vista del calendario empieza este día",
+  "settingsDateFormat": "Formato de fecha",
+  "settingsDateFormatSubtitle": "Orden usado al escribir las fechas",
+  "settingsDateFormatDayFirst": "Día primero (05/10/2026)",
+  "settingsDateFormatMonthFirst": "Mes primero (10/05/2026)",
+  "settingsDateFormatIso": "ISO (2026-10-05)",
+  "settingsTime24h": "Formato de 24 horas",
+  "settingsTime24hSubtitle": "14:30 en lugar de 2:30 PM",
+  "settingsMoneySymbolPosition": "Símbolo de moneda",
+  "settingsMoneySymbolPositionSubtitle": "Dónde va el símbolo en los importes",
+  "settingsMoneySymbolBefore": "Antes del importe",
+  "settingsMoneySymbolAfter": "Después del importe",
+  "settingsMoneyDecimals": "Decimales",
+  "settingsMoneyDecimalsSubtitle": "Decimales mostrados en los importes",
+  "settingsPrivacySubtitle": "Bloqueo de la app y opciones de privacidad",
+  "settingsHapticIntensity": "Intensidad háptica",
+  "settingsHapticIntensitySubtitle": "Ajusta la intensidad de la vibración de la app",
+  "settingsLanguageSelectSubtitle": "Elige el idioma que se utiliza en toda la app",
+  "settingsCurrencySelectSubtitle": "Símbolo monetario utilizado en los movimientos financieros",
+  "preferencesDashboardOrderTitle": "Reordenar secciones del panel",
+  "preferencesDashboardOrderSubtitle": "Arrastra el asa para establecer el orden que prefieras",
+  "onboardingRegionTitle": "Configura tu región",
+  "onboardingRegionDesc": "Elige tu país y divisa. SGI los usa para los festivos locales y las cantidades de Finanzas; podrás cambiarlos más adelante en Ajustes.",
+  "taskSavedButReminderFailed": "La tarea se guardó, pero no se pudieron programar sus recordatorios.",
+  "restoredItemsCount": "Se restauraron {count} elementos",
+  "@restoredItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "diaryEntrySaveError": "No se pudo guardar esta entrada. Los cambios siguen aquí; inténtelo de nuevo.",
+  "notificationErrorDiaryRestore": "No se pudo restaurar la entrada del diario",
+  "notificationErrorParkingRestore": "No se pudo restaurar el registro de estacionamiento",
+  "notificationErrorTripRestore": "No se pudo restaurar el viaje",
+  "notificationErrorRecurringDelete": "No se pudo eliminar la transacción periódica",
+  "notificationErrorRecurringRestore": "No se pudo restaurar la transacción periódica",
+  "notificationErrorTagDelete": "No se pudo eliminar la etiqueta",
+  "notificationErrorTagRestore": "No se pudo restaurar la etiqueta",
+  "tagDeleted": "Etiqueta eliminada",
+  "notificationErrorEventTypeDelete": "No se pudo eliminar el tipo de evento",
+  "notificationErrorEventTypeRestore": "No se pudo restaurar el tipo de evento",
+  "notificationErrorEventTypeReset": "No se pudieron restablecer los tipos de evento predeterminados",
+  "eventTypeDeleted": "Tipo de evento eliminado",
+  "notificationErrorTransactionDelete": "No se pudo eliminar la transacción",
+  "notificationErrorTransactionRestore": "No se pudo restaurar la transacción",
+  "notificationErrorFinanceCategoryDelete": "No se pudo eliminar la categoría",
+  "notificationErrorFinanceCategoryRestore": "No se pudo restaurar la categoría",
+  "permanentlyDeletedItemsCount": "Se eliminaron permanentemente {count} elemento(s)",
+  "@permanentlyDeletedItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "permanentDeleteFailuresCount": "No se pudieron eliminar permanentemente {count} elemento(s)",
+  "@permanentDeleteFailuresCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventTypeDefaultsRestored": "Tipos de evento restablecidos a sus valores predeterminados",
+  "notificationErrorEventTypeSave": "No se pudo guardar el tipo de evento",
+  "provenanceSection": "Autoría y procedencia",
+  "provenanceLicenseId": "Licencia",
+  "provenanceSourceCommit": "Commit del código",
+  "provenanceFingerprint": "Huella de autenticidad",
+  "provenanceDevBuild": "Compilación de desarrollo",
+  "provenanceVerifyHint": "Verifica sin conexión: python3 scripts/verify_provenance.py --commit HEAD",
+  "unreadableDocumentsTitle": "Documentos ilegibles",
+  "unreadableDocumentsMessage": "{count} documento(s) están dañados o usan un formato ilegible y no se muestran en ninguna parte de la app. No se han borrado. Restaurar una copia anterior al daño puede recuperarlos.",
+  "@unreadableDocumentsMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unreadableDocumentsHint": "Ajustes > Datos > Gestión de datos > Restaurar copia",
+  "settingsSectionTypography": "TIPOGRAFÍA",
+  "appearanceFontFamily": "Tipografía",
+  "appearanceFontFamilySubtitle": "Tipo de letra que usa toda la app",
+  "biometricLockTitle": "Desbloqueo biométrico",
+  "biometricLockSubtitle": "Usa tu huella o tu cara en lugar del PIN",
+  "biometricRequiresPin": "Configura primero un PIN: es la alternativa cuando la biometría no está disponible",
+  "biometricNotAvailable": "Este dispositivo no tiene biometría configurada",
+  "settingsDataSources": "Fuentes de datos",
+  "settingsDataSourcesSubtitle": "Películas, libros, ubicaciones y fotos",
+  "dataSourcesMedia": "Películas y series",
+  "dataSourcesMediaSubtitle": "Catálogo usado para la búsqueda y las portadas",
+  "dataSourcesGames": "Videojuegos",
+  "dataSourcesGamesSubtitle": "Catálogo usado para la búsqueda y las portadas",
+  "dataSourcesCheapShark": "CheapShark (sin clave)",
+  "dataSourcesRawg": "RAWG",
+  "dataSourcesRawgKey": "Clave de API de RAWG",
+  "dataSourcesRawgKeyHint": "Clave de rawg.io; sin ella la búsqueda usa CheapShark",
+  "dataSourcesBooks": "Libros",
+  "dataSourcesBooksSubtitle": "Catálogo usado para la búsqueda y las cubiertas",
+  "dataSourcesPlaces": "Ubicaciones",
+  "dataSourcesPlacesSubtitle": "Búsqueda de lugares y geocodificación inversa",
+  "dataSourcesPhotos": "Fotos de lugares",
+  "dataSourcesPhotosSubtitle": "Imágenes que se muestran en los viajes",
+  "dataSourcesBuiltIn": "TVmaze + IMDb (sin clave)",
+  "dataSourcesTmdb": "TMDB",
+  "dataSourcesOpenLibrary": "Open Library (sin clave)",
+  "dataSourcesGoogleBooks": "Google Books",
+  "dataSourcesNominatim": "Nominatim / OpenStreetMap (sin clave)",
+  "dataSourcesGooglePlaces": "Google Places",
+  "dataSourcesWikimedia": "Wikimedia Commons (sin clave)",
+  "dataSourcesGoogleCustomSearch": "Google Custom Search",
+  "dataSourcesTmdbKey": "Clave de API de TMDB",
+  "dataSourcesTmdbKeyHint": "Clave v3 de la API de TMDB",
+  "statsGamesTitle": "Estadísticas de videojuegos",
+  "statsTopPlatforms": "Plataformas más jugadas",
+  "dataSourcesAttribution": "Datos de series: TVmaze (CC BY-SA) · Libros: Open Library · Mapas: © OpenStreetMap · Festivos: Nager.Date · Imágenes: Wikimedia Commons.",
+  "dataSourcesAttributionLink": "TVmaze (CC BY-SA)",
+  "dataSourcesTmdbAttribution": "Este producto utiliza la API de TMDB pero no está respaldado ni certificado por TMDB.",
+  "dataSourcesTmdbAttributionLink": "TMDB",
+  "mediaTvmazeAttribution": "Datos de series: TVmaze (CC BY-SA)",
+  "dataSourcesGoogleBooksKey": "Clave de API de Google Books (opcional)",
+  "dataSourcesGoogleBooksKeyHint": "Aumenta la cuota de peticiones; la búsqueda también funciona sin clave",
+  "dataSourcesGooglePlacesKey": "Clave de API de Google Maps",
+  "dataSourcesGooglePlacesKeyHint": "Activa Places API (New) y Geocoding API",
+  "dataSourcesGoogleSearchKey": "Clave de API de Google Custom Search",
+  "dataSourcesGoogleSearchKeyHint": "Clave para la búsqueda de imágenes",
+  "dataSourcesGoogleSearchEngineId": "ID del motor de búsqueda (cx)",
+  "dataSourcesGoogleSearchEngineIdHint": "Identificador del motor de búsqueda programable",
+  "dataSourcesFallbackTitle": "Fuente gratuita",
+  "dataSourcesFallbackNote": "Si el proveedor elegido no tiene clave, SGI usa la fuente gratuita predeterminada.",
+  "dataSourcesKeysNote": "Las claves se guardan cifradas en este dispositivo. No se envían a servidores de SGI.",
+  "licenseViewerTitle": "Licencia",
+  "licenseCoverEyebrow": "Licencia de la app",
+  "licenseCoverKind": "Licencia estándar · PolyForm Project",
+  "licenseCopyrightLabel": "Copyright",
+  "licenseSourceLabel": "Fuente",
+  "licenseOfficialText": "Texto oficial",
+  "licenseOfficialTextNote": "Reproducido sin añadidos ni modificaciones.",
+  "licenseAllowedTitle": "Permitido",
+  "licenseAllowedItems": "Leer, estudiar y auditar el código\nUsar la app con fines no comerciales\nInvestigación personal, experimentos, entretenimiento privado y aficiones\nUso por ONG, centros educativos, investigación pública, salud, seguridad y administraciones\nHacer cambios y compartir copias para fines no comerciales conservando la licencia y los avisos",
+  "licenseForbiddenTitle": "No permitido",
+  "licenseForbiddenItems": "Usarlo con fines comerciales\nSublicenciar o transferir tus derechos\nDistribuir copias sin la licencia y los avisos Required Notice\nEliminar los avisos de copyright o las cabeceras SPDX",
+  "licenseLoadFailed": "No se pudo cargar el texto de la licencia.",
+  "helpSlideScrollHint": "Desliza la captura para ver toda la pantalla",
+  "restoreBackupPreviewLoading": "Leyendo la copia…",
+  "restoreBackupPreviewUnavailable": "No se pudo leer el contenido de la copia. La restauración lo verificará antes de sustituir datos.",
+  "restoreBackupPreview": "Documentos: {documents} · Adjuntos: {attachments} · Metadatos: {metadata} · Papelera: {trash}",
+  "@restoreBackupPreview": {
+    "placeholders": {
+      "documents": {
+        "type": "int"
+      },
+      "attachments": {
+        "type": "int"
+      },
+      "metadata": {
+        "type": "int"
+      },
+      "trash": {
+        "type": "int"
+      }
+    }
+  },
+  "previousStorageTitle": "Datos anteriores encontrados",
+  "previousStorageBody": "SGI encontró datos guardados por una instalación anterior en este dispositivo. Consérvalos para continuar donde lo dejaste o elimínalos para empezar de cero.",
+  "previousStorageKeep": "Conservar mis datos",
+  "previousStorageDelete": "Eliminar datos anteriores",
+  "previousStorageDeleteWarning": "Esto elimina permanentemente todas las tareas, proyectos, notas, ajustes, adjuntos y copias automáticas anteriores. Esta acción no se puede deshacer.",
+  "noteNoAttachments": "Esta nota todavía no tiene archivos adjuntos.",
+  "officialNotificationsTitle": "Avisos oficiales",
+  "officialNotificationsEmptyTitle": "No hay avisos",
+  "officialNotificationsEmptyMessage": "Los avisos oficiales del desarrollador aparecerán aquí.",
+  "officialNotificationUnread": "{count} sin leer",
+  "officialNotificationsDeveloperTitle": "Avisos del desarrollador",
+  "officialNotificationsFeedTitle": "Avisos",
+  "officialNotificationsFeedSubtitle": "Novedades y avisos publicados por el desarrollador.",
+  "officialNotificationsLatest": "Última actualización",
+  "officialNotificationsFilterAll": "Todos",
+  "officialNotificationsFilterUnread": "Sin leer",
+  "officialNotificationsUpToDate": "No tienes avisos pendientes.",
+  "officialNotificationsUnreadHint": "{count, plural, =1{Tienes 1 aviso sin leer. Ábrelo para leerlo.} other{Tienes {count} avisos sin leer. Abre uno para leerlo.}}",
+  "officialNotificationsUpdatedAt": "Actualizado {date}",
+  "officialNotificationsOffline": "Sin conexión: se muestran los últimos avisos guardados.",
+  "officialNotificationsOpenLink": "Abrir enlace",
+  "officialNotificationsUpdateAction": "Actualizar",
+  "officialNotificationsTypeUpdate": "Actualización",
+  "officialNotificationsRefresh": "Actualizar avisos",
+  "officialNotificationsNoUnreadTitle": "No tienes avisos sin leer",
+  "officialNotificationsNoUnreadMessage": "Los nuevos avisos aparecerán aquí.",
+  "officialNotificationsMarkedRead": "Avisos marcados como leídos",
+  "@officialNotificationUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@officialNotificationsUnreadHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@officialNotificationsUpdatedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "markAllAsRead": "Marcar todo como leído",
+  "widgetsFinanceSection": "FINANZAS",
+  "widgetsCalendarSection": "CALENDARIO",
+  "financeBalance": "Balance",
+  "financePatrimony": "Patrimonio",
+  "financePatrimonyTotal": "Patrimonio declarado",
+  "financePatrimonyAdd": "Añadir activo",
+  "financePatrimonyEdit": "Editar activo",
+  "financePatrimonyEmpty": "Aún no hay activos",
+  "financePatrimonyEmptyMsg": "Registra dónde y cómo tienes tu dinero para ver el total.",
+  "financePatrimonyName": "Nombre",
+  "financePatrimonyNameHint": "Cuenta corriente, fondo, piso...",
+  "financePatrimonyKind": "¿Cómo lo tienes?",
+  "financePatrimonyPlace": "¿Dónde?",
+  "financePatrimonyPlaceHint": "Banco, bróker, caja fuerte...",
+  "financePatrimonyDeleteTitle": "¿Eliminar el activo?",
+  "financePatrimonyDeleteMsg": "Se quitará \"{name}\" de tu patrimonio.",
+  "@financePatrimonyDeleteMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "financePatrimonyDeleted": "Activo eliminado",
+  "financePatrimonySaveError": "No se pudo guardar el activo",
+  "financePatrimonyDeleteError": "No se pudo eliminar el activo",
+  "financePatrimonySince": "Desde {date}",
+  "@financePatrimonySince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "financePatrimonyValuedOn": "Valorado a {date}",
+  "@financePatrimonyValuedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "financePatrimonyValueNow": "Valorar ahora",
+  "financePatrimonyHistory": "Evolución del patrimonio",
+  "financePatrimonyHistoryHint": "Estimado a partir de tus activos y movimientos registrados.",
+  "financePatrimonyByKind": "Dónde está",
+  "financePatrimonyByCategory": "Qué lo movió",
+  "financePatrimonyHoldings": "Activos",
+  "financePatrimonyNetChange": "Variación neta",
+  "financePatrimonyDateUpdated": "Fecha de valoración actualizada",
+  "financeAssetKindCash": "Metálico",
+  "financeAssetKindBank": "Cuenta bancaria",
+  "financeAssetKindInvestment": "Inversiones",
+  "financeAssetKindProperty": "Inmuebles",
+  "financeAssetKindOther": "Otros",
+  "financeChartOthers": "Otros",
+  "statsModules": "Módulos",
+  "statsWeeklyActivity": "Actividad semanal",
+  "statsCreated": "Creadas",
+  "statsCompleted": "Completadas",
+  "statsAverageRating": "Valoración media",
+  "statsPagesRead": "Páginas leídas",
+  "statsDestinations": "Destinos",
+  "statsDaysTravelled": "Días de viaje",
+  "statsTopGenres": "Géneros principales",
+  "statsCurrentlyReading": "Leyendo ahora",
+  "statsUpcomingTrips": "Próximos viajes",
+  "statsGoalHorizons": "Objetivos por horizonte",
+  "statsFinanceTitle": "Estadísticas de finanzas",
+  "statsFinanceIncomeTitle": "Estadísticas de ingresos",
+  "statsFinanceExpenseTitle": "Estadísticas de gastos",
+  "statsFinanceSavingsTitle": "Estadísticas de ahorro",
+  "statsFinanceMonthlyAverage": "Media mensual",
+  "statsFinanceBestMonth": "Mejor mes",
+  "statsFinanceSources": "Fuentes",
+  "statsFinancePositiveMonths": "Meses positivos",
+  "financeIncomeByCategory": "Ingresos por categoría",
+  "statsMediaTitle": "Estadísticas de películas y series",
+  "statsBooksTitle": "Estadísticas de lectura",
+  "statsTripsTitle": "Estadísticas de viajes",
+  "searchBooksHint": "Buscar libros o autores...",
+  "searchTripsHint": "Buscar viajes o destinos...",
+  "searchMedicationsHint": "Buscar medicamentos o notas...",
+  "searchGymHint": "Buscar entrenamientos o ejercicios...",
+  "quickTitleLabel": "Título",
+  "settingsAppearanceReset": "Restablecer apariencia",
+  "settingsAppearanceResetSubtitle": "Vuelve al tema, color y tipografía predeterminados",
+  "settingsAppearanceResetDone": "Apariencia restablecida",
+  "settingsAppearanceResetConfirm": "El tema, color de acento, tipografía y efectos visuales volverán a sus valores predeterminados. Tus datos y tu diseño se conservan.",
+  "notificationBodyOnlyHint": "Solo se puede personalizar el cuerpo de las notificaciones. Los títulos usan el idioma de la app y se generan automáticamente.",
+  "navParking": "Aparcamiento",
+  "navMedications": "Medicamentos",
+  "navGym": "Gimnasio",
+  "medicationAdd": "Registrar toma",
+  "medicationsEmptyMessage": "Registra la primera toma del día: qué tomaste y cuándo.",
+  "medicationNoEntries": "Sin tomas este día",
+  "medicationToday": "Hoy",
+  "medicationDate": "Fecha",
+  "medicationTime": "Hora",
+  "medicationMethod": "Cómo se tomó",
+  "medicationMethodOral": "Oral",
+  "medicationMethodInjection": "Inyección",
+  "medicationMethodTopical": "Tópica",
+  "medicationMethodInhaled": "Inhalada",
+  "medicationMethodOther": "Otra",
+  "medicationDose": "Dosis",
+  "medicationsIntakesCount": "{count} tomas",
+  "@medicationsIntakesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "medicationTypeMedication": "Medicamento",
+  "medicationTypeSupplement": "Suplemento",
+  "medicationTypeOther": "Otro",
+  "medicationsDeleteTitle": "Eliminar medicamento",
+  "medicationsDeleteMessage": "¿Eliminar \"{name}\"?",
+  "@medicationsDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medicationsDeleted": "Medicamento eliminado",
+  "medicationName": "Medicamento o suplemento",
+  "medicationLog": "Registro",
+  "medicationPlans": "Pautas",
+  "medicationPlanAdd": "Nueva pauta",
+  "medicationPlanEmptyTitle": "Sin pautas",
+  "medicationPlanEmptyMessage": "Crea una pauta para ver las tomas pendientes de hoy y marcarlas con un toque.",
+  "medicationPlanTimes": "Tomas",
+  "medicationAddTime": "Añadir hora",
+  "medicationPlanNoTimes": "Añade al menos una hora",
+  "medicationPlanWeekdays": "Días",
+  "medicationPlanActive": "Pauta activa",
+  "medicationPlanInactive": "Pauta pausada",
+  "medicationScheduledDoses": "Tomas previstas",
+  "medicationQuickTake": "Toma rápida",
+  "medicationEveryDay": "Todos los días",
+  "medicationDeletePlanTitle": "Eliminar pauta",
+  "medicationDeletePlanMessage": "¿Eliminar la pauta de \"{name}\"?",
+  "@medicationDeletePlanMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gymAdd": "Nuevo entrenamiento",
+  "gymTraining": "Entrenamientos",
+  "gymProgress": "Progreso",
+  "gymEmptyTitle": "Sin entrenamientos",
+  "gymEmptyMessage": "Registra tu primer entrenamiento y empieza a seguir tu actividad.",
+  "gymMinutes": "Minutos",
+  "gymSessionTitle": "Sesión",
+  "gymAllActivities": "Todas",
+  "gymIntensity": "Intensidad",
+  "gymExercises": "Ejercicios",
+  "gymExerciseName": "Ejercicio",
+  "gymSets": "Series",
+  "gymReps": "Reps",
+  "gymWeightKg": "Peso (kg)",
+  "gymAddExercise": "Añadir ejercicio",
+  "gymVolume": "Volumen",
+  "gymStreak": "Racha",
+  "gymTotalSessions": "Sesiones totales",
+  "gymTotalMinutes": "Minutos totales",
+  "gymTopExercises": "Ejercicios con más volumen",
+  "gymLast7Days": "Últimos 7 días",
+  "gymNoExercises": "Sin ejercicios registrados",
+  "gymRepeatLast": "Repetir último",
+  "gymRecentExercises": "Ejercicios recientes",
+  "gymPersonalRecords": "Récords personales",
+  "gymNoRecords": "Aún no hay ejercicios con peso registrados",
+  "gymActivityStrength": "Fuerza",
+  "gymActivityCardio": "Cardio",
+  "gymActivityMobility": "Movilidad",
+  "gymActivityOther": "Otro",
+  "gymDuration": "Duración (minutos)",
+  "gymDurationInvalid": "Introduce una duración válida",
+  "gymDate": "Fecha",
+  "gymDeleteTitle": "Eliminar sesión",
+  "gymDeleteMessage": "¿Eliminar \"{name}\"?",
+  "@gymDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gymDeleted": "Sesión eliminada",
+  "collectionHeaderHide": "Ocultar cabecera",
+  "collectionHeaderShow": "Mostrar cabecera",
+  "agendaWeek": "Semana",
+  "agendaDay": "Día",
+  "agendaMonth": "Mes",
+  "previousWeek": "Semana anterior",
+  "nextWeek": "Semana siguiente",
+  "filterPriority": "Prioridad",
+  "filterDueDate": "Vencimiento",
+  "selectDateRange": "Seleccionar fechas",
+  "loadingTasks": "Cargando tareas prioritarias",
+  "loadingProjects": "Reconstruyendo proyectos",
+  "loadingSession": "Preparando tus datos",
+  "almostReady": "Casi listo",
+  "defaultTagResearch": "🔍 Investigación",
+  "defaultTagPersonal": "🏠 Personal",
+  "defaultTagIdeas": "💡 Ideas",
+  "defaultTagImportant": "⭐ Importante",
+  "defaultTagUrgent": "🔥 Urgente",
+  "defaultTagBlocked": "🚫 Bloqueado",
+  "defaultTagInProgress": "⚙️ En progreso",
+  "defaultTagReview": "👁️ Revisar",
+  "defaultTagActive": "✅ Activo",
+  "defaultTagOnHold": "⏸️ En espera",
+  "defaultTagCompleted": "🎉 Completado",
+  "defaultTagArchived": "📦 Archivado",
+  "defaultTagShortTerm": "🎯 Corto plazo",
+  "defaultTagLongTerm": "🏔️ Largo plazo",
+  "defaultTagHealth": "💪 Salud",
+  "defaultTagLearning": "📚 Aprendizaje",
+  "defaultCategorySalary": "Salario",
+  "defaultCategoryFreelance": "Freelance",
+  "defaultCategoryInvestment": "Inversión",
+  "defaultCategoryOtherIncome": "Otro ingreso",
+  "defaultCategoryFood": "Comida",
+  "defaultCategoryTransport": "Transporte",
+  "defaultCategoryHousing": "Vivienda",
+  "defaultCategoryUtilities": "Servicios",
+  "defaultCategoryEntertainment": "Entretenimiento",
+  "defaultCategoryHealth": "Salud",
+  "defaultCategoryEducation": "Educacion",
+  "defaultCategoryShopping": "Compras",
+  "defaultCategoryInsurance": "Seguros",
+  "defaultCategoryMaintenance": "Mantenimiento",
+  "defaultCategoryOtherExpense": "Otro gasto",
+  "financeOverview": "Inicio",
+  "financeMovements": "Movimientos",
+  "financeBudget": "Presupuesto",
+  "financeAnalytics": "Análisis",
+  "financeBackToSgi": "Volver a SGI",
+  "financeMore": "Más",
+  "financeCategories": "Categorías",
+  "financeRegionalSettings": "Ajustes regionales",
+  "financeListFilters": "Filtros de la lista",
+  "financePeriod": "Periodo",
+  "financeExportScopeTitle": "Exportar movimientos",
+  "financeExportScopeHint": "Elige qué incluir antes de generar el archivo.",
+  "financeExportScopePeriod": "Periodo completo ({period})",
+  "@financeExportScopePeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "financeExportScopeFiltered": "Resultado filtrado ({count})",
+  "@financeExportScopeFiltered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeExportScopeSelection": "Selección ({count})",
+  "@financeExportScopeSelection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeExportScopeAll": "Todos los movimientos ({count})",
+  "@financeExportScopeAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeDateRangeInvalid": "La fecha de inicio debe ser anterior o igual a la fecha de fin.",
+  "financeNoComparableData": "Sin datos comparables",
+  "financeSavingsRateLabel": "Tasa de ahorro",
+  "@financeBudgetForMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "financeSpent": "Gastado",
+  "financeRemaining": "Restante",
+  "financeExcess": "Exceso",
+  "financeWithinLimit": "Dentro del límite",
+  "financeConsumedPercent": "{percent}% consumido",
+  "@financeConsumedPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "financeHighestSpending": "Mayor consumo",
+  "financeHighestExcess": "Mayor exceso",
+  "financePatrimonyEstimated": "Patrimonio estimado",
+  "financePatrimonyEstimatedHint": "Activos declarados más el flujo neto de movimientos posteriores a la valoración.",
+  "financeEstimated": "Estimada",
+  "financeOverviewEmptyTitle": "Empieza a registrar tus finanzas",
+  "financeOverviewEmptyMessage": "Añade tu primer movimiento para ver ingresos, gastos y balance.",
+  "financeAddFirstTransaction": "Añadir primer movimiento",
+  "financeActiveRule": "Activa",
+  "financePausedRule": "Pausada",
+  "financeFinishedRule": "Finalizada",
+  "financeTagsEditorLabel": "Etiquetas (separadas por comas)",
+  "financeTagsHint": "Separa las etiquetas con comas",
+  "financeAverageOverActiveMonths": "Media sobre {count} meses con actividad",
+  "@financeAverageOverActiveMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeComparedToPrevious": "vs. {period}",
+  "@financeComparedToPrevious": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "financeViewData": "Ver datos",
+  "financeHideData": "Ocultar datos",
+  "financeResolveCategory": "Resolver",
+  "financeUnresolvedCategories": "Categorías heredadas sin resolver",
+  "financeUnresolvedCategoriesHint": "Estas referencias no se pudieron asociar con seguridad. Elige una categoría para cada una.",
+  "financeUnresolvedKindTransaction": "Transacción",
+  "financeUnresolvedKindRecurring": "Recurrente",
+  "financeUnresolvedKindBudget": "Límite de presupuesto",
+  "financeUnresolvedReasonMissing": "No existe la categoría",
+  "financeUnresolvedReasonAmbiguous": "Hay varias categorías con ese nombre",
+  "financeCategoryIcon": "Icono",
+  "financeCategoryColor": "Color",
+  "financeRecentActivity": "Actividad reciente",
+  "financeUpcomingRecurring": "Próximos recurrentes",
+  "financeEmptyPeriod": "Sin movimientos en este periodo",
+  "financePeriodSummary": "Resumen del periodo",
+  "financeCashFlow": "Flujo de caja",
+  "financeEditTags": "Editar etiquetas",
+  "financeFilteredSummary": "Resultado filtrado",
+  "financeAllMovements": "Todos los movimientos",
+  "financeClearSearch": "Limpiar búsqueda",
+  "financeFavoriteHint": "Favorito",
+  "financeDuplicateTransaction": "Duplicar transacción",
+  "statsFinanceRange": "Rango",
+  "statsFinanceFullYear": "Año completo",
+  "statsFinanceLast12Months": "Últimos 12 meses",
+  "statsFinanceLast12Title": "Flujo de los últimos 12 meses",
+  "saveStatusUnchanged": "Sin cambios",
+  "saveStatusError": "Error al guardar",
+  "deadlineBeforeStartError": "La fecha límite no puede ser anterior a la fecha de inicio",
+  "noAreas": "Sin áreas",
+  "projectAreasHint": "Áreas separadas por comas",
+  "notCompletedTasks": "No completadas",
+  "duplicateProjectTitle": "Duplicar proyecto",
+  "duplicateProjectMessage": "Se copiarán los datos del proyecto, sus etiquetas, áreas y metas vinculadas. No se copiarán sus tareas ni notas.",
+  "applyTemplateConfirmTitle": "Aplicar plantilla",
+  "applyTemplateConfirmMessage": "Se reemplazarán el título, la descripción, el objetivo, el emoji y el color actuales. Se conservarán las fechas, el estado, la prioridad, las tareas, las notas, las metas, las áreas y las etiquetas; se añadirá la etiqueta de la plantilla.",
+  "projectLinksSyncError": "El proyecto se guardó, pero no se pudieron sincronizar sus vínculos. Inténtalo de nuevo.",
+  "projectReassignWarning": "Hay tareas o notas de otro proyecto que se reasignarán al guardar.",
+  "reassignedFromProject": "Se moverá de «{project}»",
+  "@reassignedFromProject": {
+    "placeholders": {
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionTipTitle": "¿Sabías que...?",
+  "sectionTipDismiss": "Entendido",
+  "sectionTipAnother": "Otro consejo",
+  "tipDashboard": "Aquí tienes tu día de un vistazo: tareas de hoy, agenda y progreso de tus proyectos.",
+  "tipDashboard2": "Reordena u oculta secciones del panel en Ajustes > Diseño de inicio para dejar solo lo que usas.",
+  "tipDashboard3": "Toca una tarjeta de módulo en el resumen para saltar directamente a esa sección.",
+  "tipDashboard4": "El widget de calendario muestra los eventos y tareas del día seleccionado.",
+  "tipDashboard5": "La línea temporal resume en un solo lugar lo próximo de varios módulos.",
+  "tipDashboard6": "El gráfico circular de estados desglosa tus tareas de un vistazo.",
+  "tipDashboard7": "Las barras de actividad semanal te ayudan a detectar tus días más productivos.",
+  "tipDashboard8": "El mapa de calor muestra cómo se reparte tu actividad a lo largo del tiempo.",
+  "tipDashboard9": "La tarjeta de vencidas destaca primero las tareas que necesitan atención.",
+  "tipDashboard10": "Notas recientes te da acceso rápido a tus últimas ideas.",
+  "tipDashboard11": "La minigráfica sigue el progreso sin tener que abrir cada módulo.",
+  "tipDashboard12": "Los widgets de Ajustes > Widgets muestran un resumen de hoy de tareas, finanzas y eventos.",
+  "tipCalendar": "Toca cualquier día para ver sus eventos y tareas. Los festivos siguen la región elegida en Ajustes.",
+  "tipCalendar2": "Usa las vistas de día, mes y año para pasar de un solo día a un año completo.",
+  "tipCalendar3": "Añade un evento desde el botón + y elige su fecha, hora o modo de todo el día.",
+  "tipCalendar4": "Repite un evento a diario, semanalmente, cada mes o cada año con una regla de repetición.",
+  "tipCalendar5": "Crea tipos de evento propios con su color, icono y sonido de notificación.",
+  "tipCalendar6": "Los eventos pueden guardar una ubicación y un enlace para tener los detalles a mano.",
+  "tipCalendar7": "Activa el modo de todo el día para mantener cumpleaños y viajes arriba del día.",
+  "tipCalendar8": "Muestra u oculta tareas y proyectos en el calendario desde Ajustes > Idioma y región.",
+  "tipCalendar9": "El color y la región de los festivos se configuran en Ajustes > Idioma y región.",
+  "tipCalendar10": "Toca un evento para editar sus horas, recordatorios, notas o si es favorito.",
+  "tipCalendar11": "Los recordatorios respetan tus preferencias de notificaciones y las horas de silencio.",
+  "tipCalendar12": "La cuadrícula horaria coloca los eventos solapados en paralelo para que no se oculten.",
+  "tipTasks": "Desliza una tarea o mantenla pulsada para seleccionar varias. Usa el botón + para crearlas escribiendo en lenguaje natural.",
+  "tipTasks2": "El registro rápido entiende frases como «Comprar leche mañana a las 18:00» y rellena la fecha por ti.",
+  "tipTasks3": "Divide una tarea en subtareas para seguir el avance paso a paso.",
+  "tipTasks4": "Configura una repetición para convertir una tarea en un hábito recurrente.",
+  "tipTasks5": "Enlaza tareas con notas, metas o un proyecto para mantener todo el contexto junto.",
+  "tipTasks6": "Filtra por estado, prioridad, etiqueta o fecha de vencimiento para centrarte en listas grandes.",
+  "tipTasks7": "Mantén pulsada una tarea para seleccionar varias y completarlas, reprogramarlas o borrarlas a la vez.",
+  "tipTasks8": "Anota horas estimadas y reales para comparar tu planificación con la realidad.",
+  "tipTasks9": "Añade un recordatorio en minutos para recibir un aviso antes del vencimiento.",
+  "tipTasks10": "Marca una tarea como hito para destacar los puntos clave.",
+  "tipTasks11": "Usa operadores de búsqueda como tipo:tarea, estado:pendiente o etiqueta:trabajo.",
+  "tipTasks12": "Cambia la vista y el orden predeterminados de tareas en Ajustes > Comportamiento.",
+  "tipProjects": "Cambia entre tablero y lista, filtra por estado y mantén pulsado un proyecto para seleccionar varios.",
+  "tipProjects2": "Empieza un proyecto desde una plantilla para tener tareas y notas organizadas desde el primer día.",
+  "tipProjects3": "Agrupa proyectos por áreas y filtra por estado para centrarte en el trabajo activo.",
+  "tipProjects4": "Define una fecha límite y la app te avisará si es anterior a la fecha de inicio.",
+  "tipProjects5": "Enlaza metas, tareas y notas para ver el progreso y el contexto en un solo lugar.",
+  "tipProjects6": "Usa la vista de tablero para mover proyectos por sus estados de forma visual.",
+  "tipProjects7": "Usa etiquetas y colores para distinguir tus proyectos de un vistazo.",
+  "tipProjects8": "Mantén pulsado un proyecto para seleccionar varios y aplicar acciones en lote.",
+  "tipProjects9": "Escribe un objetivo para que el propósito del proyecto siga visible.",
+  "tipProjects10": "El progreso del proyecto combina automáticamente las tareas y metas enlazadas.",
+  "tipProjects11": "Busca proyectos por título, área, etiqueta o estado desde la cabecera de la colección.",
+  "tipProjects12": "Marca un proyecto como completado al terminar para mantener limpia la lista activa.",
+  "tipGoals": "Define metas con un horizonte temporal y sigue su avance desde la pantalla de detalle de cada meta.",
+  "tipGoals2": "Sigue metas numéricas con un valor actual y un objetivo para ver el progreso exacto.",
+  "tipGoals3": "Elige horizontes mensuales, trimestrales o anuales para organizar tus planes.",
+  "tipGoals4": "Usa la vista de tablero para revisar las metas por horizonte de un vistazo.",
+  "tipGoals5": "Enlaza proyectos a una meta para conectar el trabajo diario con objetivos a largo plazo.",
+  "tipGoals6": "Personaliza la etiqueta de la métrica según lo que midas: libros, ahorro, kilómetros...",
+  "tipGoals7": "Elige un color para cada meta y localízala rápido en listas y tarjetas.",
+  "tipGoals8": "Toca una meta para actualizar su progreso sin salir de la pantalla de detalle.",
+  "tipGoals9": "Filtra metas por estado y busca por título o descripción.",
+  "tipGoals10": "Añade una descripción para recordar por qué importa la meta y cómo la conseguirás.",
+  "tipGoals11": "Las metas con proyectos enlazados actualizan su avance a medida que avanzan los proyectos.",
+  "tipGoals12": "Revisa tus metas cada semana desde el resumen del panel.",
+  "tipNotes": "Organiza tus notas en cuadernos y usa la búsqueda para encontrarlas por contenido.",
+  "tipNotes2": "Usa el editor de texto enriquecido para dar formato a títulos, listas y citas.",
+  "tipNotes3": "Crea cuadernos para separar notas de trabajo, personales y de proyectos.",
+  "tipNotes4": "Añade etiquetas para encontrar notas relacionadas entre cuadernos.",
+  "tipNotes5": "Enlaza notas con tareas, proyectos, metas u otras notas para construir tu segundo cerebro.",
+  "tipNotes6": "Adjunta archivos e imágenes a una nota y ábrelos desde el detalle.",
+  "tipNotes7": "Las notas se guardan automáticamente mientras escribes para que no pierdas cambios.",
+  "tipNotes8": "Elige un color y un emoji para cada nota y haz tu lista más fácil de recorrer.",
+  "tipNotes9": "La búsqueda global mira dentro del contenido de las notas, no solo en los títulos.",
+  "tipNotes10": "Abre el panel de relaciones de una nota para ver sus enlaces y retroenlaces.",
+  "tipNotes11": "Marca las notas importantes como favoritas para llegar antes a ellas.",
+  "tipNotes12": "Cambia la vista predeterminada de notas entre lista y cuadrícula en Ajustes > Comportamiento.",
+  "tipDiary": "Escribe una entrada al día y elige una plantilla para reflexionar más rápido.",
+  "tipDiary2": "Elige una plantilla para empezar a escribir sin quedarte ante una página en blanco.",
+  "tipDiary3": "Registra tu estado de ánimo en cada entrada para ver patrones con el tiempo.",
+  "tipDiary4": "Cambia entre las vistas de semana, mes y año para revisitar recuerdos.",
+  "tipDiary5": "Añade fotos a una entrada para guardar el momento junto a la historia.",
+  "tipDiary6": "Enlaza entradas del diario con notas, tareas, metas o proyectos.",
+  "tipDiary7": "El editor guarda automáticamente tu entrada mientras escribes.",
+  "tipDiary8": "Usa la búsqueda del diario para encontrar entradas por título, ánimo o texto.",
+  "tipDiary9": "Exporta tus entradas del diario desde Gestión de datos cuando necesites una copia.",
+  "tipDiary10": "Las etiquetas te ayudan a agrupar entradas por tema o viaje.",
+  "tipDiary11": "La entrada de hoy está a un toque desde la pantalla principal del diario.",
+  "tipDiary12": "Configura un recordatorio diario en Ajustes > Notificaciones para mantener el hábito.",
+  "tipFinance": "Cambia entre las vistas de día, mes y año. Toca un movimiento para editarlo o analizarlo por categoría.",
+  "tipFinance2": "Registra ingresos y gastos con categorías, etiquetas y notas.",
+  "tipFinance3": "Define presupuestos mensuales por categoría y observa la barra de progreso.",
+  "tipFinance4": "Cambia entre periodos diarios, mensuales y anuales para analizar el gasto.",
+  "tipFinance5": "Marca los movimientos frecuentes como favoritos para acceder antes a ellos.",
+  "tipFinance6": "Crea movimientos recurrentes para alquiler, suscripciones o nómina.",
+  "tipFinance7": "Sigue tus bienes en Patrimonio para ver cómo evoluciona tu patrimonio neto.",
+  "tipFinance8": "Gestiona categorías con colores e iconos propios para personalizar los informes.",
+  "tipFinance9": "Exporta movimientos e informes a PDF o Excel desde el menú de exportación.",
+  "tipFinance10": "Usa la vista de analítica para comparar ingresos, gastos y ahorro.",
+  "tipFinance11": "Elige el símbolo de moneda y los decimales en Ajustes > Idioma y región.",
+  "tipFinance12": "Busca movimientos por descripción, categoría o etiqueta.",
+  "tipTrips": "Guarda destinos con fechas, fotos y compañeros; después abre un viaje para ver su historia completa.",
+  "tipTrips2": "Añade fotos a un viaje y revívelo desde la pantalla de detalle.",
+  "tipTrips3": "Define un estado para filtrar tus viajes: planificado, viajando, completado y más.",
+  "tipTrips4": "Abre la ubicación de un viaje en Google Maps con un toque.",
+  "tipTrips5": "Puntúa tus viajes para recordar los mejores.",
+  "tipTrips6": "Marca viajes favoritos para encontrarlos rápido.",
+  "tipTrips7": "Usa etiquetas para agrupar viajes por temporada, tipo o compañía.",
+  "tipTrips8": "Añade una descripción y notas para planificar actividades y recuerdos.",
+  "tipTrips9": "Filtra viajes por estado o busca por destino.",
+  "tipTrips10": "Guarda fechas de inicio y fin para ordenar viajes próximos y pasados.",
+  "tipTrips11": "Tus viajes también aparecen en la pantalla de estadísticas y en el panel.",
+  "tipTrips12": "Planifica las fechas del viaje junto a otros eventos en el calendario.",
+  "tipParking": "Guarda la ubicación y una foto de tu vehículo para volver a encontrarlo desde el registro de aparcamiento.",
+  "tipParking2": "Guarda una foto de tu plaza para reconocerla cuando vuelvas.",
+  "tipParking3": "Añade la etiqueta de plaza, planta o calle para encontrar el coche antes.",
+  "tipParking4": "Registra la matrícula si usas varios vehículos.",
+  "tipParking5": "Toca un registro de aparcamiento para abrir su ubicación en el mapa.",
+  "tipParking6": "El temporizador de aparcamiento muestra cuánto tiempo lleva estacionado el vehículo.",
+  "tipParking7": "Mantén un historial de aparcamientos anteriores y elimina los antiguos.",
+  "tipParking8": "Añade notas sobre tickets, planta o datos de pago.",
+  "tipParking9": "Busca registros de aparcamiento por dirección, plaza o matrícula.",
+  "tipParking10": "El selector de mapa te permite ajustar la ubicación exacta del vehículo.",
+  "tipParking11": "Usa el botón de ubicación actual al guardar un nuevo aparcamiento.",
+  "tipParking12": "Los registros de aparcamiento siguen siendo privados y cifrados como el resto de tus datos.",
+  "tipMedia": "Registra películas y series con su estado. Puedes cambiar la fuente del catálogo en Ajustes > Fuentes de datos.",
+  "tipMedia2": "Sigue películas y series con estados como viendo, para ver o completado.",
+  "tipMedia3": "Puntúa lo que ves para construir tu ranking personal.",
+  "tipMedia4": "Anota temporadas y episodios en las series para seguir tu avance.",
+  "tipMedia5": "Busca en el catálogo por título y añade resultados con un toque.",
+  "tipMedia6": "Cambia entre el catálogo integrado y TMDB en Ajustes > Fuentes de datos.",
+  "tipMedia7": "Los géneros y la sinopsis te ayudan a elegir qué ver después.",
+  "tipMedia8": "Añade notas personales con tus impresiones después de verlo.",
+  "tipMedia9": "Usa la pantalla de estadísticas para ver tus géneros favoritos y totales.",
+  "tipMedia10": "Filtra tu biblioteca por tipo de contenido o estado.",
+  "tipMedia11": "Importa títulos directamente desde los resultados de búsqueda sin escribir todos los datos.",
+  "tipMedia12": "Marca títulos como favoritos para tenerlos a mano.",
+  "tipGames": "Añade juegos con su plataforma y estado, y revisa tus estadísticas desde el icono de gráficas.",
+  "tipGames2": "Añade juegos desde los resultados de búsqueda y elige las plataformas que tienes.",
+  "tipGames3": "Sigue estados como jugando, completado, pendiente o abandonado.",
+  "tipGames4": "Puntúa juegos y guarda notas personales sobre tu experiencia.",
+  "tipGames5": "Filtra tu biblioteca por plataforma o estado.",
+  "tipGames6": "Usa la pantalla de estadísticas para ver cuántos juegos has terminado.",
+  "tipGames7": "Cambia entre CheapShark y RAWG en Ajustes > Fuentes de datos.",
+  "tipGames8": "Los géneros y el año de lanzamiento te ayudan a organizar tu lista de pendientes.",
+  "tipGames9": "Busca por título para añadir juegos sin rellenar los datos a mano.",
+  "tipGames10": "Marca favoritos para crear una lista corta para tu próxima sesión.",
+  "tipGames11": "Guarda notas sobre logros, dificultad o consejos.",
+  "tipGames12": "Revisa tu lista de pendientes de vez en cuando para decidir a qué jugar después.",
+  "tipBooks": "Actualiza tu página actual mientras lees para seguir tu progreso de lectura.",
+  "tipBooks2": "Busca en Open Library o Google Books para añadir libros con portada y metadatos.",
+  "tipBooks3": "Actualiza tu página actual para ver el progreso de lectura.",
+  "tipBooks4": "Sigue el estado: quiero leerlo, leyendo, completado o en pausa.",
+  "tipBooks5": "Puntúa libros y escribe notas personales después de leer.",
+  "tipBooks6": "Organiza libros con categorías y etiquetas.",
+  "tipBooks7": "Filtra tu biblioteca por estado o busca por título y autor.",
+  "tipBooks8": "La pantalla de estadísticas muestra páginas leídas y géneros favoritos.",
+  "tipBooks9": "Cambia la fuente del catálogo de libros en Ajustes > Fuentes de datos.",
+  "tipBooks10": "Indica el número de páginas para ver una barra de progreso porcentual.",
+  "tipBooks11": "Marca favoritos para tener cerca tus próximas lecturas.",
+  "tipBooks12": "Anota citas o reflexiones en el campo de notas.",
+  "tipMedications": "Programa pautas con horas diarias y marca cada toma desde la pantalla principal.",
+  "tipMedications2": "Elige entre medicamento y suplemento para cada registro.",
+  "tipMedications3": "Anota dosis, método y hora para mantener un historial fiable.",
+  "tipMedications4": "Configura horas diarias de pauta y marca cada toma desde la pantalla principal.",
+  "tipMedications5": "Usa las notas para recordar indicaciones o efectos secundarios.",
+  "tipMedications6": "Filtra por fecha para revisar qué tomaste un día concreto.",
+  "tipMedications7": "Busca medicamentos por nombre, dosis o notas.",
+  "tipMedications8": "La vista de hoy muestra las tomas pendientes y completadas.",
+  "tipMedications9": "Mantén un horario constante para no olvidar tomas.",
+  "tipMedications10": "Añade varias horas al día para pautas repartidas.",
+  "tipMedications11": "Revisa el historial antes de las citas para describir tu pauta.",
+  "tipMedications12": "Las notificaciones te avisan cuando toca una toma programada.",
+  "tipGym": "Registra entrenamientos y pesos para seguir tus récords personales a lo largo del tiempo.",
+  "tipGym2": "Elige el tipo de actividad: fuerza, cardio, movilidad u otra.",
+  "tipGym3": "Anota duración e intensidad para comparar sesiones.",
+  "tipGym4": "Añade notas sobre ejercicios, series o cómo te sentiste.",
+  "tipGym5": "Usa la pantalla de estadísticas para ver volumen semanal y tendencias.",
+  "tipGym6": "Filtra entrenamientos por fecha para revisar tu semana.",
+  "tipGym7": "Busca sesiones por título o notas.",
+  "tipGym8": "Registra los entrenamientos justo después de entrenar para que los datos sean precisos.",
+  "tipGym9": "Sigue tus récords personales con el tiempo para mantener la motivación.",
+  "tipGym10": "Combina fuerza, cardio y movilidad para una rutina equilibrada.",
+  "tipGym11": "La duración se guarda en minutos, así puedes comparar sesiones fácilmente.",
+  "tipGym12": "Revisa tu historial de gimnasio antes de planificar la semana siguiente.",
+  "weeklyReviewTitle": "Revisión semanal",
+  "weeklyReviewSubtitle": "Un repaso rápido para cerrar la semana y preparar la siguiente.",
+  "weeklyReviewOverdue": "Tareas vencidas",
+  "weeklyReviewDueThisWeek": "Vencen esta semana",
+  "weeklyReviewProjects": "Proyectos activos",
+  "weeklyReviewGoals": "Metas en curso",
+  "weeklyReviewEvents": "Eventos de la semana",
+  "weeklyReviewFinance": "Finanzas del mes",
+  "weeklyReviewNotes": "Notas recientes",
+  "weeklyReviewNoOverdue": "No tienes tareas vencidas.",
+  "weeklyReviewNoDueThisWeek": "No hay tareas pendientes que venzan esta semana.",
+  "weeklyReviewNoProjects": "No hay proyectos activos.",
+  "weeklyReviewNoGoals": "No hay metas en curso.",
+  "weeklyReviewNoEvents": "No hay eventos esta semana.",
+  "weeklyReviewNoNotes": "No hay notas recientes.",
+  "weeklyReviewOpenTasks": "Ver tareas",
+  "weeklyReviewOpenProjects": "Ver proyectos",
+  "weeklyReviewOpenGoals": "Ver metas",
+  "weeklyReviewOpenFinance": "Ver finanzas",
+  "weeklyReviewOpenEvents": "Ver calendario",
+  "weeklyReviewOpenNotes": "Ver notas",
+  "weeklyReviewSummaryOverdue": "Vencidas",
+  "weeklyReviewSummaryDue": "Esta semana",
+  "weeklyReviewSummaryProjects": "Proyectos",
+  "weeklyReviewSummaryCompleted": "Hechas",
+  "weeklyReviewProjectNoDeadline": "Sin fecha límite",
+  "weeklyReviewProjectsWithoutNext": "{count} proyecto(s) activo(s) no tienen tareas pendientes. Añade un siguiente paso.",
+  "@weeklyReviewProjectsWithoutNext": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updatePolicyGraceNote": "Tienes un máximo de 24 horas para actualizar. Si el plazo termina sin actualizar, la aplicación se bloqueará por completo.",
+  "updatePolicyGraceExpired": "El plazo de 24 horas para actualizar ha terminado. La aplicación permanecerá bloqueada hasta que instales la nueva versión.",
+  "appMaintenanceTitle": "Mantenimiento en curso",
+  "appMaintenanceMessage": "La aplicación está temporalmente en mantenimiento. Vuelve a intentarlo en unos minutos.",
+  "appMaintenanceRetry": "Comprobar de nuevo",
+  "moduleDisabledTitle": "Módulo desactivado",
+  "moduleDisabledMessage": "El administrador ha desactivado «{module}» temporalmente.",
+  "@moduleDisabledMessage": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "detailPlanning": "Planificación",
+  "detailPace": "Ritmo y proyección",
+  "detailRemaining": "Restante",
+  "detailDaysLeft": "Días restantes",
+  "detailProjectedProgress": "Progreso proyectado",
+  "detailSearchRelations": "Buscar vinculados...",
+  "detailSummary": "Resumen",
+  "availableVariablesLabel": "Variables disponibles:",
+  "previewLabel": "Vista previa",
+  "notificationPreviewTimestamp": "ahora · 2h",
+  "settingsInfoSupportSubtitle": "Ayuda, versión y restablecimiento",
+  "showKey": "Mostrar clave",
+  "hideKey": "Ocultar clave",
+  "exportReadableData": "Exportar datos legibles",
+  "exportReadableSubtitle": "Crea un ZIP con tus documentos y planes diarios en JSON legible. No incluye adjuntos, ajustes, papelera ni copias.",
+  "exportReadableConfirmTitle": "¿Exportar datos sin cifrar?",
+  "exportReadableConfirmBody": "El archivo ZIP no estará cifrado y cualquiera que lo reciba podrá leer su contenido. Compártelo solo por un canal seguro.",
+  "exportReadableCreated": "Datos legibles exportados. Compártelos con cuidado.",
+  "financeImport": "Importar movimientos",
+  "financeImportAction": "Importar",
+  "financeImportConfirmTitle": "¿Importar movimientos?",
+  "financeImportValidRows": "Movimientos válidos: {count}",
+  "@financeImportValidRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeImportSkippedRows": "Filas omitidas: {count}",
+  "@financeImportSkippedRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeImportHint": "Las categorías nuevas se crearán automáticamente.",
+  "financeImportInvalidFormat": "El archivo no tiene el formato esperado. Usa CSV o XLSX con las columnas Fecha, Tipo, Importe y, opcionalmente, Categoría, Descripción y Notas.",
+  "financeImportTooLarge": "El archivo supera el límite de 8 MB.",
+  "financeImportTooManyRows": "El archivo supera el máximo de 5.000 filas.",
+  "financeImportNoValidRows": "No se encontraron movimientos válidos en el archivo.",
+  "financeImportSuccess": "Movimientos importados: {count}",
+  "@financeImportSuccess": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeImportFailed": "No se pudieron importar los movimientos.",
+  "portableBackupNever": "Copia portable: aún no has exportado ninguna. Exporta una para recuperar tus datos en otro dispositivo.",
+  "portableBackupLast": "Última copia portable: {date}",
+  "@portableBackupLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "portableBackupStale": "Última copia portable: {date} (más de 30 días). Exporta una nueva.",
+  "@portableBackupStale": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifChannelBackupName": "Copia de seguridad portable",
+  "notifChannelBackupDesc": "Recordatorio para exportar una copia portable",
+  "backupReminderSection": "COPIA DE SEGURIDAD",
+  "backupReminderTitle": "Recordatorio de copia portable",
+  "backupReminderSubtitle": "Avisa 30 días después de exportar una copia portable",
+  "backupReminderNotificationTitle": "Copia de seguridad portable",
+  "backupReminderNotificationBody": "Han pasado 30 días desde tu última copia portable. Exporta una nueva en Gestión de datos.",
+  "financeReusePreviousBudget": "Reutilizar mes anterior",
+  "licensesPackagesCount": "{count, plural, =1{1 paquete} other{{count} paquetes}}",
+  "@licensesPackagesCount": {"placeholders":{"count":{"type":"int"}}},
+  "licensesFontsCount": "{count, plural, =1{1 fuente} other{{count} fuentes}}",
+  "@licensesFontsCount": {"placeholders":{"count":{"type":"int"}}},
+  "licensesSearchHint": "Buscar paquete o licencia…",
+  "licensesResultCount": "{count, plural, =0{Sin resultados} =1{1 resultado} other{{count} resultados}}",
+  "@licensesResultCount": {"placeholders":{"count":{"type":"int"}}},
+  "licensesFontsSection": "Fuentes",
+  "licensesFontsSectionSubtitle": "Tipografías incluidas en la aplicación",
+  "licensesFontsTitle": "Fuentes incluidas",
+  "licensesPackagesSection": "Paquetes",
+  "licensesPackagesSectionSubtitle": "Flutter, Dart, plugins y componentes nativos",
+  "licensesEntriesCount": "{count, plural, =1{1 licencia} other{{count} licencias}}",
+  "@licensesEntriesCount": {"placeholders":{"count":{"type":"int"}}},
+  "licensesOtherType": "Otra licencia",
+  "licensesSearchEmptyMessage": "No hay paquetes ni fuentes que coincidan con «{query}».",
+  "@licensesSearchEmptyMessage": {"placeholders":{"query":{"type":"String"}}},
+  "licensesLoadFailed": "No se pudieron cargar las licencias.",
+  "licensesLoadFailedHint": "Las licencias se leen del registro local de la app. Inténtalo de nuevo.",
+  "licensesTextSection": "Texto de la licencia",
+  "licensesTextSectionSubtitle": "Texto íntegro incluido en la aplicación",
+  "licensesCopyAll": "Copiar licencias",
+  "licensesFooterNote": "Los textos se cargan desde la app, sin conexión. La licencia propia de SGI está en «Ver licencia completa»."
+}

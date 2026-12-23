@@ -1,0 +1,176 @@
+# SPDX-FileCopyrightText: 2026 Sergio Asensio Rodriguez
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+name: CI
+
+on:
+  push:
+    branches: [ main, master, desarrollo ]
+  pull_request:
+    branches: [ main, master, desarrollo ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sgi-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Keep release builds reproducible; update deliberately with the README.
+  FLUTTER_VERSION: '3.50.1'
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '26'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.x'
+      - name: Install static-check parser
+        run: npm ci --prefix scripts/checks --no-audit --no-fund
+      - name: Run repository static checks
+        run: bash scripts/checks/run_all.sh
+      - name: Scan reachable Git history for secrets
+        run: python3 scripts/checks/check_secrets.py --history --baseline scripts/checks/known_secret_fingerprints.txt
+      - name: Check locked dependencies against OSV
+        run: python3 scripts/check_dependency_vulnerabilities.py --baseline scripts/checks/known_dependency_advisories.txt
+      - name: Generate CycloneDX SBOM
+        run: python3 scripts/generate_sbom.py --output build/sbom.json
+      - name: Upload SBOM
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sgi-sbom-${{ github.run_number }}
+          path: build/sbom.json
+          if-no-files-found: error
+
+  analyze:
+    needs: static-checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - run: flutter analyze --no-fatal-infos
+
+  test:
+    needs: static-checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - run: flutter test --coverage
+      - name: Archive test coverage
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: coverage-lcov
+          path: coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 14
+
+  build-android:
+    needs: [analyze, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+      - run: flutter pub get
+      - name: Build obfuscated Android release APK
+        run: |
+          version="$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml | head -n 1)"
+          flutter build apk --release --obfuscate --split-debug-info=build/symbols/android \
+            --dart-define=SGI_BUILD_COMMIT=${{ github.event.pull_request.head.sha || github.sha }} \
+            --dart-define=SGI_BUILD_VERSION="$version"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+      - name: Archive Android symbols privately
+        if: github.event.repository.private == true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: android-obfuscation-symbols-${{ github.run_number }}
+          path: build/symbols/android/
+          if-no-files-found: error
+          retention-days: 90
+
+  build-windows:
+    needs: [analyze, test]
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Install unzip (required by the Flutter setup action on Windows)
+        run: choco install unzip -y --no-progress
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+      - run: flutter pub get
+      - name: Build obfuscated Windows release
+        # windows-latest defaults to PowerShell; this step uses the Git Bash
+        # that ships with the runner so sed and line continuations work.
+        shell: bash
+        run: |
+          version="$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml | head -n 1)"
+          flutter build windows --release --obfuscate --split-debug-info=build/symbols/windows \
+            --dart-define=SGI_BUILD_COMMIT=${{ github.event.pull_request.head.sha || github.sha }} \
+            --dart-define=SGI_BUILD_VERSION="$version"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-windows
+          path: build/windows/x64/runner/Release/
+      - name: Archive Windows symbols privately
+        if: github.event.repository.private == true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: windows-obfuscation-symbols-${{ github.run_number }}
+          path: build/symbols/windows/
+          if-no-files-found: error
+          retention-days: 90
+
+  build-ios:
+    needs: [analyze, test]
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+      - run: flutter pub get
+      - name: Build obfuscated iOS release
+        run: |
+          version="$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml | head -n 1)"
+          flutter build ios --release --no-codesign --obfuscate --split-debug-info=build/symbols/ios \
+            --dart-define=SGI_BUILD_COMMIT=${{ github.event.pull_request.head.sha || github.sha }} \
+            --dart-define=SGI_BUILD_VERSION="$version"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-ios
+          path: build/ios/iphoneos/
+      - name: Archive iOS symbols privately
+        if: github.event.repository.private == true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ios-obfuscation-symbols-${{ github.run_number }}
+          path: build/symbols/ios/
+          if-no-files-found: error
+          retention-days: 90

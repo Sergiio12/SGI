@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Sergio Asensio Rodriguez
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+name: Validate official notifications feed
+
+# Publishing is handled outside this repository by the maintainer's private
+# signing tooling. CI must not push an unsigned feed to channel/: that would
+# overwrite the signed envelope the app requires.
+on:
+  push:
+    branches:
+      - main
+      - master
+      - desarrollo
+    paths:
+      - docs/official_notifications.json
+      - scripts/publish_official_notifications.py
+      - .github/workflows/official-notifications.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sgi-official-notifications
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: "Validate the source feed"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Self-test the validator
+        run: python3 scripts/publish_official_notifications.py --self-test
+      - name: Validate the feed
+        run: python3 scripts/publish_official_notifications.py --validate-only

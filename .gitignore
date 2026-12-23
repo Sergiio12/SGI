@@ -1,0 +1,132 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+$null
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.bak
+*.orig
+*.rej
+*~
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.fvm/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android and platform build artifacts / machine-specific configuration
+/android/build/
+/android/app/build/
+/android/.gradle/
+/android/.kotlin/
+/android/local.properties
+/android/app/debug
+/android/app/profile
+/android/app/release
+/ios/Flutter/Generated.xcconfig
+/ios/Flutter/flutter_export_environment.sh
+/ios/Flutter/ephemeral/
+/ios/Pods/
+/macos/Flutter/GeneratedPluginRegistrant.swift
+/macos/Flutter/ephemeral/
+/macos/Pods/
+/windows/flutter/ephemeral/
+/linux/flutter/ephemeral/
+/linux/flutter/generated_plugin_registrant.cc
+/linux/flutter/generated_plugin_registrant.h
+/linux/flutter/generated_plugins.cmake
+/windows/flutter/generated_plugin_registrant.h
+
+# Release signing material must stay outside Git
+/android/key.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.mobileprovision
+
+# Local build credentials and environment overrides
+.env
+.env.*
+!.env.example
+.envrc
+
+# Local platform build outputs
+*.apk
+*.ipa
+*.xcarchive
+*.xcuserstate
+**/xcuserdata/
+
+windows/flutter/generated_plugin_registrant.cc
+windows/flutter/generated_plugins.cmake
+
+# Python and Node tooling caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.nox/
+.coverage
+coverage.xml
+
+# Renders del arnes visual (tool/visual), no son fuente
+/screenshots/
+
+# Release binaries are attached to GitHub Releases, not committed to Git.
+# Keep a local copy in dist/ for testing; it is intentionally untracked.
+/dist/
+
+# Internal AI-agent workspace (session notes, raw audits, local specs).
+# It is maintainer-only material and is not part of the public repository.
+/.aiagents/
+
+# Local scratch output (test logs, tour screenshots, one-off scripts).
+/.tmp/
+/tool/tmp_parse.ps1
+
+# Local private workspace data, artifacts and outputs
+/private/
+/data/
+/artifacts/
+/cache/
+/logs/
+/temp/
+/reports/

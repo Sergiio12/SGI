@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Sergio Asensio Rodriguez
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Referenced by CONTRIBUTING.md (git config core.hooksPath .githooks).
+# The checks are heuristics: they do not replace `flutter analyze` / `flutter test`.
+bash scripts/checks/run_all.sh || exit 1

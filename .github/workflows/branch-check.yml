@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: 2026 Sergio Asensio Rodriguez
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+name: Branch check
+
+# Lightweight gate for working branches: real `flutter gen-l10n`,
+# `flutter analyze` and `flutter test` on every push and pull request
+# outside the main/desarrollo branches, without the
+# release builds those branches already run in ci.yml.
+on:
+  push:
+    branches-ignore: [ main, master, desarrollo ]
+  pull_request:
+    branches-ignore: [ main, master, desarrollo ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sgi-branch-check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Keep CI reproducible; update this deliberately with the README prerequisites.
+  FLUTTER_VERSION: '3.50.1'
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '26'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.x'
+      - name: Install static-check parser
+        run: npm ci --prefix scripts/checks --no-audit --no-fund
+      - name: Run repository static checks
+        run: bash scripts/checks/run_all.sh
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Validate ARB files (gen-l10n)
+        run: flutter gen-l10n
+      - name: Analyze
+        id: analyze
+        continue-on-error: true
+        run: |
+          set +e
+          timeout 5m flutter analyze --no-fatal-infos --machine > analyze-machine.log 2>&1
+          status=$?
+          cat analyze-machine.log
+          python3 scripts/checks/emit_analyzer_annotations.py analyze-machine.log
+          exit $status
+      - name: Fail if analysis failed
+        if: steps.analyze.outcome == 'failure'
+        run: exit 1
+      - name: Tests
+        run: flutter test

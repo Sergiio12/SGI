@@ -1,0 +1,22 @@
+# Authors & Maintainers — SGI
+
+Este archivo lista la autoria conforme a la convencion open-source AUTHORS.
+
+Author & Owner (copyright holder):
+  Sergio Asensio Rodriguez — https://github.com/Sergiio12
+  Role: Architect, Lead Developer, Product Owner, Security Owner
+  Copyright: (c) 2026-present — All rights reserved.
+  Contact: via GitHub Issues in https://github.com/Sergiio12/SGI
+
+Maintainers:
+  (Actualmente solo el autor. Los colaboradores aceptados via PR se listaran aqui.)
+
+Contributors:
+  Ver historial de commits y CONTRIBUTING.md. Las contribuciones se conceden
+  bajo PolyForm-Noncommercial-1.0.0 y no transfieren titularidad.
+
+Trademark:
+  "SGI" y "Sistema de Gestion Integral" son denominaciones del titular.
+
+SPDX-FileCopyrightText: 2026 Sergio Asensio Rodriguez
+SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0

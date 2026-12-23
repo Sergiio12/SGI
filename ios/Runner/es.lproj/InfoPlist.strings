@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "SGI utiliza la cámara solo cuando eliges adjuntar una foto a un registro de aparcamiento.";
+"NSFaceIDUsageDescription" = "Usa Face ID para desbloquear SGI en este dispositivo si activas el desbloqueo biométrico.";
+"NSLocationWhenInUseUsageDescription" = "SGI utiliza tu ubicación mientras usas la app para guardar dónde aparcaste y mostrar lugares cercanos en el mapa.";
+"NSPhotoLibraryUsageDescription" = "Elige una foto de tu fototeca para adjuntarla a un registro de SGI.";

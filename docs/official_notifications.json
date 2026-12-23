@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "notifications": [
+    {
+      "id": "2026-12-10-prueba-avisos",
+      "title": "Notificación de prueba",
+      "body": "Esto es una prueba del canal de avisos oficiales. Si ves este mensaje en la bandeja, el sistema funciona de principio a fin. Se retirará después de la prueba.",
+      "publishedAt": "2026-12-10T22:12:27Z",
+      "type": "info"
+    }
+  ]
+}

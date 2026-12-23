@@ -1,0 +1,6 @@
+# Copy to android/key.properties for local release builds.
+# Never commit the copied file or the keystore.
+storeFile=/absolute/path/to/sgi-release.jks
+storePassword=replace-me
+keyAlias=sgi-release
+keyPassword=replace-me

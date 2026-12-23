@@ -1,0 +1,2 @@
+# Known OSV matches, acknowledged with justification. New matches fail CI.
+# Remove an entry as soon as its dependency is upgraded or removed.

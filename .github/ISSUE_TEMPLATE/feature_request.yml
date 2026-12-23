@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Sergio Asensio Rodriguez
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+name: Feature request
+description: Suggest a focused improvement for SGI
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        SGI is a personal offline-first project with a single maintainer. Explain the problem before the solution. Do not include personal data. Check docs/FUNCTIONAL_GUIDE.md and docs/TROUBLESHOOTING.md for current scope and known limits first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or impossible today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: This request does not require a first-party backend, analytics or tracking.
+          required: true

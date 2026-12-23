@@ -1,0 +1,30 @@
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    # `(_, __, ___)` is the established wildcard style for discarded callback
+    # parameters across the codebase; collapsing them to `_` would hurt
+    # readability for no functional gain.
+    unnecessary_underscores: false
+
+    # Never leave `print` in shipped code: it writes to stdout in release too
+    # and can leak technical detail. Use lib/utils/logging.dart instead.
+    avoid_print: true
+    empty_catches: true
+    prefer_final_locals: true
+    unawaited_futures: true
+
+# Rules deliberately NOT enabled yet (pending incremental cleanup; see the
+# local checks documented in scripts/checks/README.md):
+#   avoid_catches_without_on_clause -> 308 call sites
+# Enabling it today would still fail `flutter analyze` in CI. It remains
+# tracked follow-up work, not silently dropped.

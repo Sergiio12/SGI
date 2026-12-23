@@ -1,0 +1,50 @@
+SGI — Sistema de Gestion Integral
+Copyright (c) 2026 Sergio Asensio Rodriguez — All rights reserved.
+SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+Repository: https://github.com/Sergiio12/SGI
+
+Este archivo se incluye conforme a la practica REUSE / Apache NOTICE.
+
+TITULARIDAD
+-----------
+Autor y titular de derechos: Sergio Asensio Rodriguez.
+Contacto: via GitHub https://github.com/Sergiio12/SGI (Issues).
+
+LICENCIA
+--------
+El codigo de SGI es Source-Available, NO Open Source (OSI).
+La licencia es la oficial PolyForm Noncommercial License 1.0.0
+(SPDX: PolyForm-Noncommercial-1.0.0): se permite el uso no comercial,
+incluido el estudio personal, asi como modificar y distribuir el software
+para fines no comerciales, siempre que se conserven el texto de la licencia
+y los avisos Required Notice. NO se permite el uso comercial. Cualquier uso
+comercial requiere autorizacion escrita del titular.
+
+TERCEROS
+--------
+SGI incorpora dependencias bajo sus propias licencias (MIT, BSD, Apache-2.0, OFL, etc.):
+Flutter SDK, provider, uuid, intl, path_provider, file_picker, flutter_animate,
+flutter_slidable, flutter_local_notifications, timezone, flutter_timezone,
+flutter_quill, fl_chart, local_auth, cryptography, flutter_secure_storage,
+package_info_plus, url_launcher, share_plus, geolocator, http, flutter_map,
+latlong2, cached_network_image, flutter_cache_manager, image_picker, pdf,
+excel, archive, y otras listadas en pubspec.yaml / pubspec.lock.
+
+Documentación técnica, auditorías y guías: ver docs/README.md y
+https://github.com/Sergiio12/SGI. Las tipografías embebidas conservan sus
+licencias (assets/fonts). Revisado: 2026-12-21.
+
+Cada dependencia conserva su copyright y licencia originales. Esta NOTICE no
+altera ni sustituye esas licencias.
+
+PROVENIENCIA CRIPTOGRAFICA
+---------------------------
+Cada release etiquetado vX.Y.Z incluye:
+ - Git tag firmado (si se firma) y commit hash verificable en GitHub.
+ - SBOM / provenance attestations generadas por CI (ver docs/PROVENANCE.md).
+ - Huella de build visible en Ajustes > Acerca de > Info tecnica.
+
+La verificacion de autoria NO depende de codigo oculto u ofuscado; es
+criptograficamente verificable y auditable publicamente.
+
+Ver docs/LICENSING.md y docs/PROVENANCE.md para detalles.

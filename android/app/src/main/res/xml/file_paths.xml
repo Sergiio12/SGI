@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Sergio Asensio Rodriguez -->
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Verified update downloads only: UpdatePolicyService.updateDirectoryName. -->
+    <cache-path name="sgi_updates" path="sgi_updates/" />
+</paths>

@@ -1,0 +1,3529 @@
+{
+  "@@locale": "en",
+  "@@last_modified": "2026-05-19",
+  "appTitle": "SGI",
+  "@appTitle": {
+    "description": "The application title"
+  },
+  "navDashboard": "Dashboard",
+  "navTasks": "Tasks",
+  "navProjects": "Projects",
+  "navGoals": "Goals",
+  "navNotes": "Notes",
+  "navDiary": "Diary",
+  "task": "Task",
+  "tasks": "Tasks",
+  "project": "Project",
+  "projects": "Projects",
+  "goal": "Goal",
+  "goals": "Goals",
+  "note": "Note",
+  "notes": "Notes",
+  "tag": "Tag",
+  "tags": "Tags",
+  "createTask": "New Task",
+  "createProject": "New Project",
+  "createGoal": "New Goal",
+  "createNote": "New Note",
+  "editTask": "Edit Task",
+  "editProject": "Edit Project",
+  "editGoal": "Edit Goal",
+  "editNote": "Edit Note",
+  "delete": "Delete",
+  "cancel": "Cancel",
+  "save": "Save",
+  "search": "Search",
+  "searchTasks": "Search tasks...",
+  "filter": "Filter",
+  "clearFilters": "Clear filters",
+  "sortBy": "Sort by",
+  "generalProgress": "Overall progress",
+  "projectsGlobalProgress": "Your overall progress",
+  "projectsAll": "All",
+  "projectsActiveCount": "Active",
+  "projectsPausedCount": "Paused",
+  "projectsCompletedCount": "Completed",
+  "projectsSecondaryTitle": "Your projects",
+  "projectsViewAll": "View all",
+  "projectsShowLess": "Show less",
+  "projectsFilterEmpty": "No projects in this status",
+  "projectPlanned": "Planned",
+  "projectTasksLabel": "Tasks",
+  "projectTargetDate": "Target date",
+  "projectLinkedGoal": "Goal",
+  "allCaughtUp": "No pending tasks",
+  "allCaughtUpMessage": "Your task list is up to date.",
+  "statusPending": "Pending",
+  "statusInProgress": "In Progress",
+  "statusCompleted": "Completed",
+  "statusCancelled": "Cancelled",
+  "priorityLow": "Low",
+  "priorityMedium": "Medium",
+  "priorityHigh": "High",
+  "priorityUrgent": "Urgent",
+  "dueDate": "Due date",
+  "noDueDate": "No date",
+  "noProject": "No project",
+  "overdue": "Overdue",
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "thisWeek": "This week",
+  "all": "All",
+  "subtasks": "Subtasks",
+  "addSubtask": "Add subtask",
+  "taskCompleted": "Task completed",
+  "taskCreated": "Task created",
+  "taskDeleted": "Task deleted",
+  "noteSaved": "Note saved",
+  "noteDeleted": "Note deleted",
+  "trash": "Trash",
+  "emptyTrash": "Empty trash",
+  "restore": "Restore",
+  "permanentlyDelete": "Delete permanently",
+  "settings": "Settings",
+  "appearance": "Appearance",
+  "theme": "Theme",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "notifications": "Notifications",
+  "about": "About",
+  "version": "Version",
+  "totalTasks": "Total tasks",
+  "completedTasks": "Completed",
+  "pendingTasks": "Pending",
+  "overdueTasks": "Overdue",
+  "activeProjects": "Active projects",
+  "recentNotes": "Recent notes",
+  "noData": "No data available",
+  "loading": "Loading...",
+  "itemCreated": "Created",
+  "itemUpdated": "Updated",
+  "emptyState": "Nothing here yet",
+  "emptyStateDescription": "Start by creating your first item",
+  "confirm": "Confirm",
+  "yes": "Yes",
+  "no": "No",
+  "retry": "Retry",
+  "errorOccurred": "An error occurred",
+  "invalidNumber": "Enter a valid number",
+  "unexpectedError": "Unexpected error",
+  "sortPriority": "Priority",
+  "sortDueDate": "Due date",
+  "sortCreatedAt": "Created date",
+  "sortTitle": "Title",
+  "sortAlphabetical": "Alphabetical",
+  "status": "Status",
+  "onlyWithDescription": "With description",
+  "onlyWithProject": "With project",
+  "active": "Active",
+  "paused": "Paused",
+  "abandoned": "Abandoned",
+  "allItems": "All items",
+  "details": "Details",
+  "description": "Description",
+  "objective": "Objective",
+  "metric": "Metric",
+  "horizon": "Horizon",
+  "color": "Color",
+  "emoji": "Emoji",
+  "notebook": "Notebook",
+  "content": "Content",
+  "attachments": "Attachments",
+  "calendar": "Calendar",
+  "dataManagement": "Data Management",
+  "exportData": "Export backup",
+  "importData": "Restore backup",
+  "clearAllData": "Clear all data",
+  "noTasks": "No tasks",
+  "tagColor": "Tag color",
+  "tagName": "Tag name",
+  "noResults": "No results found",
+  "searchInNotes": "Search in notes",
+  "searchInProjects": "Search in projects",
+  "searchInGoals": "Search in goals",
+  "page": "Page",
+  "quickCapture": "Quick Capture",
+  "statistics": "Statistics",
+  "tasksByStatus": "Tasks by status",
+  "projectsProgress": "Projects progress",
+  "goalsProgress": "Goals progress",
+  "productivityTrend": "Productivity trend",
+  "last7Days": "Last 7 days",
+  "thisMonth": "This month",
+  "widgets": "Home widgets",
+  "goalMonthly": "Monthly",
+  "goalQuarterly": "Quarterly",
+  "goalYearly": "Yearly",
+  "goalsFeatured": "Featured goals",
+  "goalsOthers": "Other goals",
+  "goalsMain": "Main goal",
+  "goalsHorizonEmpty": "No goals in this period yet",
+  "goalsOnTrackTitle": "You're on the right track!",
+  "goalsOnTrackBody": "You've completed {completed} of {total} goals",
+  "@goalsOnTrackBody": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "allYears": "All years",
+  "allYearsShort": "All",
+  "moveToTrashTitle": "Move to trash",
+  "moveToTrashContent": "You can restore it from the trash if you change your mind.",
+  "sortRecent": "Recent",
+  "goalAdd": "Add",
+  "goalUpdateProgress": "Update progress",
+  "goalNameHint": "Goal name",
+  "goalProgressMetric": "Progress metric",
+  "goalCurrent": "Current",
+  "goalTarget": "Target",
+  "goalChooseColor": "Choose color",
+  "goalLinkedProjects": "Linked projects",
+  "goalNoLinkedProjects": "No linked projects",
+  "goalNoTagsAvailable": "No tags available. Create one from Settings.",
+  "goalPaused": "Paused",
+  "goalAbandoned": "Abandoned",
+  "goalNeedsName": "Goal needs a name",
+  "goalNotStarted": "Not started",
+  "goalInProgress": "In progress",
+  "goalCurrentPeriod": "Current period",
+  "goalPeriodEndsOn": "Ends {date}",
+  "@goalPeriodEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalExpectedProgress": "Expected today: {percent}%",
+  "@goalExpectedProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "goalBehindSchedule": "Behind pace",
+  "goalOnTrack": "On pace",
+  "goalProgressUpdated": "Progress updated",
+  "startDate": "Start date",
+  "projectPause": "Pause",
+  "projectResume": "Resume",
+  "projectReopen": "Reopen",
+  "projectOverdue": "Overdue",
+  "projectDueSoon": "Due soon",
+  "justNow": "just now",
+  "allNotebooks": "All notebooks",
+  "listView": "List view",
+  "gridView": "Grid view",
+  "emptyNotes": "No notes",
+  "emptyNotesSubtitle": "Capture your ideas, references and thoughts",
+  "titleRequired": "Title is required",
+  "discardTitle": "Discard changes?",
+  "discardContent": "You have unsaved changes. Are you sure you want to leave?",
+  "discard": "Discard",
+  "notesDeleted": "note(s) deleted",
+  "undo": "Undo",
+  "selectNotebook": "Select notebook",
+  "moveToNotebook": "Move to notebook",
+  "noTags": "No tags",
+  "createNewTag": "Create new tag",
+  "accept": "Accept",
+  "searchNotebook": "Search notebook...",
+  "newNotebook": "New notebook...",
+  "unscheduled": "Unscheduled",
+  "heatmap": "Activity heatmap",
+  "newTaskWithStatus": "New task · {status}",
+  "@newTaskWithStatus": {
+    "placeholders": {
+      "status": {
+        "type": "Object"
+      }
+    }
+  },
+  "onboardingContinue": "Continue",
+  "onboardingStart": "Start",
+  "onboardingAccentColor": "Accent color",
+  "onboardingChooseLanguage": "Choose your language",
+  "onboardingLanguageDesc": "Select the language in which you want to use the app.",
+  "onboardingSpanish": "Español",
+  "onboardingEnglish": "English",
+  "loadingReady": "All ready",
+  "notificationTaskUpdated": "Task updated",
+  "notificationProjectCreated": "Project created: {title}",
+  "@notificationProjectCreated": {
+    "placeholders": {
+      "title": {
+        "type": "Object"
+      }
+    }
+  },
+  "notificationTrashEmptied": "Trash emptied",
+  "notificationErrorTaskCreate": "Error creating task",
+  "notificationErrorTaskUpdate": "Error updating task",
+  "notificationErrorTaskToggle": "Error changing task status",
+  "notificationErrorTaskMove": "Error moving task",
+  "notificationErrorTaskDelete": "Error deleting task",
+  "notificationErrorTaskRestore": "Error restoring task",
+  "notificationErrorTaskPermanentDelete": "Error permanently deleting task",
+  "weekdayMonday": "Monday",
+  "weekdayTuesday": "Tuesday",
+  "weekdayWednesday": "Wednesday",
+  "weekdayThursday": "Thursday",
+  "weekdayFriday": "Friday",
+  "weekdaySaturday": "Saturday",
+  "weekdaySunday": "Sunday",
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "dailyIntention": "Daily intention",
+  "dailyPlanSaveFailed": "Could not save this day. Your changes are still here; please try again.",
+  "weeklyCalendar": "Weekly Calendar",
+  "estimatedHours": "Estimated hours",
+  "actualHours": "Actual hours",
+  "reminderMinutes": "Reminder (min)",
+  "titleField": "Title",
+  "estimated": "Estimated",
+  "actual": "Actual",
+  "searchAllTypes": "All",
+  "searchTypeTask": "Tasks",
+  "searchTypeProject": "Projects",
+  "searchTypeNote": "Notes",
+  "searchTypeGoal": "Goals",
+  "searchTypeDiary": "Diary",
+  "searchTypeEvent": "Events",
+  "searchTypeBook": "Books",
+  "searchTypeMedia": "TV & Movies",
+  "searchTypeGame": "Games",
+  "searchTypeTrip": "Trips",
+  "searchTypeFinance": "Finance",
+  "linkedItems": "Linked Items",
+  "linkedTasks": "Linked Tasks",
+  "linkedNotes": "Linked Notes",
+  "linkedGoals": "Linked Goals",
+  "linkedProjects": "Linked Projects",
+  "noLinkedItems": "No linked items",
+  "linkToGoal": "Link to goal",
+  "linkNotes": "Link notes",
+  "selectProjects": "Select projects",
+  "unlink": "Unlink",
+  "settingsSearch": "Search settings...",
+  "settingsHeroTagline": "Your space, your way",
+  "settingsNoResults": "No results",
+  "settingsNoResultsFor": "No settings found for \"{query}\"",
+  "@settingsNoResultsFor": {
+    "placeholders": {
+      "query": {
+        "type": "Object"
+      }
+    }
+  },
+  "settingsData": "Data",
+  "settingsResetTitle": "Reset settings",
+  "settingsResetDesc": "Go back to factory configuration",
+  "settingsResetConfirm": "All saved preferences (theme, colors, notifications, etc.) will be cleared. Your data will not be affected.",
+  "settingsResetSuccess": "Settings reset",
+  "settingsAboutDesc": "Your second digital brain to organize tasks, projects, goals and notes.",
+  "settingsAppearanceSubtitle": "Theme, colors and typography",
+  "settingsNotificationsSubtitle": "Manage your alerts and reminders",
+  "settingsWidgetsSubtitle": "Preview the planned home screen widget",
+  "settingsDataSubtitle": "Backups, restore and storage",
+  "settingsCurrency": "Currency",
+  "settingsLanguage": "Language",
+  "settingsHapticFeedback": "Haptic feedback",
+  "settingsHapticFeedbackSubtitle": "Vibration on interactions",
+  "settingsPrivacy": "Privacy & Security",
+  "settingsCompactMode": "Compact mode",
+  "settingsCompactModeSubtitle": "Reduces spacing to show more content",
+  "settingsReduceMotion": "Reduce animations",
+  "settingsReduceMotionSubtitle": "Minimizes transitions and visual effects",
+  "settingsFontSize": "Font size",
+  "settingsFontScaleSmall": "Small",
+  "settingsFontScaleNormal": "Normal",
+  "settingsFontScaleLarge": "Large",
+  "settingsFontScaleExtraLarge": "Extra large",
+  "settingsSectionTheme": "THEME",
+  "settingsSectionAccent": "ACCENT COLOR",
+  "settingsSectionLayout": "LAYOUT",
+  "settingsSectionFontScale": "FONT SCALE",
+  "settingsSectionPreview": "PREVIEW",
+  "settingsPrivacySecurity": "Privacy & Security",
+  "settingsInfoSupport": "Info & Support",
+  "settingsLockTimeout": "Lock timeout",
+  "settingsLockAfter": "Lock after",
+  "settingsImmediately": "Immediately",
+  "progress": "Progress",
+  "settingsAbout": "About",
+  "settingsAboutSubtitle": "Version, licenses and credits",
+  "sectionMainMenu": "Main menu",
+  "sectionPlanning": "Planning",
+  "dailySummary": "Daily summary",
+  "dailySummaryTime": "Notification time",
+  "dailySummaryTimezone": "Timezone",
+  "archive": "Archive",
+  "diary": "Diary",
+  "diaryNewEntry": "New entry",
+  "diaryEditEntry": "Edit entry",
+  "diaryViewYear": "Year",
+  "diaryViewMonth": "Month",
+  "diaryViewWeek": "Week",
+  "diaryWriteHere": "Write your thoughts here...",
+  "diaryEntryDeleted": "Entry deleted",
+  "diaryEntrySaved": "Entry saved",
+  "diaryDeleteConfirm": "Delete this entry?",
+  "diaryDeleteConfirmMsg": "This action cannot be undone.",
+  "diaryUnsavedTitle": "Discard changes",
+  "diaryUnsavedMsg": "You have unsaved changes. Are you sure you want to leave?",
+  "diaryKeepEditing": "Keep editing",
+  "diarySaveAndExit": "Save and exit",
+  "diaryDiscard": "Discard",
+  "diarySaved": "Saved",
+  "diaryUnsaved": "Unsaved",
+  "diaryHowFeel": "How are you feeling?",
+  "diaryRating": "Rating",
+  "diaryWords": "{count} words",
+  "@diaryWords": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "diaryCharacters": "{count} characters",
+  "@diaryCharacters": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "diarySearchHint": "Search entries...",
+  "diaryEmptySubtitle": "Write your thoughts, ideas and memories",
+  "diaryTitleHint": "Title...",
+  "diaryDeleteEntryTitle": "Delete entry",
+  "diaryAllTags": "All tags",
+  "diaryPinned": "Pinned",
+  "diaryWordGoalSet": "Set daily goal",
+  "diaryWordGoalHint": "Words per day goal",
+  "diaryAddImage": "Add image",
+  "diaryRemoveImage": "Remove image",
+  "diaryExportPDF": "Export as PDF",
+  "diaryExportMarkdown": "Export as Markdown",
+  "diaryExportJSON": "Export as JSON",
+  "diaryExportSuccess": "Export completed",
+  "diaryExportError": "Export error",
+  "diaryTemplates": "Templates",
+  "diaryTemplateFree": "Free writing",
+  "diaryTemplateGratitude": "Gratitude journal",
+  "diaryTemplateReflection": "Daily reflection",
+  "diaryTemplateDream": "Dream journal",
+  "diaryTemplateMeeting": "Meeting notes",
+  "diaryTemplateFreeHint": "Write whatever comes to mind...",
+  "diaryTemplateGratitudeHint": "What are you grateful for today?",
+  "diaryTemplateReflectionHint": "What went well? What can I improve?",
+  "diaryTemplateDreamHint": "Describe your dream...",
+  "diaryTemplateMeetingHint": "Meeting topic, attendees, agreements...",
+  "diaryTemplateMood": "Mood tracker",
+  "diaryTemplateMoodHint": "How are you feeling today and why?",
+  "diaryTemplateIdea": "Idea capture",
+  "diaryTemplateIdeaHint": "A new idea, project or inspiration",
+  "diaryTemplateWeek": "Weekly review",
+  "diaryTemplateWeekHint": "Reflect on your week and plan the next one",
+  "diaryTemplateGratitudeBody": "## What I am grateful for today…\n\n1.  \n2.  \n3.  \n\n## What made this day special?\n\n \n\n## Who could I thank today?\n\n \n\n## What moment made me smile?\n\n \n",
+  "diaryTemplateReflectionBody": "## What went well today?\n\n-  \n-  \n-  \n\n## What can I improve?\n\n-  \n-  \n\n## What did I learn today?\n\n \n\n## My 3 priorities for tomorrow\n\n1.  \n2.  \n3.  \n",
+  "diaryTemplateDreamBody": "## What did I dream?\n\n \n\n## What emotions did I feel in the dream?\n\n \n\n## Were there people I know? Who?\n\n \n\n## How did I feel when I woke up?\n\n \n\n## Possible interpretation or connection to my life\n\n \n",
+  "diaryTemplateMeetingBody": "## Overview\n\n**Topic:**  \n\n**Date:**  \n\n**Attendees:**  \n\n## Discussion points\n\n1.  \n2.  \n3.  \n\n## Agreements and decisions\n\n-  \n-  \n\n## Next steps\n\n- [ ]  \n- [ ]  \n- [ ]  \n\n## Additional notes\n\n \n",
+  "diaryTemplateMoodBody": "## How do I feel today?\n\n \n\n## Why do I feel this way?\n\n \n\n## What can I do to improve my mood?\n\n \n\n## Something positive that happened today\n\n \n",
+  "diaryTemplateIdeaBody": "## What is the idea?\n\n \n\n## Why is it important?\n\n \n\n## What resources do I need?\n\n \n\n## First steps to make it happen\n\n1.  \n2.  \n3.  \n\n## Who else could be involved?\n\n \n",
+  "diaryTemplateWeekBody": "## Week summary\n\n**Three things I achieved:**\n1.  \n2.  \n3.  \n\n**The best moment of the week:**  \n\n**The biggest challenge:**  \n\n**What I learned this week:**  \n\n**Something I would like to improve next week:**  \n\n**My intentions for next week:**\n-  \n-  \n-  \n",
+  "diaryPromptMorning": "What is your intention for today?",
+  "diaryTapToCreate": "Tap to create entry",
+  "diaryNoEntriesDay": "No entries this day",
+  "diaryEntrySingular": "entry",
+  "diaryEntryPlural": "entries",
+  "navFinance": "Finance",
+  "financeTitle": "Finance",
+  "financeReportTitle": "Finance report",
+  "financeIncome": "Income",
+  "financeExpense": "Expenses",
+  "financeNewTransaction": "New transaction",
+  "financeEditTransaction": "Edit transaction",
+  "financeTransactionDetails": "Transaction details",
+  "financeAmount": "Amount",
+  "financeDescription": "Description",
+  "financeCategory": "Category",
+  "financeDate": "Date",
+  "financeNotes": "Notes",
+  "financeAdd": "Add",
+  "financeUpdate": "Update",
+  "financeNoTransactions": "No transactions",
+  "financeDaily": "Day",
+  "financeMonthly": "Month",
+  "financeYearly": "Year",
+  "financeExpensesByCategory": "Expenses by category",
+  "financeTransactions": "Transactions",
+  "financeEvolution": "Monthly evolution",
+  "financeSeeAll": "See all",
+  "financeConfigure": "Configure",
+  "navTrips": "Trips",
+  "trip": "Trip",
+  "trips": "Trips",
+  "createTrip": "New Trip",
+  "editTrip": "Edit Trip",
+  "tripDestination": "Destination",
+  "tripStartDate": "Start Date",
+  "tripEndDate": "End Date",
+  "tripCompanion": "Companion",
+  "tripRating": "Rating",
+  "tripNotes": "Notes",
+  "tripUpcoming": "Upcoming Trips",
+  "tripHistory": "History",
+  "tripNoUpcoming": "No trips planned",
+  "tripNoHistory": "No past trips",
+  "tripStatusPending": "Pending",
+  "tripStatusInProgress": "In Progress",
+  "tripStatusCompleted": "Completed",
+  "tripStatusCancelled": "Cancelled",
+  "tripPhotos": "Place photos",
+  "tripDeleteConfirm": "Delete this trip?",
+  "tripDeleteConfirmMsg": "This action cannot be undone.",
+  "tripDeleted": "Trip deleted",
+  "tripOpenInMaps": "Open in Google Maps",
+  "tripUseCurrentLocation": "Use current location",
+  "tripsLocationWarningTitle": "Location off",
+  "tripsLocationWarningBody": "Turn on device location and allow SGI to use it. The Trips section may not work correctly.",
+  "financeSearchHint": "Search transactions...",
+  "financeAll": "All",
+  "financeNoResults": "No results",
+  "financeNoResultsMsg": "Try different filters or clear the search",
+  "financeDeleted": "Transaction deleted",
+  "financeUndo": "Undo",
+  "financeExport": "Export",
+  "financeExportSuccess": "File ready to share",
+  "financeExportError": "Could not export the file",
+  "financeAnalysis": "Expense analysis",
+  "financeAnalysisFor": "{category} expenses",
+  "@financeAnalysisFor": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "financeAnalysisTotal": "Total spent",
+  "financeAnalysisEmpty": "No expenses in this period",
+  "financeAnalyze": "Analyze",
+  "financeMonthlyBudget": "Monthly budget",
+  "financePlannedIncome": "Planned income",
+  "financePlannedExpenses": "Planned expenses",
+  "financeTapToSetBudget": "Tap to set your budget",
+  "financeCategoryLimits": "Limits by category",
+  "financeCategoryLimitsHint": "Optional. Spending over a limit is highlighted.",
+  "financeLimit": "Limit",
+  "financeOverLimit": "Over limit",
+  "financeSaveBudget": "Save budget",
+  "financeManageCategories": "Manage categories",
+  "financeEditCategory": "Edit category",
+  "financeCategoryName": "Category name",
+  "financeAddCategory": "Add category",
+  "financeSaveChanges": "Save changes",
+  "financeDeleteCategoryTitle": "Delete category",
+  "financeDeleteCategoryMsg": "The category \"{name}\" will be permanently deleted.",
+  "@financeDeleteCategoryMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "financeCategoryNameEmpty": "Name cannot be empty",
+  "financeCategoryExists": "A category with that name already exists",
+  "financeRecurring": "Recurring",
+  "financeRecurringTransactions": "Recurring transactions",
+  "financeNewRecurring": "New recurring transaction",
+  "financeEditRecurring": "Edit recurring transaction",
+  "financeFrequency": "Frequency",
+  "financeFreqDaily": "Daily",
+  "financeFreqWeekly": "Weekly",
+  "financeFreqMonthly": "Monthly",
+  "financeFreqYearly": "Yearly",
+  "financeRepeatEvery": "Repeat every",
+  "financePeriodDays": "days",
+  "financePeriodWeeks": "weeks",
+  "financePeriodMonths": "months",
+  "financePeriodYears": "years",
+  "financeEndDate": "End date",
+  "financeNoEndDate": "No end date",
+  "financeNext": "Next",
+  "financeNoRecurring": "No recurring transactions",
+  "financeNoRecurringMsg": "Create templates for expenses that repeat (rent, subscriptions...)",
+  "financeRecurringSaved": "Recurring transaction saved",
+  "financeRecurringDeleted": "Recurring transaction deleted",
+  "financePause": "Pause",
+  "financeResume": "Resume",
+  "financeTypeExpense": "Expense",
+  "financeTypeIncome": "Income",
+  "financeSelectCategory": "Select a category",
+  "financeNotesOptional": "Notes (optional)",
+  "financeInvalidAmount": "Enter a valid amount",
+  "financeClearFilters": "Clear filters",
+  "financeStartDate": "Start date",
+  "newEvent": "New event",
+  "editEvent": "Edit event",
+  "events": "Events",
+  "holidays": "Holidays",
+  "noActivities": "No activities",
+  "longPressToAdd": "Long press a day to add",
+  "whatToCreate": "What do you want to create?",
+  "favoritesOnly": "Favorites only",
+  "eventSearchHint": "Search events...",
+  "filterEvents": "Filter events",
+  "agendaList": "Schedule",
+  "upcomingEvents": "Upcoming events",
+  "noUpcomingEvents": "No upcoming events",
+  "eventDuplicated": "Event duplicated",
+  "openLink": "Open link",
+  "calendarChangeView": "Change view",
+  "recurrenceCountInvalid": "Enter a valid number of occurrences",
+  "recurrenceEndDateRequired": "Choose an end date",
+  "recurrenceEndDateInvalid": "End date must be after the start",
+  "edit": "Edit",
+  "author": "Author",
+  "bookTitle": "Title",
+  "bookPageCount": "Page count",
+  "bookCurrentPage": "Current page",
+  "seasonCount": "Seasons",
+  "episodeCount": "Episodes",
+  "tripDateRangeInvalid": "The end date cannot be before the start date",
+  "eventEndBeforeStart": "The end cannot be before the start",
+  "categories": "Categories",
+  "unknownAuthor": "Unknown",
+  "movie": "Movie",
+  "series": "Series",
+  "synopsis": "Synopsis",
+  "score": "Score",
+  "genres": "Genres",
+  "mediaStatusWatching": "Watching",
+  "mediaStatusCompleted": "Completed",
+  "mediaStatusPlanned": "Plan to watch",
+  "mediaStatusDropped": "Dropped",
+  "gameStatusPlaying": "Playing",
+  "gameStatusCompleted": "Completed",
+  "gameStatusPlanned": "Wishlist",
+  "gameStatusDropped": "Dropped",
+  "gamePlatforms": "Platforms",
+  "gamePlatformRequired": "Choose at least one platform",
+  "game": "Game",
+  "bookStatusReading": "Reading",
+  "bookStatusCompleted": "Read",
+  "bookStatusDropped": "Dropped",
+  "noContent": "Nothing here yet",
+  "emptyMediaSubtitle": "Add movies and series to get started",
+  "emptyGamesSubtitle": "Add video games to get started",
+  "emptyBooksSubtitle": "Add books to get started",
+  "wantToRead": "Want to read",
+  "statusPaused": "On hold",
+  "myNotes": "My notes",
+  "myRating": "My rating",
+  "notRated": "Not rated",
+  "readingProgress": "Reading progress",
+  "searchMediaHint": "Search movies and series...",
+  "searchNotificationsHint": "Search announcements...",
+  "searchGamesHint": "Search your games...",
+  "personalRating": "Personal rating",
+  "yourImpressions": "Your thoughts...",
+  "searchMediaEmpty": "Search for a movie or series",
+  "searchGamesEmpty": "Search for a game",
+  "editBook": "Edit book",
+  "searchOpenLibrary": "Search books or authors...",
+  "loadMoreResults": "Load more results",
+  "searchBookEmpty": "Search for a book",
+  "bookSearchFailed": "Could not reach Open Library. Check your connection or add the book manually.",
+  "mediaSearchFailed": "Could not reach the catalogue. Check your connection or add the title manually.",
+  "gamesSearchFailed": "Could not reach the catalogue. Check your connection or add the title manually.",
+  "catalogManualEntry": "Add manually",
+  "catalogManualEntryHint": "Type the title above and tap \"Add manually\". You can fill in the rest later.",
+  "pinnedNotes": "Pinned",
+  "metricsTasksSubtitle": "Key views for your tasks",
+  "metricsProjectsSubtitle": "Complete overview of your projects",
+  "metricsGoalsSubtitle": "Performance and progress of your goals",
+  "metricsNotesSubtitle": "Quick summary of your notes and notebooks",
+  "untitled": "Untitled",
+  "clearDay": "Clear day",
+  "noTasksForDate": "You have no tasks scheduled for this date.",
+  "dueThisDay": "Due this day",
+  "reflection": "Reflection",
+  "navMedia": "TV & Movies",
+  "navGames": "Games",
+  "navBooks": "Books",
+  "helpTitle": "Help",
+  "helpQuickCapture": "Create tasks, notes, projects and more from any screen with the + button.",
+  "quickCaptureHint": "What do you have in mind?",
+  "quickCaptureSyntax": "Write it naturally: “Call the manager tomorrow at 6:30pm #work !high @launch”",
+  "quickCaptureMenuHint": "Capture in one line, or choose where it goes.",
+  "appearanceThemeLightSubtitle": "Light background, dark text",
+  "appearanceThemeDarkSubtitle": "Dark background, light text",
+  "appearanceThemeSystemSubtitle": "Follows your device settings",
+  "appearanceDynamicColor": "System color",
+  "appearanceDynamicColorSubtitle": "Builds a Material 3 palette from your accent color",
+  "appearanceAccentNote": "Accents keep working in both modes",
+  "settingsSectionEffects": "EFFECTS",
+  "appearanceCornerRadius": "Corner radius",
+  "appearanceCornerRadiusSubtitle": "Roundness of cards, inputs and buttons",
+  "appearanceAnimationSpeed": "Animation speed",
+  "appearanceAnimationSpeedSubtitle": "Higher values animate faster",
+  "appearanceOledBlack": "Pure black (OLED)",
+  "appearanceOledBlackSubtitle": "True black background to save battery",
+  "appearanceReduceTransparency": "Reduce transparency",
+  "appearanceReduceTransparencySubtitle": "Replaces blurred surfaces with solid colors",
+  "clearSearch": "Clear search",
+  "intentionHint": "What is the most important thing you want to achieve today?",
+  "cancelledTasks": "Cancelled",
+  "startTime": "Start",
+  "endTime": "End",
+  "metricsTasksTitle": "Task metrics",
+  "metricsProjectsTitle": "Project metrics",
+  "metricsGoalsTitle": "Goal metrics",
+  "metricsNotesTitle": "Note metrics",
+  "total": "Total",
+  "overallProgress": "Overall progress",
+  "focusTasks": "Focus tasks",
+  "nothingUrgent": "Nothing urgent",
+  "noFocusTasksMsg": "No highlighted tasks to focus on right now.",
+  "withOverdueTasks": "With overdue tasks",
+  "upcomingDeadlines": "Upcoming deadlines",
+  "noUpcomingDeadlines": "No upcoming dates",
+  "noUpcomingDeadlinesMsg": "No projects with an upcoming deadline.",
+  "average": "Average",
+  "mostAdvancedGoals": "Most advanced goals",
+  "noActiveGoals": "No active goals",
+  "noActiveGoalsMsg": "Create your first goals to see more metrics.",
+  "topNotebooks": "Top notebooks",
+  "noNotebooks": "No notebooks",
+  "noNotebooksMsg": "Create notes to start organizing your ideas.",
+  "activeNotebook": "Active notebook",
+  "booksSubtitle": "Your personal library",
+  "addMediaItem": "Add movie or series",
+  "addGameItem": "Add game",
+  "addBookItem": "Add book",
+  "labelWithCount": "{label} ({count})",
+  "@labelWithCount": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteConfirmTitle": "Delete \"{name}\"?",
+  "@deleteConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsCount": "{count} results",
+  "@resultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "changelogSubtitle": "Discover the latest improvements and features added in this update.",
+  "changelogGotIt": "Got it!",
+  "changelogFullNotes": "View full technical notes",
+  "changelogTechnicalTitle": "Full technical notes",
+  "changelogSectionFeatures": "New features",
+  "changelogSectionImprovements": "Improvements and performance",
+  "changelogSectionSecurity": "Security and privacy",
+  "changelogTitle": "What's new",
+  "changelogVersion": "Version {version}",
+  "@changelogVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdatesSection": "App news",
+  "appUpdatesTitle": "Important changes",
+  "appUpdatesSubtitle": "Show a notice when there are major changes in the app",
+  "appUpdateDialogTitle": "New changes in SGI",
+  "appUpdateDialogMessage": "There are new changes in the app. It is worth taking a look.",
+  "appUpdateViewChanges": "View on GitHub",
+  "appUpdateDisable": "Don't show again",
+  "appUpdateSettingsHint": "You can turn these notices off in Settings > Notifications.",
+  "updatePolicyTitleOptional": "Optional update available",
+  "updatePolicyTitleRecommended": "Update recommended",
+  "updatePolicyTitleMandatory": "Update required",
+  "updatePolicyMessageOptional": "A new version of SGI is available. You can update whenever it suits you.",
+  "updatePolicyMessageRecommended": "A new version of SGI is available and updating is recommended.",
+  "updatePolicyMessageMandatory": "This version of SGI is no longer supported. To keep using the app, download and install the new version. Your local data is preserved.",
+  "updatePolicyVersionLine": "Installed: {installedVersion} (build {installedBuild}) · Available: {latestVersion} (build {latestBuild})",
+  "@updatePolicyVersionLine": {
+    "description": "Installed and available versions shown by the update policy gate.",
+    "placeholders": {
+      "installedVersion": {
+        "type": "String"
+      },
+      "installedBuild": {
+        "type": "int"
+      },
+      "latestVersion": {
+        "type": "String"
+      },
+      "latestBuild": {
+        "type": "int"
+      }
+    }
+  },
+  "updatePolicyDownload": "Download update",
+  "updatePolicyLater": "Later",
+  "updatePolicyReasonLabel": "Reason",
+  "updatePolicyShaLabel": "Verified SHA-256",
+  "updatePolicyInstallHint": "Installation is performed by the official Android installer. SGI never installs APKs silently or deletes your local data.",
+  "officialChannelSection": "Official channel",
+  "officialChannelTitle": "Official channel",
+  "officialChannelUsingGitHub": "Using GitHub Gist (legacy)",
+  "officialChannelDialogTitle": "Configure official channel",
+  "officialChannelDialogHelp": "Official channel URL. By default the original SGI repository channel is used (raw.githubusercontent.com/Sergiio12/SGI/HEAD/channel). You can set a self-hosted HTTPS channel or leave it empty for legacy GitHub Gists. Feeds must be signed with the official key.",
+  "officialChannelHint": "https://my-server.example.com/sgi",
+  "officialChannelUseGitHub": "Use GitHub Gist (legacy)",
+  "officialChannelInvalid": "Enter a valid https:// URL",
+  "requiredUpdateTitle": "Update required",
+  "requiredUpdateCommitMessage": "A {tag} change was published in the SGI repository ({subject}). You must update the app to continue.",
+  "@requiredUpdateCommitMessage": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "pagesCount": "{count} pages",
+  "@pagesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookReadingUnknown": "{current} / ? pages ({percent}%)",
+  "@bookReadingUnknown": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "bookPagesProgress": "{current} / {total} pages",
+  "@bookPagesProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "bookReadingPages": "{current} / {total} pages ({percent}%)",
+  "@bookReadingPages": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "completedCount": "{count} completed",
+  "@completedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "metricsCompletionSummary": "You completed {percent}% of the tasks registered.",
+  "@metricsCompletionSummary": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "previousDay": "Previous day",
+  "nextDay": "Next day",
+  "agendaForDate": "Agenda for {date}",
+  "@agendaForDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "totalCount": "{count} total",
+  "@totalCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressOfTotal": "{done} of {total}",
+  "@progressOfTotal": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "deliveryDate": "Due: {date}",
+  "@deliveryDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "metricsShareOfTotal": "{count} of {total}",
+  "metricsCompletedPercent": "Completed: {percent}%",
+  "@metricsShareOfTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@metricsCompletedPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "metricsCompletedOfTotal": "Finished: {completed}/{total}",
+  "@metricsCompletedOfTotal": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "metricsAverageProgress": "Average progress: {percent}%",
+  "@metricsAverageProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "notebooksCount": "{count} notebooks",
+  "@notebooksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notesCount": "{count} notes",
+  "@notesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventTypeLabel": "Event type",
+  "locationLabel": "Location",
+  "linkLabel": "Link",
+  "reminderLabel": "Reminder",
+  "repetitionLabel": "Repetition",
+  "repeatLabel": "Repeat",
+  "endsLabel": "Ends",
+  "allDay": "All day",
+  "eventTitleHint": "Event title",
+  "eventDescriptionHint": "Add a description...",
+  "manageTypes": "Manage types",
+  "dateAndTime": "Date and time",
+  "searchLocationHint": "Search location...",
+  "addLinkHint": "Add link",
+  "unsavedChangesMessage": "You have unsaved changes. Do you want to discard them?",
+  "deleteEventTitle": "Delete event",
+  "noReminder": "No reminder",
+  "reminderAtTime": "At time of event",
+  "reminderOneHour": "1 hour before",
+  "reminderOneDay": "1 day before",
+  "noRepeat": "No repeat",
+  "everyDay": "Every day",
+  "everyWeek": "Every week",
+  "everyMonth": "Every month",
+  "everyYear": "Every year",
+  "recurrenceDaily": "Daily",
+  "recurrenceWeekly": "Weekly",
+  "recurrenceMonthly": "Monthly",
+  "recurrenceYearly": "Yearly",
+  "recurrenceDueDateRequired": "Choose a due date to schedule this recurring task and its reminders.",
+  "everyLabel": "Every",
+  "occurrences": "occurrences",
+  "neverLabel": "Never",
+  "afterLabel": "After",
+  "onLabel": "On",
+  "unitDays": "days",
+  "unitWeeks": "weeks",
+  "unitMonths": "months",
+  "unitYears": "years",
+  "reminderMinutesBefore": "{count} minutes before",
+  "@reminderMinutesBefore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderHoursBefore": "{count} hours before",
+  "@reminderHoursBefore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderDaysBefore": "{count} days before",
+  "@reminderDaysBefore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "everyInterval": "Every {count} {period}",
+  "@everyInterval": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "timesCount": "{count} times",
+  "@timesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "untilDate": "until {date}",
+  "@untilDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "onWeekday": "(on {day})",
+  "@onWeekday": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "onDayOfMonth": "(on day {day})",
+  "@onDayOfMonth": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "onMonthDay": "(on {date})",
+  "@onMonthDay": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "saveChanges": "Save changes",
+  "navbarLayoutTitle": "Navbar layout",
+  "navbarLabelsTitle": "Bar labels",
+  "navbarLabelsAlways": "Always",
+  "navbarLabelsSelected": "Selected only",
+  "navbarLabelsNever": "Never",
+  "navbarLayoutSaved": "Navbar layout saved",
+  "navbarLayoutRestored": "Navbar layout restored",
+  "navbarNoItemsMsg": "No items. Add them from the available ones below.",
+  "resetLayout": "Reset",
+  "showNavbar": "Show navbar",
+  "navbarVisible": "Bottom bar is visible",
+  "navbarHidden": "Bottom bar is hidden",
+  "availableLabel": "Available",
+  "fixedLabel": "Fixed",
+  "removeLabel": "Remove",
+  "navbarDragHint": "Drag to reorder. Minimum {min}, maximum {max} items. Dashboard is always visible.",
+  "@navbarDragHint": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "navbarMainSection": "MAIN NAVIGATION ({count} · min {min} / max {max})",
+  "@navbarMainSection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "navbarMinimumItems": "Minimum {count} items",
+  "@navbarMinimumItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "favorite": "Favorite",
+  "favorites": "Favorites",
+  "addToFavorites": "Add to favorites",
+  "removeFromFavorites": "Remove from favorites",
+  "pin": "Pin",
+  "unpin": "Unpin",
+  "share": "Share",
+  "sharePdf": "Share PDF",
+  "copyContent": "Copy content",
+  "duplicate": "Duplicate",
+  "linked": "Linked",
+  "noteDuplicated": "Note duplicated",
+  "contentCopiedForSharing": "Content copied for sharing",
+  "contentCopiedToClipboard": "Content copied to clipboard",
+  "noteMovedToNotebook": "Note moved to \"{name}\"",
+  "@noteMovedToNotebook": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "taskNotFound": "Task not found",
+  "notificationErrorTaskFavorite": "Error changing favorite status",
+  "notificationErrorTaskSubtask": "Error changing subtask",
+  "notificationErrorTaskSubtaskAdd": "Error adding subtask",
+  "notificationErrorTaskBatchDelete": "Error deleting the selected tasks",
+  "notificationErrorTaskBatchComplete": "Error completing the selected tasks",
+  "taskCopyTitle": "{name} (copy)",
+  "@taskCopyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectCopyTitle": "{name} (copy)",
+  "@projectCopyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dateLabel": "Date",
+  "moveLabel": "Move",
+  "selectionToggle": "Select item",
+  "selectionSummary": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
+  "@selectionSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectionHeaderSummary": "{count, plural, =0{No items selected} =1{1 selected} other{{count} selected}}",
+  "@selectionHeaderSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportExcel": "Export to Excel",
+  "pause": "Pause",
+  "resume": "Resume",
+  "complete": "Complete",
+  "notificationErrorNoteCreate": "Error creating note",
+  "noteNotFound": "Note not found",
+  "notificationErrorNoteUpdate": "Error updating note",
+  "notificationErrorNotePin": "Error pinning note",
+  "notificationErrorNoteFavorite": "Error changing favorite status",
+  "notificationErrorNoteDelete": "Error deleting note",
+  "notificationErrorNoteRestore": "Error restoring note",
+  "notificationErrorNotePermanentDelete": "Error permanently deleting note",
+  "notificationErrorNotebookRename": "Error renaming notebook",
+  "notificationErrorNotebookDelete": "Error deleting notebook",
+  "noteCopyTitle": "{name} (copy)",
+  "@noteCopyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noteFormatBold": "Bold",
+  "noteFormatItalic": "Italic",
+  "noteFormatUnderline": "Underline",
+  "noteFormatBullet": "Bulleted list",
+  "noteFormatChecklist": "Checklist",
+  "noteFormatHeading": "Heading",
+  "noteFormatImage": "Insert image",
+  "noteTitleHint": "Note title...",
+  "noteContentHint": "Write your note here...",
+  "uploading": "Uploading...",
+  "noteColor": "Note color",
+  "taskColor": "Agenda color",
+  "taskCardColorPriority": "By priority",
+  "taskCardColorCustom": "Custom",
+  "tagEmptyHint": "Create your first tag",
+  "tagEditTitle": "Edit tag",
+  "moveToTrashBody": "It will be moved to the trash.",
+  "allowedFormats": "Allowed formats: PDF, DOC, DOCX, XLS, XLSX, TXT, images (PNG, JPG, GIF, WEBP), audio, video, ZIP",
+  "notificationErrorFilePick": "Error selecting files",
+  "notificationErrorFilePickUnexpected": "Unexpected error while selecting files",
+  "filesUploadedSummary": "{uploaded} file(s) uploaded, {failed} failed",
+  "@filesUploadedSummary": {
+    "placeholders": {
+      "uploaded": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "filesUploadFailed": "Failed to upload {count} file(s)",
+  "@filesUploadFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesAttached": "{count} file(s) attached",
+  "@filesAttached": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attachFile": "Attach file",
+  "type": "Type",
+  "newLabel": "New",
+  "fromDate": "From",
+  "toDate": "To",
+  "openFile": "Open file",
+  "ascending": "Ascending",
+  "descending": "Descending",
+  "apply": "Apply",
+  "other": "Other",
+  "startAProject": "Start a project",
+  "projectsEmptySubtitle": "Organize your work and bring your ideas to life",
+  "selectTasks": "Select tasks",
+  "selectNotes": "Select notes",
+  "noGoals": "No goals",
+  "defineAGoal": "Define a goal",
+  "goalsEmptySubtitle": "Track your progress toward your goals",
+  "goalDuplicated": "Goal duplicated",
+  "goalDeleted": "Goal deleted",
+  "goalsDeleted": "goal(s) deleted",
+  "projectDeleted": "Project deleted",
+  "projectsDeleted": "project(s) deleted",
+  "allProjects": "All projects",
+  "clear": "Clear",
+  "adjustFilters": "Adjust the filters to see more results",
+  "taskDuplicated": "Task duplicated",
+  "moveTaskToProject": "Move task to project",
+  "taskMovedToProject": "Task moved to {name}",
+  "@taskMovedToProject": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchGoalsHint": "Search goals...",
+  "afterOccurrences": "After N occurrences",
+  "specificDate": "Specific date",
+  "selectDate": "Select date",
+  "noSubtasks": "No subtasks",
+  "inProgressTasks": "In progress",
+  "removePin": "Remove PIN",
+  "pinRemoveConfirm": "Are you sure you want to remove the PIN lock?",
+  "createPin": "Create PIN",
+  "enterPin": "Enter PIN",
+  "pinHint": "PIN of 4-6 digits",
+  "pinMinLength": "Minimum 4 digits",
+  "pinMaxLength": "Maximum 6 digits",
+  "confirmPin": "Confirm PIN",
+  "pinMismatch": "PINs do not match",
+  "appLockSection": "APP LOCK",
+  "pinLockTitle": "PIN lock",
+  "pinConfigured": "PIN configured",
+  "pinLockSubtitle": "Protect the app with a PIN",
+  "lockTimeoutSection": "LOCK TIMEOUT",
+  "advancedPrivacySection": "ADVANCED PRIVACY",
+  "hideInMultitasking": "Hide content in multitasking",
+  "hideInMultitaskingSubtitle": "Hides content in recents and, on Android, blocks screenshots. Useful when sharing your device.",
+  "oneMinute": "1 minute",
+  "oneHour": "1 hour",
+  "minutesCount": "{count} minutes",
+  "@minutesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsToggleAllSubtitle": "Enable or disable all notifications",
+  "notificationsDisabledTitle": "Notifications off",
+  "notificationsDisabledBanner": "Notifications are disabled. You will not receive task reminders.",
+  "taskRemindersSection": "TASK REMINDERS",
+  "reminder24hBefore": "24 hours before",
+  "reminder24hSubtitle": "Receive a notification one day before the due date",
+  "reminder1hSubtitle": "Receive a notification one hour before the due date",
+  "badgeOnAppIcon": "Badge on app icon",
+  "badgeOnAppIconSubtitle": "Shows the number of pending notifications on the icon",
+  "quietHoursSection": "QUIET HOURS",
+  "quietHours": "Quiet hours",
+  "quietHoursSubtitle": "Do not receive notifications during this period",
+  "preferencesSection": "PREFERENCES",
+  "overdueTasksTitle": "Overdue tasks",
+  "overdueTasksSubtitle": "Notify when a task becomes overdue",
+  "groupNotifications": "Group notifications",
+  "groupNotificationsSubtitle": "Groups notifications of the same type",
+  "testNotificationTitle": "Test notification!",
+  "testNotificationBody": "This is a test notification from SGI.",
+  "testNotificationSent": "Test notification sent",
+  "sendTestNotification": "Send test notification",
+  "dailySummarySection": "DAILY SUMMARY",
+  "dailySummarySubtitle": "Daily notification with the tasks due that day",
+  "hourLabel": "Hour",
+  "notificationsApplyHint": "Changes apply immediately and reschedule pending reminders.",
+  "notificationsTimeZoneSection": "TIME ZONE",
+  "notificationsTimezoneSubtitle": "Reminders, quiet hours and the daily summary use this time zone.",
+  "notificationsExactAlarmsTitle": "Exact reminders",
+  "notificationsExactAlarmsChecking": "Checking exact-alarm access…",
+  "notificationsExactAlarmsEnabled": "Android can deliver reminders at the exact minute.",
+  "notificationsExactAlarmsDisabled": "Android may delay them. Tap to allow exact alarms.",
+  "timezoneUseDevice": "Use device time zone",
+  "timezoneAutomatic": "Automatic",
+  "timezoneSearchHint": "Search city or region",
+  "timezoneNoResults": "No time zones found",
+  "defaultReminder": "Default reminder",
+  "defaultReminderSubtitle": "Time before the due date for new tasks",
+  "muteBetween": "Mute notifications between",
+  "selectTimezone": "Select time zone",
+  "oneDay": "1 day",
+  "hoursCount": "{count} hours",
+  "@hoursCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "preferencesCalendarSection": "CALENDAR",
+  "preferencesCountry": "Country",
+  "preferencesCountrySubtitle": "Used to show holidays in the calendar",
+  "preferencesShowHolidays": "Show holidays",
+  "preferencesShowHolidaysSubtitle": "Shows national holidays and those of the selected region",
+  "holidayRegion": "Holiday region",
+  "holidayRegionSubtitle": "Choose your autonomous community to include its regional holidays. Without a region, only national holidays are shown.",
+  "holidayRegionAllCountry": "All country (national only)",
+  "preferencesNavigationSection": "NAVIGATION",
+  "preferencesNavbarLayout": "Navbar layout",
+  "preferencesNavbarHidden": "Navbar hidden · Tap to configure",
+  "preferencesStartScreen": "Start screen",
+  "preferencesStartScreenHint": "Tab shown when the app opens",
+  "preferencesSidebarVisibility": "Tabs in the sidebar",
+  "preferencesSidebarVisibilityHint": "Hide the ones you do not want to see",
+  "holidayColor": "Holiday color",
+  "countrySpain": "Spain",
+  "countryMexico": "Mexico",
+  "countryArgentina": "Argentina",
+  "countryColombia": "Colombia",
+  "countryChile": "Chile",
+  "countryPeru": "Peru",
+  "countryUnitedStates": "United States",
+  "countryUnitedKingdom": "United Kingdom",
+  "countryFrance": "France",
+  "countryGermany": "Germany",
+  "countryItaly": "Italy",
+  "countryPortugal": "Portugal",
+  "countryBrazil": "Brazil",
+  "preferencesNavbarItemsCount": "{count} items · Tap to customize",
+  "@preferencesNavbarItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "informationSection": "INFORMATION",
+  "nameLabel": "Name",
+  "aboutAuthor": "Author",
+  "aboutBuild": "Build",
+  "aboutPackage": "Package",
+  "aboutPlatform": "Platform",
+  "aboutCopyDetails": "Copy version and diagnostic details",
+  "aboutCopyDetailsSubtitle": "Version, build, platform, commit and fingerprint",
+  "aboutLinkFailed": "Could not open the link",
+  "copyLabel": "Copy",
+  "aboutLicenseName": "PolyForm Noncommercial License 1.0.0",
+  "aboutViewLicense": "View full license",
+  "aboutViewSource": "View source code",
+  "aboutProjectSection": "Project",
+  "legalSection": "Legal",
+  "privacyPolicy": "Privacy policy",
+  "privacyPolicySubtitle": "Version 2.1 · 23 December 2026",
+  "legalNotice": "Legal notice",
+  "legalNoticeSubtitle": "Version 2.1 · 23 December 2026",
+  "termsOfUse": "Terms of use",
+  "termsOfUseSubtitle": "Official binary terms · Version 2.1",
+  "legalDocumentLoadFailed": "The document could not be loaded.",
+  "acknowledgementsSection": "ACKNOWLEDGEMENTS",
+  "openSourceLicenses": "Third-party licenses",
+  "openSourceLicensesSubtitle": "Third-party packages and fonts",
+  "contactDeveloper": "Contact the developer",
+  "contactDeveloperSubtitle": "Tapping here will open your email app to contact the developer.",
+  "aboutTechnicalDetails": "Technical details",
+  "aboutEmailSubject": "SGI support · {version}",
+  "@aboutEmailSubject": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutEmailGreeting": "Hello,",
+  "aboutEmailIntro": "I am using SGI {version}. I would like to comment on the following:",
+  "@aboutEmailIntro": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutEmailPlaceholder": "Describe the problem or suggestion here. If it is a bug, say what you were doing, what you expected to happen and what happened instead.",
+  "aboutEmailDiagnosticsTitle": "Technical details",
+  "aboutEmailDiagnosticsNote": "These are included automatically so the problem can be reproduced; you do not need to edit them.",
+  "permissionsTitle": "SGI permissions",
+  "permissionsEyebrow": "QUICK SETUP",
+  "permissionsHeroTitle": "Get SGI fully ready",
+  "permissionsHeroBody": "We only ask for the permissions used by the app's features. You can change them at any time in the system settings.",
+  "permissionsProgress": "{granted} of {total} active",
+  "@permissionsProgress": {
+    "placeholders": {
+      "granted": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "permissionsReadyTitle": "All set",
+  "permissionsReadyBody": "SGI has everything it needs to work normally.",
+  "permissionsWarningTitle": "Check permissions",
+  "permissionsWarningBody": "If you do not accept these permissions, some features such as on-time reminders or maps may be unavailable. You can enable them later in Settings > Permissions.",
+  "permissionsNotificationsTitle": "Notifications",
+  "permissionsNotificationsBody": "Task and event reminders, the daily summary and due-date alerts.",
+  "permissionsExactAlarmsTitle": "Exact alarms",
+  "permissionsExactAlarmsBody": "On Android 12 or newer, they let alerts arrive at the exact time even when the phone is idle.",
+  "permissionsLocationTitle": "Location",
+  "permissionsLocationBody": "Save where you parked and show nearby places on the map.",
+  "permissionsGranted": "On",
+  "permissionsPending": "Pending",
+  "permissionsAllow": "Allow",
+  "permissionsRequestAll": "Enable permissions",
+  "permissionsContinue": "Continue",
+  "permissionsLater": "Not now",
+  "permissionsError": "Could not open this permission. Try again from the system settings.",
+  "permissionsWhyTitle": "Why these permissions?",
+  "permissionsWhyBody": "SGI runs on your device and does not send your data to the developer. Each permission is only used for the feature explained here.",
+  "permissionsBannerTitle": "Permissions needed",
+  "permissionsBannerBody": "SGI may not work normally. Enable them so everything works.",
+  "permissionsBannerAction": "Review",
+  "permissionsSettingsSubtitle": "Notifications, exact alarms and location",
+  "helpChapterStart": "START HERE",
+  "helpChapterOrganize": "ORGANIZE YOUR WORK",
+  "helpChapterPlan": "PLAN AND REVIEW",
+  "helpChapterMoney": "MONEY",
+  "helpChapterCollections": "COLLECTIONS",
+  "helpChapterHealth": "HEALTH AND WELLBEING",
+  "helpChapterSettings": "SETTINGS AND PRIVACY",
+  "helpDashboardDesc": "Your day at a glance: intention, weekly review, progress, module summaries, agenda and next actions.",
+  "helpTasksDesc": "Priorities, due dates, reminders, subtasks and list, board and agenda views. Tap + to capture a task in one line.",
+  "helpCalendarDesc": "Month, week, day and agenda views with events, tasks and project deadlines; optional public holidays for your region.",
+  "helpProjectsDesc": "Group tasks into projects, follow their progress and start from built-in templates.",
+  "helpGoalsDesc": "Measurable monthly, quarterly or yearly goals, linked to your projects.",
+  "helpNotesDesc": "Rich notes with notebooks, tags, attachments and links to tasks, projects and goals.",
+  "helpDiaryDesc": "A daily entry with mood, rating and templates; export it to PDF, Markdown or JSON.",
+  "helpFinanceDesc": "Income, expenses, budgets and per-category limits; import CSV/XLSX and export a month to XLSX or PDF.",
+  "helpTripsDesc": "Trips and destinations, with cover photos and memories.",
+  "helpParkingDesc": "Save where you parked with an optional encrypted photo and review recent spots.",
+  "helpMediaDesc": "Your TV and movie library, with catalogue search and status tracking.",
+  "helpGamesDesc": "Your video-game library with status, personal rating, platform tags and catalogue search.",
+  "helpBooksDesc": "Your reading library, with catalogue search, reading progress and states.",
+  "helpMedicationsDesc": "Daily intakes and treatment plans with several times a day; pause a plan without losing its history.",
+  "helpGymDesc": "Workouts with exercises, weight records and progress views; copy the last session or reuse recent exercises.",
+  "helpSettingsDesc": "Appearance, navigation, notifications, permissions, privacy, backups, data sources and offline legal documents.",
+  "helpTourStepOf": "Step {current} of {total}",
+  "@helpTourStepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "helpTourSkip": "Skip tour",
+  "helpTourFinish": "Done",
+  "helpTourNext": "Next",
+  "helpCenterTitle": "Help center",
+  "helpCenterSubtitle": "Guides and answers to make SGI work the way you do.",
+  "helpSearchHint": "Search help answers",
+  "helpSearchEmpty": "No results for “{query}”. Try another word or clear the search.",
+  "@helpSearchEmpty": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "helpSearchOnly": "Help section only",
+  "helpSearchSuggestions": "Popular searches",
+  "helpSearchSuggestionReminders": "reminders",
+  "helpSearchSuggestionBackup": "backup",
+  "helpSearchSuggestionLock": "lock",
+  "helpSearchSuggestionPermissions": "permissions",
+  "helpSearchSuggestionOffline": "offline",
+  "helpSearchSuggestionSync": "sync",
+  "helpSearchResults": "{count, plural, =0{No results in help} =1{1 result in help} other{{count} results in help}}",
+  "@helpSearchResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "helpQuickStartTitle": "Quick start",
+  "helpQuickStartSubtitle": "Three steps to go from an empty app to a working system.",
+  "helpQuickStart1Title": "Capture in seconds",
+  "helpQuickStart2Title": "Give everything a place",
+  "helpQuickStart2Body": "Group tasks into projects, link notes and goals, and review your objectives every week.",
+  "helpQuickStart3Title": "Review and adjust",
+  "helpQuickStart3Body": "Check the dashboard, close your week with the weekly review and tune your reminders.",
+  "helpFaqTitle": "Frequently asked questions",
+  "helpFaqSubtitle": "Short answers to the things people ask most.",
+  "helpFaqNotificationsQ": "Why did a notification arrive late?",
+  "helpFaqNotificationsA": "Android only guarantees the exact time when SGI has the exact-alarm permission. Enable it in Settings > Notifications. After you grant it, SGI reschedules pending reminders.",
+  "helpFaqPermissionsQ": "What permissions does SGI need and why?",
+  "helpFaqPermissionsA": "Only notifications, exact alarms and location. Review and enable them in Settings > SGI permissions; if any is missing, a warning stays at the top of the home screen.",
+  "helpFaqDataQ": "Where is my data stored?",
+  "helpFaqDataA": "On this device, encrypted with AES-256-GCM. SGI has no account or server of its own; nothing is uploaded to the author. Optional lookups contact third-party services only when you use them.",
+  "helpFaqBackupQ": "How do I make a backup?",
+  "helpFaqBackupA": "Go to Settings > Data > Data management and tap Export backup (passphrase of at least 12 characters). Keep the passphrase safe: without it the backup cannot be restored, not even by the developer.",
+  "helpFaqOfflineQ": "Does it work offline?",
+  "helpFaqOfflineA": "Yes. Records, global search, reminders, settings, backups and the bundled legal documents work without a connection. Optional lookups such as catalogue search, maps, holidays and destination images need the internet.",
+  "helpFaqLicenseQ": "What license does SGI use?",
+  "helpFaqLicenseA": "The standard PolyForm Noncommercial License 1.0.0. It allows noncommercial use, personal study, changes and distribution for noncommercial purposes, provided the license and Required Notice are kept. Commercial use is not permitted. Read the full text in Settings > About > License.",
+  "helpFaqLockQ": "How do I protect the app?",
+  "helpFaqLockA": "In Settings > Privacy & Security enable the lock with PIN or biometrics and hide the app in the task switcher.",
+  "helpFaqSyncQ": "Does SGI sync between devices or need an account?",
+  "helpFaqSyncA": "No. There is no account, cloud or cross-device sync. To move your data, export a passphrase-encrypted portable backup in Settings > Data management and restore it on the other device. Internal backups stay on this installation.",
+  "helpFaqWidgetsQ": "Are there home-screen widgets or system calendar sync?",
+  "helpFaqWidgetsA": "Not yet. The Widgets page in Settings is a preview and native widgets are not available. The calendar is internal: SGI does not read or write your system calendar.",
+  "helpFaqLegalQ": "Where can I read the privacy policy and legal terms?",
+  "helpFaqLegalA": "Open Settings > About to read the Privacy Policy, Legal Notice and Terms of Use bundled with the app; you can read them offline. The license viewer also lists third-party and font licenses.",
+  "helpTourCardTitle": "Guided tour",
+  "helpTourCardBody": "Walk through all fifteen modules and Settings with real screenshots and a short explanation.",
+  "helpTourStart": "Start tour",
+  "helpNotificationsTitle": "Notifications on time",
+  "helpNotificationsBody": "Android may delay alerts if the exact-alarm permission is missing. Turn it on in notification settings; SGI reschedules pending reminders as soon as it is granted.",
+  "helpNotificationsOpen": "Open notification settings",
+  "notificationContent": "Notification content",
+  "notificationContentSubtitle": "Customize notification icons and texts",
+  "settingsMailLaunchFailed": "Could not open a mail app. Write to {email}",
+  "@settingsMailLaunchFailed": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetsTodaySection": "TODAY WIDGET",
+  "todayTasksWidget": "Today's tasks widget",
+  "todayTasksWidgetSubtitle": "Shows your task summary on the home screen",
+  "widgetsPreviewNotice": "Home screen widgets are not available yet. This screen is a preview of the planned widget; there is nothing to install.",
+  "notificationCustomReminderSection": "CUSTOM REMINDER",
+  "notification24hSection": "24 HOURS BEFORE",
+  "notification1hSection": "1 HOUR BEFORE",
+  "notificationRecurringSection": "RECURRING TASKS",
+  "notificationTaskOverdueSection": "TASK OVERDUE",
+  "notificationEventsSection": "EVENTS",
+  "notificationContentSaved": "Notification content saved",
+  "defaultsRestored": "Default values restored",
+  "restoreDefaultsTitle": "Restore default notifications?",
+  "restoreDefaultsConfirmation": "Your custom notification texts will be replaced by the default ones. This cannot be undone.",
+  "titleLabel": "Title",
+  "bodyLabel": "Text",
+  "bodyWithTasks": "Text (with tasks)",
+  "bodyWithoutTasks": "Text (without tasks)",
+  "restoreDefaults": "Restore default values",
+  "percentCompleted": "{percent}% completed",
+  "@percentCompleted": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "calculating": "Calculating…",
+  "storageDocuments": "Documents",
+  "storageMetadata": "Metadata",
+  "storageBackups": "Backups",
+  "storageTemporary": "Temporary",
+  "storageFiles": "Files",
+  "unknown": "Unknown",
+  "exportSubtitle": "Creates a passphrase-encrypted copy you can keep off-device or move to another device.",
+  "importSubtitle": "Restores an automatic backup from this device or an encrypted file exported earlier. It replaces the current data.",
+  "deleteAllDataSubtitle": "Deletes ALL tasks, projects, notes, settings and automatic backups. This action CANNOT be undone.",
+  "storageDistribution": "Storage distribution",
+  "noStoredData": "No stored data",
+  "cannotDeleteMetadata": "Metadata cannot be deleted individually",
+  "deleteDataTitle": "Delete data",
+  "restoreReplaceWarning": "This action will replace the current data with the selected file.",
+  "continueLabel": "Continue",
+  "dataRestored": "Data restored",
+  "deleteAllWarning": "This action will permanently delete all your tasks, projects, goals, notes, settings and automatic backups. You will not be able to recover them.",
+  "allDataDeleted": "All data has been deleted",
+  "storageTitle": "Storage",
+  "storageSubtitle": "Tap to see the breakdown",
+  "manageSection": "Manage",
+  "deleteSectionConfirm": "Delete all files from \"{name}\"?\n\n({size})",
+  "@deleteSectionConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCreated": "Backup created. Share it or save it somewhere safe.",
+  "exportFailed": "Could not export the data. Please try again.",
+  "restoreFailed": "Could not restore the backup. Check it and try again.",
+  "deleteDataFailed": "Could not delete the data. Please try again.",
+  "waitSecondsConfirm": "Wait {count} seconds to confirm",
+  "@waitSecondsConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yesterday": "Yesterday",
+  "older": "Earlier",
+  "noItemsOfType": "No items of this type",
+  "deleteAllConfirm": "Delete all",
+  "autoDeleteHint": "· 30-day auto-delete",
+  "searchTrashHint": "Search trash…",
+  "deletePermanently": "Delete permanently",
+  "noResultsForQuery": "No results for \"{query}\"",
+  "@noResultsForQuery": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "restoredItem": "\"{title}\" restored",
+  "@restoredItem": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteItemsCount": "Delete {count} item(s)",
+  "@deleteItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteItemsConfirm": "{count} item(s) will be permanently deleted. This action cannot be undone.",
+  "@deleteItemsConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyTrashCount": "{count} item(s) will be permanently deleted:",
+  "@emptyTrashCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "permanentDeleteConfirmOne": "This will permanently delete \"{title}\". This action cannot be undone.",
+  "@permanentDeleteConfirmOne": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingLastTitle": "Customize your Experience",
+  "parkingTabActive": "Active",
+  "parkingTabHistory": "History",
+  "parkingSubtitle": "Record where you parked and walk back to your car stress-free",
+  "parkingRegister": "Record parking",
+  "parkingEmptyActive": "No active parking sessions",
+  "parkingEmptyActiveSubtitle": "Record your parking spot so you never lose it",
+  "parkingEmptyHistory": "No history",
+  "parkingEmptyHistorySubtitle": "Your finished parking sessions will appear here",
+  "parkingDeleteTitle": "Delete parking session",
+  "parkingFinishTitle": "Finish parking session",
+  "parkingFinishQuestion": "Are you back at your vehicle?",
+  "parkingFinish": "Finish",
+  "unknownLocation": "Unknown location",
+  "currentLocation": "Current location",
+  "parkingVehicleSection": "Vehicle status",
+  "parkingDetailsSection": "Additional details",
+  "parkingDetectingLocation": "Detecting location…",
+  "parkingInteractiveMap": "Interactive map",
+  "parkingLocation": "Location",
+  "parkingGettingAddress": "Getting address…",
+  "parkingAddPhoto": "Add photo",
+  "parkingSelectOption": "Select an option",
+  "parkingCamera": "Camera",
+  "parkingGallery": "Gallery",
+  "parkingPhotoOptional": "Photo (optional)",
+  "parkingAddVehiclePhoto": "Add a photo of your vehicle",
+  "parkingTapToAdd": "Tap to add",
+  "parkingSpotHint": "Spot / area (e.g. A12, basement 2)",
+  "parkingPlateHint": "License plate (optional)",
+  "parkingSave": "Save parking session",
+  "parkingDetailTitle": "Parking details",
+  "parkingParked": "Parked",
+  "parkingFinished": "Parking finished",
+  "parkingLive": "LIVE",
+  "parkingAddress": "Address",
+  "parkingParkedAt": "Parked at",
+  "parkingFinishedAt": "Finished at",
+  "parkingSpot": "Spot",
+  "parkingPlate": "License plate",
+  "parkingVehiclePhoto": "Vehicle photo",
+  "parkingDeleteRecord": "Delete record",
+  "parkingTitle": "Parking",
+  "timeAgoMinute": "1 minute ago",
+  "timeAgoHour": "1 hour ago",
+  "timeAgoDay": "1 day ago",
+  "timeAgoWeek": "1 week ago",
+  "expired": "Expired",
+  "expiresToday": "Expires today",
+  "expiresTomorrow": "Expires tomorrow",
+  "timeAgoMinutes": "{count} minutes ago",
+  "@timeAgoMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeAgoHours": "{count} hours ago",
+  "@timeAgoHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeAgoDays": "{count} days ago",
+  "@timeAgoDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeAgoWeeks": "{count} weeks ago",
+  "@timeAgoWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expiresInDays": "Expires in {count} days",
+  "@expiresInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectDeadline": "Deadline",
+  "projectAreas": "Areas",
+  "fieldPinned": "Pinned",
+  "transactionLabel": "Transaction",
+  "pdfGeneratedBy": "Generated by SGI - Second Brain App",
+  "pdfReportSummary": "Summary",
+  "pdfReportMetadata": "Metadata",
+  "pdfReportNotSet": "Not set",
+  "pdfReportAttachments": "Attachments",
+  "pdfReportConfidential": "Confidential",
+  "pdfReportDateRange": "Date range",
+  "pdfReportEntryCount": "{count, plural, =0{No entries} =1{1 entry} other{{count} entries}}",
+  "@pdfReportEntryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfReportAverageRating": "Average rating",
+  "pdfReportBalance": "Balance",
+  "pdfReportGeneratedOn": "Generated on {date}",
+  "@pdfReportGeneratedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfReportPageOf": "Page {current} of {total}",
+  "@pdfReportPageOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfReportDisclaimerTitle": "Notice",
+  "pdfReportDisclaimer": "This document was generated automatically by SGI from the data stored on this device. It may contain personal and confidential information; share it only with the intended recipients. SGI does not verify the accuracy or currency of the data entered by the user.",
+  "financeDateRange": "Date range",
+  "financeMonthlyBalance": "Monthly balance {year}",
+  "@financeMonthlyBalance": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "eventTypeSectionPredefined": "Predefined",
+  "eventTypeResetDefaults": "Reset to defaults",
+  "eventTypeManageTitle": "Manage event types",
+  "eventTypeEmpty": "No event types",
+  "eventTypeDeleteTitle": "Delete type",
+  "eventTypeDeleteConfirm": "Delete \"{name}\"?",
+  "@eventTypeDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventTypeResetTitle": "Reset types",
+  "eventTypeResetWarning": "Custom types and changes to the predefined ones will be lost.",
+  "eventTypeEditTitle": "Edit type",
+  "eventTypeNameHint": "Type name",
+  "eventTypeDescriptionHint": "Description (optional)",
+  "eventTypeMonochromeIcon": "Monochrome icon",
+  "eventTypeNotificationsEnabled": "Notifications enabled",
+  "eventTypeLeadTime": "Lead time",
+  "eventTypeSound": "Sound",
+  "eventTypeRespectQuietHours": "Respect quiet hours",
+  "eventTypeRemindSameDay": "Remind the same day",
+  "eventTypeAdditionalReminders": "Additional reminders",
+  "eventTypeChooseIcon": "Choose an icon",
+  "eventTypeAddReminder": "Add reminder",
+  "eventTypeDurationOneDay": "1 day",
+  "eventTypeDurationDays": "{count} days",
+  "@eventTypeDurationDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventTypeSoundDefault": "Default",
+  "eventTypeSoundSilent": "Silent",
+  "eventTypeSoundVibration": "Vibration",
+  "eventTypeSoundRingtone": "Tone",
+  "eventTypeChooseColor": "Choose a color",
+  "eventTypeSelect": "Select",
+  "mapGpsDisabled": "GPS is turned off. Turn it on to use this feature",
+  "mapPermissionDenied": "Location permission denied. Turn it on in Settings > Permissions",
+  "mapPermissionDeniedForever": "Location permission denied permanently. To use it, go to Settings > App permissions and turn it on",
+  "mapLocationUnavailable": "Could not get your location. Check that location permissions are enabled",
+  "mapSelectLocation": "Select location",
+  "mapSearchHint": "Search for a place...",
+  "mapOpenInGoogleMaps": "Tap to open in Google Maps",
+  "mapGettingLocation": "Getting location...",
+  "mapConnectionError": "Connection error. Check your internet connection and try again",
+  "mapNoResultsHint": "No results. Try another term",
+  "fileOpenExternally": "Open externally",
+  "fileReadError": "Could not read the file",
+  "fileOpenWithApp": "Open with an external app",
+  "fileCannotPreview": "This file cannot be displayed",
+  "fileTooLarge": "This file is too large to open here. You can still share it externally.",
+  "attachmentStorageFull": "There is not enough space for more attachments. Delete some to keep backups possible.",
+  "fileOpenFailed": "Could not open the file. Please try again.",
+  "notifChannelTasksName": "Task reminders",
+  "notifChannelTasksDesc": "Notifications when a task approaches its due date",
+  "notifChannelSummaryName": "Daily summary",
+  "notifChannelSummaryDesc": "Daily task summary scheduled by the user",
+  "notifDefaultCustomTitle": "Reminder: {title}",
+  "@notifDefaultCustomTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDefaultCustomBody": "Due {time}.",
+  "@notifDefaultCustomBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDefaultTwentyFourTitle": "Due tomorrow: {title}",
+  "@notifDefaultTwentyFourTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDefaultTwentyFourBody": "The task is due on {date}.",
+  "@notifDefaultTwentyFourBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDefaultOneHourTitle": "Due in 1 hour!: {title}",
+  "@notifDefaultOneHourTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDefaultOneHourBody": "You have little time left to complete this task",
+  "notifDefaultRecurringBody": "Due on {date}.",
+  "@notifDefaultRecurringBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDefaultDailyTitle": "Daily summary",
+  "notifDefaultDailyBodyWithTasks": "You have {count} task(s) for today",
+  "@notifDefaultDailyBodyWithTasks": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDefaultDailyBodyNoTasks": "You have no pending tasks for today",
+  "notifDefaultOverdueTitle": "Task overdue!: {title}",
+  "@notifDefaultOverdueTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDefaultOverdueBody": "This task was due on {date}.",
+  "@notifDefaultOverdueBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDefaultEventBody": "The event starts on {date}.",
+  "@notifDefaultEventBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPreviewTaskTitle": "Buy bread",
+  "notifPreviewDueTime": "in 2 hours",
+  "notifPreviewEventType": "Meeting",
+  "notificationErrorEventCreate": "Could not create the event",
+  "notificationErrorEventUpdate": "Could not update the event",
+  "notificationErrorEventFavorite": "Could not change the favorite status",
+  "notificationErrorEventDelete": "Could not delete the event",
+  "notificationErrorEventRestore": "Could not restore the event",
+  "notificationErrorEventDeletePermanent": "Could not delete the event permanently",
+  "timeAgoShortMinute": "m",
+  "timeAgoShortHour": "h",
+  "timeAgoShortDay": "d",
+  "timeAgoShortWeek": "w",
+  "close": "Close",
+  "goBack": "Back",
+  "moreOptions": "More options",
+  "previousPeriod": "Previous period",
+  "nextPeriod": "Next period",
+  "notificationErrorTripCreate": "Could not create the trip",
+  "notificationErrorTripUpdate": "Could not update the trip",
+  "notificationErrorTripStatus": "Could not change the trip status",
+  "notificationErrorTripDelete": "Could not delete the trip",
+  "notificationErrorParkingCreate": "Could not save the parking record",
+  "notificationErrorParkingFinish": "Could not finish the parking session",
+  "notificationErrorParkingUpdate": "Could not update the parking record",
+  "notificationErrorParkingDelete": "Could not delete the parking record",
+  "notificationErrorProjectCreate": "Could not create the project",
+  "notificationErrorProjectUpdate": "Could not update the project",
+  "notificationErrorProjectFavorite": "Could not change the favorite status",
+  "notificationErrorProjectDelete": "Could not delete the project",
+  "notificationErrorProjectRestore": "Could not restore the project",
+  "notificationErrorProjectPermanentDelete": "Could not delete the project permanently",
+  "notificationErrorGoalCreate": "Could not create the goal",
+  "notificationErrorGoalUpdate": "Could not update the goal",
+  "notificationErrorGoalFavorite": "Could not change the favorite status",
+  "notificationErrorGoalDelete": "Could not delete the goal",
+  "notificationErrorGoalRestore": "Could not restore the goal",
+  "notificationErrorGoalPermanentDelete": "Could not delete the goal permanently",
+  "notificationErrorMediaCreate": "Could not add the movie/series",
+  "notificationErrorMediaUpdate": "Update failed",
+  "notificationErrorMediaDelete": "Delete failed",
+  "notificationErrorGameCreate": "Could not add the game",
+  "notificationErrorGameUpdate": "Update failed",
+  "notificationErrorGameDelete": "Delete failed",
+  "notificationErrorDiaryCreate": "Could not create the diary entry",
+  "notificationErrorDiaryUpdate": "Could not update the diary entry",
+  "notificationErrorDiaryDelete": "Could not delete the diary entry",
+  "notificationErrorBookCreate": "Could not add the book",
+  "notificationErrorBookUpdate": "Could not update the book",
+  "notificationErrorBookDelete": "Could not delete the book",
+  "notificationErrorTransactionCreate": "Could not create the transaction",
+  "notificationErrorTransactionUpdate": "Could not update the transaction",
+  "notificationErrorTransactionDuplicate": "Could not duplicate the transaction",
+  "notificationErrorTransactionFavorite": "Could not change the favorite status",
+  "notificationErrorRecurringCreate": "Could not create the recurring transaction",
+  "notificationErrorRecurringUpdate": "Could not update the recurring transaction",
+  "goalNotFound": "Goal not found",
+  "eventNotFound": "Event not found",
+  "transactionNotFound": "Transaction not found",
+  "recurringTransactionNotFound": "Recurring transaction not found",
+  "eventCopyTitle": "{name} (copy)",
+  "@eventCopyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationErrorDashboardCompute": "Could not compute the dashboard data",
+  "goalCopyTitle": "{name} (copy)",
+  "@goalCopyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "paginationRange": "{start}-{end} of {total}",
+  "@paginationRange": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "paginationItemsPerPage": "Items per page",
+  "removeFromRecent": "Remove from recent",
+  "selectProject": "Select project",
+  "searchProjectHint": "Search for a project...",
+  "@taskWithProject": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@goalProgressLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "noteWithNotebook": "Note · {notebook}",
+  "@noteWithNotebook": {
+    "placeholders": {
+      "notebook": {
+        "type": "String"
+      }
+    }
+  },
+  "goalWithHorizon": "Goal · {horizon}",
+  "@goalWithHorizon": {
+    "placeholders": {
+      "horizon": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationTypeSuccess": "Success",
+  "notificationTypeInfo": "Information",
+  "notificationTypeWarning": "Warning",
+  "errorBoundaryTitle": "Something went wrong",
+  "errorDialogDetails": "Technical details",
+  "errorDialogDetailsNote": "This information stays on the device. It is included in the report only if you choose to send it.",
+  "errorDialogType": "Type: {type}",
+  "errorDialogMessage": "Message",
+  "errorDialogStackTrace": "Stack trace",
+  "errorDialogContext": "Context",
+  "errorDialogNoTechnicalInfo": "No additional technical information is available.",
+  "@errorDialogType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "errorDialogSendReport": "Report the problem",
+  "errorDialogSendReportHelp": "Your email app will open with the description and technical trace. You can review the message before sending it.",
+  "errorReportEmailSubject": "SGI error report · {id}",
+  "@errorReportEmailSubject": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "errorReportEmailGreeting": "Hello,",
+  "errorReportEmailIntro": "SGI recorded an unexpected error. I am sending the report so it can be reviewed.",
+  "errorReportEmailPlaceholder": "What were you doing when the error occurred:",
+  "errorReportEmailDetailsTitle": "Error information",
+  "errorReportEmailErrorType": "Error type",
+  "errorReportEmailDescription": "Description",
+  "errorReportEmailStack": "Technical trace",
+  "errorReportEmailApp": "Application",
+  "errorReportEmailPlatform": "Platform",
+  "tripSearchPhotos": "Search photos",
+  "tripSearchPhotosHint": "Place to search photos...",
+  "tripSearchingPhotos": "Searching for photos...",
+  "tripSearchMore": "Search more",
+  "tripLoadMorePhotos": "Load more photos",
+  "tripPhotosEmpty": "No photos yet. You can save the trip anyway or retry the search.",
+  "tripDestinationHint": "Type or search a destination",
+  "tripViewOnGoogleMaps": "View on Google Maps",
+  "tripNotFound": "Trip not found",
+  "tripNoDestination": "No destination",
+  "tripDestinationUnspecified": "Destination not specified",
+  "tripsEmptyUpcoming": "Plan your next adventure",
+  "tripsEmptyCompleted": "Your completed trips will show up here",
+  "readingTimeUnderMinute": "< 1 min",
+  "readingTimeMinutes": "{count} min",
+  "@readingTimeMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addTagHint": "Add tag...",
+  "moreItems": "+{count} more",
+  "@moreItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchFieldHint": "Search everything",
+  "searchRecentTitle": "Recent searches",
+  "searchEmptyTitle": "Search your whole knowledge base",
+  "searchScopeHint": "Tasks, projects, diary, events, books, media, trips and finance",
+  "searchShowAllResults": "Show all results",
+  "searchClearAll": "Clear all",
+  "searchViewAll": "View all",
+  "searchViewLess": "View less",
+  "searchCategoryDiaryNotes": "Diary & Notes",
+  "searchCategoryBooksMedia": "Books & Media",
+  "searchOperatorType": "type:",
+  "searchOperatorTag": "tag:",
+  "searchOperatorStatus": "status:",
+  "searchOperatorLinked": "linked:",
+  "searchOperatorBefore": "before:",
+  "searchOperatorAfter": "after:",
+  "searchOperatorOn": "on:",
+  "searchFilterCategory": "Filter by category",
+  "searchLoadMore": "Show more results",
+  "searchLinkedTo": "Linked to",
+  "searchBeforeDate": "Before",
+  "searchAfterDate": "After",
+  "searchOnDate": "On date",
+  "searchAny": "Any",
+  "searchNoTags": "No tags created yet",
+  "parkingDeleteMessage": "Delete this parking record?",
+  "parkingConditionsHint": "What condition did you leave it in?\nE.g. next to a street light, windows down, bay no...",
+  "lockUnlockReason": "Unlock SGI",
+  "lockEnterPin": "Enter your PIN",
+  "extraFilters": "Extra filters",
+  "trashEmptySubtitle": "Items you delete will show up here.\nThey are permanently removed after 30 days.",
+  "trashItemSingular": "item",
+  "trashItemPlural": "items",
+  "diaryExportTitle": "Diary export",
+  "exportedOn": "Exported on",
+  "moodLabel": "Mood",
+  "ratingLabel": "Rating",
+  "markAsDone": "Mark as done",
+  "markAsPending": "Mark as pending",
+  "myLocation": "Use my location",
+  "addTag": "Add tag",
+  "previousPage": "Previous page",
+  "nextPage": "Next page",
+  "selectAll": "Select all",
+  "deselectAll": "Deselect",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "selectMonth": "Choose month or year",
+  "pinEntry": "Pin entry",
+  "eventTypeNameBirthday": "Birthday",
+  "eventTypeNameAppointment": "Appointment",
+  "eventTypeNameMeeting": "Meeting",
+  "eventTypeNameReminder": "Reminder",
+  "eventTypeNamePersonal": "Personal",
+  "eventTypeNameHoliday": "Holiday",
+  "eventTypeNameTravel": "Travel",
+  "eventTypeNameHealth": "Health",
+  "eventTypeNameSocial": "Social",
+  "eventTypeNameOther": "Other",
+  "eventTypeDescBirthday": "Birthdays of family and friends",
+  "eventTypeDescAppointment": "Medical appointments, personal meetings",
+  "eventTypeDescMeeting": "Work or study meetings",
+  "eventTypeDescReminder": "Personal reminders",
+  "eventTypeDescPersonal": "Personal events",
+  "eventTypeDescHoliday": "Holidays and celebrations",
+  "eventTypeDescTravel": "Trips and commutes",
+  "eventTypeDescHealth": "Medical appointments, medication, exercise",
+  "eventTypeDescSocial": "Social events and gatherings",
+  "eventTypeDescOther": "Other events",
+  "tasksCount": "{count} tasks",
+  "@tasksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "create": "Create",
+  "pinIncorrectRetry": "Incorrect PIN. Try again.",
+  "pinTryAgainInSeconds": "Too many attempts. Try again in {seconds} s.",
+  "@pinTryAgainInSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "loadingInitFailed": "Error during initialization",
+  "currencyNameUSD": "US Dollar",
+  "currencyNameEUR": "Euro",
+  "currencyNameGBP": "British Pound",
+  "currencyNameJPY": "Japanese Yen",
+  "currencyNameKRW": "South Korean Won",
+  "currencyNameRUB": "Russian Ruble",
+  "currencyNameINR": "Indian Rupee",
+  "currencyNameBRL": "Brazilian Real",
+  "currencyNameMXN": "Mexican Peso",
+  "currencyNamePEN": "Peruvian Sol",
+  "format": "Format",
+  "view": "View",
+  "photos": "Photos",
+  "coverPhoto": "Cover",
+  "statusDistribution": "Distribution by status",
+  "tripDates": "Dates",
+  "notificationDueDaysIn": "in {count} day(s)",
+  "@notificationDueDaysIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationDueHoursIn": "in {count} hour(s)",
+  "@notificationDueHoursIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationDueMinutesIn": "in {count} minute(s)",
+  "@notificationDueMinutesIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "loadErrorTitle": "Your data could not be loaded",
+  "loadErrorBody": "The stored information is still on this device and has not been modified. Retry to load it again.",
+  "loadErrorRetry": "Retry",
+  "entityGoneTitle": "This goal is no longer available",
+  "entityGoneBody": "It may have been deleted from another screen.",
+  "moveToTrashNamed": "Move \"{name}\" to the trash? You can restore it later.",
+  "@moveToTrashNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tasksDeleted": "{count} task(s) deleted",
+  "@tasksDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "saveBlockedUnreadable": "Not saved: your stored data could not be read.",
+  "itemGoneTitle": "This item is no longer available",
+  "itemGoneBody": "It may have been deleted from another screen.",
+  "saving": "Saving...",
+  "bookDeleted": "Book deleted",
+  "mediaDeleted": "Media deleted",
+  "gamesDeleted": "Game deleted",
+  "eventDeleted": "Event deleted",
+  "parkingDeleted": "Parking record deleted",
+  "financeCategoryDeleted": "Category deleted",
+  "backupPassphraseTitle": "Backup passphrase",
+  "backupPassphraseHelp": "This passphrase encrypts the backup so it can be restored on another device. Use at least 12 characters and keep it somewhere safe; it cannot be recovered if lost.",
+  "backupPassphraseField": "Passphrase",
+  "backupPassphraseConfirmField": "Confirm passphrase",
+  "backupPassphraseTooShort": "Use at least 12 characters.",
+  "backupPassphraseMismatch": "The passphrases do not match.",
+  "restoreEncryptedBackup": "Restore an encrypted backup",
+  "missingLocalEncryptionKey": "SGI found protected data, but this device no longer has the key needed to read it. Restore a password-protected portable backup to recover your data. The selected backup will replace the inaccessible local data.",
+  "storageRecoveryRequired": "SGI could not safely load some stored data. Retry, or restore an earlier backup if the problem continues. Restoring replaces the local data.",
+  "restoreSameDeviceBackupHelp": "Automatic backups can only be restored on this device while its local encryption key is available.",
+  "noSameDeviceBackups": "No same-device backups are available.",
+  "restoreBackupConfirm": "Restore the backup from {date} ({size})? This will replace the current data.",
+  "@restoreBackupConfirm": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStatusTitle": "Automatic backup",
+  "backupStatusLast": "Last backup: {date} · {size}",
+  "@backupStatusLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStatusCount": "{count} of {max} backups kept",
+  "@backupStatusCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "backupStatusEmpty": "No automatic backups yet. SGI creates one a day when you open the app.",
+  "backupStatusStale": "The last backup is over 2 days old. It will be renewed the next time you open the app.",
+  "backupStatusFailed": "Could not read the backup status.",
+  "backupStatusAutomaticFailed": "The last automatic backup did not finish. The data may be larger than the backup limit or the device may be out of space. Open Export to create a portable copy now.",
+  "backupSectionTitle": "Backups",
+  "dangerZoneTitle": "Danger zone",
+  "storageSectionDeleted": "{name} deleted",
+  "@storageSectionDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseBackupFile": "Choose a backup file",
+  "notificationPermissionDenied": "To receive task reminders, allow notifications for SGI in your system settings.",
+  "backupPassphraseRequired": "Enter the passphrase used to create this backup.",
+  "backupPassphraseRestoreHelp": "Enter the passphrase you used when creating this backup. Older backups may use fewer than 12 characters.",
+  "unexpectedErrorBody": "An error occurred. Please try again later and, if it persists, contact the developer.",
+  "errorReference": "Reference: {id}",
+  "@errorReference": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "preferencesDashboardSection": "Dashboard sections",
+  "preferencesDashboardVisibilityHint": "Show or hide this section on your dashboard.",
+  "dashboardCalendar": "Week calendar",
+  "dashboardTimeline": "Daily timeline",
+  "dashboardStats": "Statistics cards",
+  "dashboardSparkline": "Productivity trend",
+  "dashboardHeatmap": "Activity heatmap",
+  "dashboardTaskStatus": "Task status chart",
+  "dashboardWeeklyActivity": "Weekly activity chart",
+  "dashboardOverdue": "Overdue tasks",
+  "dashboardRecentNotes": "Recent notes",
+  "dashboardModuleOverview": "Module overview",
+  "dashboardModuleOverviewSubtitle": "The state of SGI at a glance.",
+  "dashboardModuleLoading": "Loading…",
+  "dashboardModuleEmpty": "No records yet",
+  "dashboardFinanceBalance": "Balance",
+  "dashboardFinanceIncome": "Income",
+  "dashboardFinanceExpenses": "Expenses",
+  "dashboardModuleOfTotal": "{count} of {total}",
+  "dashboardModuleEntries": "entries",
+  "dashboardModuleReading": "reading",
+  "dashboardModuleInProgress": "in progress",
+  "dashboardModuleEvents": "events",
+  "dashboardModuleThisWeek": "this week",
+  "dashboardModuleUpcoming": "upcoming",
+  "dashboardModuleSessions": "sessions",
+  "dashboardModuleDosesToday": "doses today",
+  "dashboardDiaryWords": "{count, plural, =1{1 word this month} other{{count} words this month}}",
+  "dashboardGymMinutes": "{count} min this week",
+  "dashboardMedicationsWeek": "{count} this week",
+  "@dashboardModuleOfTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@dashboardDiaryWords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@dashboardGymMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@dashboardMedicationsWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeDeleteRecurringTitle": "Delete recurring rule?",
+  "financeDeleteRecurringConfirm": "This stops future transactions. Transactions already created will be kept.",
+  "financeInvalidInterval": "Enter a repeat interval of at least 1.",
+  "financeEndDateBeforeStart": "The end date must be on or after the start date.",
+  "rescheduleTask": "Reschedule task",
+  "dragTaskHint": "Drag this task to My Day or a time block",
+  "projectTemplateSectionTitle": "Use a project template",
+  "projectTemplateBrowse": "Browse templates",
+  "projectTemplateSheetTitle": "Built-in project templates",
+  "projectTemplateSummary": "Tasks: {taskCount} • Milestones: {milestoneCount}",
+  "@projectTemplateSummary": {
+    "placeholders": {
+      "taskCount": {
+        "type": "int"
+      },
+      "milestoneCount": {
+        "type": "int"
+      }
+    }
+  },
+  "projectTemplateTasks": "Starting tasks",
+  "projectTemplateChange": "Change template",
+  "projectTemplateRemove": "Remove template",
+  "taskMilestone": "Milestone",
+  "projectTemplateLaunchName": "Product launch",
+  "projectTemplateLaunchObjective": "Define the scope and prepare the materials for a clear launch.",
+  "projectTemplateLaunchTag": "Launch",
+  "projectTemplateLaunchScopeTask": "Define the scope and outcome",
+  "projectTemplateLaunchMaterialsTask": "Prepare the launch materials",
+  "projectTemplateLaunchReviewTask": "Review the launch",
+  "projectTemplateLearningName": "Learning plan",
+  "projectTemplateLearningObjective": "Build a steady path from a learning goal to a demonstrable skill.",
+  "projectTemplateLearningTag": "Learning",
+  "projectTemplateLearningGoalTask": "Choose a learning outcome",
+  "projectTemplateLearningResourcesTask": "Gather resources and plan practice",
+  "projectTemplateLearningDemonstrateTask": "Demonstrate the new skill",
+  "projectTemplateEventName": "Event plan",
+  "projectTemplateEventObjective": "Plan the event from audience and date through delivery.",
+  "projectTemplateEventTag": "Event",
+  "projectTemplateEventScopeTask": "Set the date, audience, and budget",
+  "projectTemplateEventLogisticsTask": "Coordinate the venue and logistics",
+  "projectTemplateEventHostTask": "Host the event",
+  "settingsHomeLayout": "Home screen & navigation",
+  "settingsHomeLayoutSubtitle": "Choose dashboard sections and arrange navigation tabs",
+  "settingsLanguageRegion": "Language & region",
+  "settingsLanguageRegionSubtitle": "Language, currency, calendar country and holidays",
+  "settingsAccessibilityInteractions": "Accessibility & interaction",
+  "settingsAccessibilityInteractionsSubtitle": "Text size, motion and haptic feedback",
+  "settingsBehavior": "Behavior",
+  "settingsBehaviorSubtitle": "Loading effects, message duration and default views",
+  "settingsLayout": "Layout & navigation",
+  "settingsScreenDefaults": "Default views & sorting",
+  "settingsInterfaceSection": "Interface",
+  "settingsResumeLastTab": "Resume the last tab",
+  "settingsResumeLastTabSubtitle": "Open the app on the module you were last using",
+  "settingsCompactCollectionHeaders": "Compact list headers",
+  "settingsCompactCollectionHeadersSubtitle": "Start list screens with the search and filters collapsed",
+  "settingsShimmer": "Loading shimmer",
+  "settingsNotesAutosave": "Notes autosave",
+  "settingsNotesAutosaveSubtitle": "Save note edits automatically every few seconds",
+  "notesAutosaveOnHint": "Autosave is on. You can change it in Settings > Behavior.",
+  "settingsShimmerSubtitle": "Animate placeholder cards while content loads",
+  "settingsToastDuration": "Message duration",
+  "settingsToastDurationSubtitle": "How long temporary messages (success, warnings and info) stay visible",
+  "settingsSuccessMessages": "Success messages",
+  "settingsSuccessMessagesSubtitle": "Confirm completed actions. Notices, warnings and errors are always shown",
+  "settingsMessages": "Messages and alerts",
+  "settingsMessagesSubtitle": "Success messages, duration and notifications",
+  "agendaView": "Agenda view",
+  "tasksListView": "List",
+  "tasksAgendaView": "Agenda",
+  "settingsSeconds": "{seconds} s",
+  "@settingsSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsViewBoard": "Board view",
+  "settingsSortUpdated": "Last updated",
+  "settingsTabsVisibleCount": "{visible} of {total} tabs",
+  "@settingsTabsVisibleCount": {
+    "placeholders": {
+      "visible": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "stateOn": "On",
+  "stateOff": "Off",
+  "settingsFormat": "Format",
+  "settingsWeekStart": "First day of the week",
+  "settingsWeekStartSubtitle": "The calendar grid starts on this day",
+  "settingsDateFormat": "Date format",
+  "settingsDateFormatSubtitle": "Order used when writing dates",
+  "settingsDateFormatDayFirst": "Day first (05/10/2026)",
+  "settingsDateFormatMonthFirst": "Month first (10/05/2026)",
+  "settingsDateFormatIso": "ISO (2026-10-05)",
+  "settingsTime24h": "24-hour clock",
+  "settingsTime24hSubtitle": "14:30 instead of 2:30 PM",
+  "settingsMoneySymbolPosition": "Currency symbol",
+  "settingsMoneySymbolPositionSubtitle": "Where the symbol goes in amounts",
+  "settingsMoneySymbolBefore": "Before the amount",
+  "settingsMoneySymbolAfter": "After the amount",
+  "settingsMoneyDecimals": "Decimal places",
+  "settingsMoneyDecimalsSubtitle": "Decimals shown in amounts",
+  "settingsPrivacySubtitle": "App lock and privacy options",
+  "settingsHapticIntensity": "Haptic intensity",
+  "settingsHapticIntensitySubtitle": "Adjust the strength of app vibrations",
+  "settingsLanguageSelectSubtitle": "Choose the language used throughout the app",
+  "settingsCurrencySelectSubtitle": "Currency symbol used in financial entries",
+  "preferencesDashboardOrderTitle": "Reorder dashboard sections",
+  "preferencesDashboardOrderSubtitle": "Drag the handle to set your preferred order",
+  "onboardingRegionTitle": "Set your region",
+  "onboardingRegionDesc": "Choose your country and currency. SGI uses them for local holidays and financial amounts; you can change them later in Settings.",
+  "taskSavedButReminderFailed": "The task was saved, but its reminders could not be scheduled.",
+  "restoredItemsCount": "Restored {count} items",
+  "@restoredItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "diaryEntrySaveError": "Could not save this diary entry. Your changes are still here; please try again.",
+  "notificationErrorDiaryRestore": "Could not restore the diary entry",
+  "notificationErrorParkingRestore": "Could not restore the parking record",
+  "notificationErrorTripRestore": "Could not restore the trip",
+  "notificationErrorRecurringDelete": "Could not delete the recurring transaction",
+  "notificationErrorRecurringRestore": "Could not restore the recurring transaction",
+  "notificationErrorTagDelete": "Could not delete the tag",
+  "notificationErrorTagRestore": "Could not restore the tag",
+  "tagDeleted": "Tag deleted",
+  "notificationErrorEventTypeDelete": "Could not delete the event type",
+  "notificationErrorEventTypeRestore": "Could not restore the event type",
+  "notificationErrorEventTypeReset": "Could not restore the default event types",
+  "eventTypeDeleted": "Event type deleted",
+  "notificationErrorTransactionDelete": "Could not delete the transaction",
+  "notificationErrorTransactionRestore": "Could not restore the transaction",
+  "notificationErrorFinanceCategoryDelete": "Could not delete the category",
+  "notificationErrorFinanceCategoryRestore": "Could not restore the category",
+  "permanentlyDeletedItemsCount": "Permanently deleted {count} item(s)",
+  "@permanentlyDeletedItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "permanentDeleteFailuresCount": "Could not permanently delete {count} item(s)",
+  "@permanentDeleteFailuresCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventTypeDefaultsRestored": "Event types reset to defaults",
+  "notificationErrorEventTypeSave": "Could not save the event type",
+  "provenanceSection": "Authorship and provenance",
+  "provenanceLicenseId": "License",
+  "provenanceSourceCommit": "Source commit",
+  "provenanceFingerprint": "Authorship fingerprint",
+  "provenanceDevBuild": "Development build",
+  "provenanceVerifyHint": "Verify offline: python3 scripts/verify_provenance.py --commit HEAD",
+  "unreadableDocumentsTitle": "Unreadable documents",
+  "unreadableDocumentsMessage": "{count} document(s) are damaged or use an unreadable format and are not shown anywhere in the app. They have not been deleted. Restoring a backup made before the damage may recover them.",
+  "@unreadableDocumentsMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unreadableDocumentsHint": "Settings > Data > Data management > Restore backup",
+  "settingsSectionTypography": "TYPOGRAPHY",
+  "appearanceFontFamily": "Font family",
+  "appearanceFontFamilySubtitle": "Typeface used across the whole app",
+  "biometricLockTitle": "Biometric unlock",
+  "biometricLockSubtitle": "Use your fingerprint or face instead of the PIN",
+  "biometricRequiresPin": "Set up a PIN first: it is the fallback when biometrics are unavailable",
+  "biometricNotAvailable": "No biometrics are set up on this device",
+  "settingsDataSources": "Data sources",
+  "settingsDataSourcesSubtitle": "Movies, books, locations and photos",
+  "dataSourcesMedia": "Movies and series",
+  "dataSourcesMediaSubtitle": "Catalogue used for search and covers",
+  "dataSourcesGames": "Video games",
+  "dataSourcesGamesSubtitle": "Game catalogue used for search and covers",
+  "dataSourcesCheapShark": "CheapShark (no key)",
+  "dataSourcesRawg": "RAWG",
+  "dataSourcesRawgKey": "RAWG API key",
+  "dataSourcesRawgKeyHint": "rawg.io key; without it the search uses CheapShark",
+  "dataSourcesBooks": "Books",
+  "dataSourcesBooksSubtitle": "Catalogue used for search and covers",
+  "dataSourcesPlaces": "Locations",
+  "dataSourcesPlacesSubtitle": "Place search and reverse geocoding",
+  "dataSourcesPhotos": "Place photos",
+  "dataSourcesPhotosSubtitle": "Images shown in trips",
+  "dataSourcesBuiltIn": "TVmaze + IMDb (no key)",
+  "dataSourcesTmdb": "TMDB",
+  "dataSourcesOpenLibrary": "Open Library (no key)",
+  "dataSourcesGoogleBooks": "Google Books",
+  "dataSourcesNominatim": "Nominatim / OpenStreetMap (no key)",
+  "dataSourcesGooglePlaces": "Google Places",
+  "dataSourcesWikimedia": "Wikimedia Commons (no key)",
+  "dataSourcesGoogleCustomSearch": "Google Custom Search",
+  "dataSourcesTmdbKey": "TMDB API key",
+  "dataSourcesTmdbKeyHint": "TMDB v3 API key",
+  "statsGamesTitle": "Games stats",
+  "statsTopPlatforms": "Most played platforms",
+  "dataSourcesAttribution": "Series data: TVmaze (CC BY-SA) · Books: Open Library · Maps: © OpenStreetMap · Holidays: Nager.Date · Images: Wikimedia Commons.",
+  "dataSourcesAttributionLink": "TVmaze (CC BY-SA)",
+  "dataSourcesTmdbAttribution": "This product uses the TMDB API but is not endorsed or certified by TMDB.",
+  "dataSourcesTmdbAttributionLink": "TMDB",
+  "mediaTvmazeAttribution": "Series data: TVmaze (CC BY-SA)",
+  "dataSourcesGoogleBooksKey": "Google Books API key (optional)",
+  "dataSourcesGoogleBooksKeyHint": "Raises the request quota; search also works without a key",
+  "dataSourcesGooglePlacesKey": "Google Maps API key",
+  "dataSourcesGooglePlacesKeyHint": "Enable Places API (New) and Geocoding API",
+  "dataSourcesGoogleSearchKey": "Google Custom Search API key",
+  "dataSourcesGoogleSearchKeyHint": "Image search key",
+  "dataSourcesGoogleSearchEngineId": "Search engine ID (cx)",
+  "dataSourcesGoogleSearchEngineIdHint": "Programmable Search Engine identifier",
+  "dataSourcesFallbackTitle": "Free source",
+  "dataSourcesFallbackNote": "If a selected provider has no key, SGI uses the free default source.",
+  "dataSourcesKeysNote": "Keys are stored encrypted on this device. They are not sent to SGI servers.",
+  "licenseViewerTitle": "License",
+  "licenseCoverEyebrow": "App license",
+  "licenseCoverKind": "Standard license · PolyForm Project",
+  "licenseCopyrightLabel": "Copyright",
+  "licenseSourceLabel": "Source",
+  "licenseOfficialText": "Official text",
+  "licenseOfficialTextNote": "Reproduced without additions or modifications.",
+  "licenseAllowedTitle": "Permitted",
+  "licenseAllowedItems": "Read, study and audit the code\nUse the app for noncommercial purposes\nPersonal research, experiments, private entertainment and hobbies\nUse by charities, schools, public research, health, safety and government bodies\nMake changes and share copies for noncommercial purposes, keeping the license and Required Notice",
+  "licenseForbiddenTitle": "Not permitted",
+  "licenseForbiddenItems": "Use it for commercial purposes\nSublicense or transfer your rights\nDistribute copies without the license and Required Notice\nRemove copyright or SPDX notices",
+  "licenseLoadFailed": "The license text could not be loaded.",
+  "helpSlideScrollHint": "Scroll the screenshot to see the whole screen",
+  "restoreBackupPreviewLoading": "Reading the backup…",
+  "restoreBackupPreviewUnavailable": "The backup contents could not be read. Restoring will verify them before replacing any data.",
+  "restoreBackupPreview": "Documents: {documents} · Attachments: {attachments} · Metadata: {metadata} · Trash: {trash}",
+  "@restoreBackupPreview": {
+    "placeholders": {
+      "documents": {
+        "type": "int"
+      },
+      "attachments": {
+        "type": "int"
+      },
+      "metadata": {
+        "type": "int"
+      },
+      "trash": {
+        "type": "int"
+      }
+    }
+  },
+  "previousStorageTitle": "Previous data found",
+  "previousStorageBody": "SGI found data saved by an earlier installation on this device. Keep it to continue where you left off, or delete it and start fresh.",
+  "previousStorageKeep": "Keep my data",
+  "previousStorageDelete": "Delete previous data",
+  "previousStorageDeleteWarning": "This permanently deletes all previous tasks, projects, notes, settings, attachments and automatic backups. This action cannot be undone.",
+  "noteNoAttachments": "This note has no attachments yet.",
+  "officialNotificationsTitle": "Official notifications",
+  "officialNotificationsEmptyTitle": "No announcements",
+  "officialNotificationsEmptyMessage": "Official announcements from the developer will appear here.",
+  "officialNotificationUnread": "{count} unread",
+  "officialNotificationsDeveloperTitle": "Developer announcements",
+  "officialNotificationsFeedTitle": "Announcements",
+  "officialNotificationsFeedSubtitle": "News and notices published by the developer.",
+  "officialNotificationsLatest": "Latest update",
+  "officialNotificationsFilterAll": "All",
+  "officialNotificationsFilterUnread": "Unread",
+  "officialNotificationsUpToDate": "You're all caught up.",
+  "officialNotificationsUnreadHint": "{count, plural, =1{You have 1 unread announcement. Open it to read it.} other{You have {count} unread announcements. Open one to read it.}}",
+  "officialNotificationsUpdatedAt": "Updated {date}",
+  "officialNotificationsOffline": "Offline: showing the last saved announcements.",
+  "officialNotificationsOpenLink": "Open link",
+  "officialNotificationsUpdateAction": "Update",
+  "officialNotificationsTypeUpdate": "Update",
+  "officialNotificationsRefresh": "Refresh announcements",
+  "officialNotificationsNoUnreadTitle": "No unread announcements",
+  "officialNotificationsNoUnreadMessage": "New announcements will appear here.",
+  "officialNotificationsMarkedRead": "Announcements marked as read",
+  "@officialNotificationUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@officialNotificationsUnreadHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@officialNotificationsUpdatedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "markAllAsRead": "Mark all as read",
+  "widgetsFinanceSection": "FINANCE",
+  "widgetsCalendarSection": "CALENDAR",
+  "financeBalance": "Balance",
+  "financePatrimony": "Net worth",
+  "financePatrimonyTotal": "Declared net worth",
+  "financePatrimonyAdd": "Add holding",
+  "financePatrimonyEdit": "Edit holding",
+  "financePatrimonyEmpty": "No holdings yet",
+  "financePatrimonyEmptyMsg": "Record where and how you keep your money to see your total.",
+  "financePatrimonyName": "Name",
+  "financePatrimonyNameHint": "Current account, fund, flat...",
+  "financePatrimonyKind": "How do you hold it?",
+  "financePatrimonyPlace": "Where?",
+  "financePatrimonyPlaceHint": "Bank, broker, home safe...",
+  "financePatrimonyDeleteTitle": "Delete holding?",
+  "financePatrimonyDeleteMsg": "\"{name}\" will be removed from your net worth.",
+  "@financePatrimonyDeleteMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "financePatrimonyDeleted": "Holding deleted",
+  "financePatrimonySaveError": "Could not save the holding",
+  "financePatrimonyDeleteError": "Could not delete the holding",
+  "financePatrimonySince": "Since {date}",
+  "@financePatrimonySince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "financePatrimonyValuedOn": "Valued on {date}",
+  "@financePatrimonyValuedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "financePatrimonyValueNow": "Value now",
+  "financePatrimonyHistory": "Net worth evolution",
+  "financePatrimonyHistoryHint": "Estimated from your holdings and recorded movements.",
+  "financePatrimonyByKind": "Where it is",
+  "financePatrimonyByCategory": "What moved it",
+  "financePatrimonyHoldings": "Holdings",
+  "financePatrimonyNetChange": "Net change",
+  "financePatrimonyDateUpdated": "Valuation date updated",
+  "financeAssetKindCash": "Cash",
+  "financeAssetKindBank": "Bank account",
+  "financeAssetKindInvestment": "Investments",
+  "financeAssetKindProperty": "Property",
+  "financeAssetKindOther": "Other",
+  "financeChartOthers": "Others",
+  "statsModules": "Modules",
+  "statsWeeklyActivity": "Weekly activity",
+  "statsCreated": "Created",
+  "statsCompleted": "Completed",
+  "statsAverageRating": "Average rating",
+  "statsPagesRead": "Pages read",
+  "statsDestinations": "Destinations",
+  "statsDaysTravelled": "Days travelled",
+  "statsTopGenres": "Top genres",
+  "statsCurrentlyReading": "Currently reading",
+  "statsUpcomingTrips": "Upcoming trips",
+  "statsGoalHorizons": "Goals by horizon",
+  "statsFinanceTitle": "Finance statistics",
+  "statsFinanceIncomeTitle": "Income statistics",
+  "statsFinanceExpenseTitle": "Expense statistics",
+  "statsFinanceSavingsTitle": "Savings statistics",
+  "statsFinanceMonthlyAverage": "Monthly average",
+  "statsFinanceBestMonth": "Best month",
+  "statsFinanceSources": "Sources",
+  "statsFinancePositiveMonths": "Positive months",
+  "financeIncomeByCategory": "Income by category",
+  "statsMediaTitle": "Movies and series statistics",
+  "statsBooksTitle": "Reading statistics",
+  "statsTripsTitle": "Travel statistics",
+  "searchBooksHint": "Search books or authors...",
+  "searchTripsHint": "Search trips or destinations...",
+  "searchMedicationsHint": "Search medications or notes...",
+  "searchGymHint": "Search workouts or exercises...",
+  "quickTitleLabel": "Title",
+  "settingsAppearanceReset": "Reset appearance",
+  "settingsAppearanceResetSubtitle": "Back to the default theme, color and typography",
+  "settingsAppearanceResetDone": "Appearance reset",
+  "settingsAppearanceResetConfirm": "Theme, accent color, typography and visual effects will return to their defaults. Your data and layout are kept.",
+  "notificationBodyOnlyHint": "Only the body of notifications can be customized. Titles use the app language and are generated automatically.",
+  "navParking": "Parking",
+  "navMedications": "Medications",
+  "navGym": "Gym",
+  "medicationAdd": "Log intake",
+  "medicationsEmptyMessage": "Log the first intake of the day: what you took and when.",
+  "medicationNoEntries": "No intakes this day",
+  "medicationToday": "Today",
+  "medicationDate": "Date",
+  "medicationTime": "Time",
+  "medicationMethod": "How it was taken",
+  "medicationMethodOral": "Oral",
+  "medicationMethodInjection": "Injection",
+  "medicationMethodTopical": "Topical",
+  "medicationMethodInhaled": "Inhaled",
+  "medicationMethodOther": "Other",
+  "medicationDose": "Dose",
+  "medicationsIntakesCount": "{count} intakes",
+  "@medicationsIntakesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "medicationTypeMedication": "Medication",
+  "medicationTypeSupplement": "Supplement",
+  "medicationTypeOther": "Other",
+  "medicationsDeleteTitle": "Delete medication",
+  "medicationsDeleteMessage": "Delete \"{name}\"?",
+  "@medicationsDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medicationsDeleted": "Medication deleted",
+  "medicationName": "Medication or supplement",
+  "medicationLog": "Log",
+  "medicationPlans": "Plans",
+  "medicationPlanAdd": "New plan",
+  "medicationPlanEmptyTitle": "No plans yet",
+  "medicationPlanEmptyMessage": "Create a plan to see today's pending doses and check them off with one tap.",
+  "medicationPlanTimes": "Doses",
+  "medicationAddTime": "Add time",
+  "medicationPlanNoTimes": "Add at least one time",
+  "medicationPlanWeekdays": "Days",
+  "medicationPlanActive": "Plan active",
+  "medicationPlanInactive": "Plan paused",
+  "medicationScheduledDoses": "Scheduled doses",
+  "medicationQuickTake": "Quick log",
+  "medicationEveryDay": "Every day",
+  "medicationDeletePlanTitle": "Delete plan",
+  "medicationDeletePlanMessage": "Delete the plan for \"{name}\"?",
+  "@medicationDeletePlanMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gymAdd": "New workout",
+  "gymTraining": "Workouts",
+  "gymProgress": "Progress",
+  "gymEmptyTitle": "No workouts yet",
+  "gymEmptyMessage": "Record your first workout and start tracking your training.",
+  "gymMinutes": "Minutes",
+  "gymSessionTitle": "Session",
+  "gymAllActivities": "All",
+  "gymIntensity": "Intensity",
+  "gymExercises": "Exercises",
+  "gymExerciseName": "Exercise",
+  "gymSets": "Sets",
+  "gymReps": "Reps",
+  "gymWeightKg": "Weight (kg)",
+  "gymAddExercise": "Add exercise",
+  "gymVolume": "Volume",
+  "gymStreak": "Streak",
+  "gymTotalSessions": "Total sessions",
+  "gymTotalMinutes": "Total minutes",
+  "gymTopExercises": "Top exercises by volume",
+  "gymLast7Days": "Last 7 days",
+  "gymNoExercises": "No exercises recorded",
+  "gymRepeatLast": "Repeat last",
+  "gymRecentExercises": "Recent exercises",
+  "gymPersonalRecords": "Personal records",
+  "gymNoRecords": "No weighted exercises recorded yet",
+  "gymActivityStrength": "Strength",
+  "gymActivityCardio": "Cardio",
+  "gymActivityMobility": "Mobility",
+  "gymActivityOther": "Other",
+  "gymDuration": "Duration (minutes)",
+  "gymDurationInvalid": "Enter a valid duration",
+  "gymDate": "Date",
+  "gymDeleteTitle": "Delete session",
+  "gymDeleteMessage": "Delete \"{name}\"?",
+  "@gymDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gymDeleted": "Session deleted",
+  "collectionHeaderHide": "Hide header",
+  "collectionHeaderShow": "Show header",
+  "agendaWeek": "Week",
+  "agendaDay": "Day",
+  "agendaMonth": "Month",
+  "previousWeek": "Previous week",
+  "nextWeek": "Next week",
+  "filterPriority": "Priority",
+  "filterDueDate": "Due date",
+  "selectDateRange": "Select dates",
+  "loadingTasks": "Loading priority tasks",
+  "loadingProjects": "Rebuilding projects",
+  "loadingSession": "Preparing your data",
+  "almostReady": "Almost done",
+  "defaultTagResearch": "🔍 Research",
+  "defaultTagPersonal": "🏠 Personal",
+  "defaultTagIdeas": "💡 Ideas",
+  "defaultTagImportant": "⭐ Important",
+  "defaultTagUrgent": "🔥 Urgent",
+  "defaultTagBlocked": "🚫 Blocked",
+  "defaultTagInProgress": "⚙️ In progress",
+  "defaultTagReview": "👁️ Review",
+  "defaultTagActive": "✅ Active",
+  "defaultTagOnHold": "⏸️ On hold",
+  "defaultTagCompleted": "🎉 Completed",
+  "defaultTagArchived": "📦 Archived",
+  "defaultTagShortTerm": "🎯 Short term",
+  "defaultTagLongTerm": "🏔️ Long term",
+  "defaultTagHealth": "💪 Health",
+  "defaultTagLearning": "📚 Learning",
+  "defaultCategorySalary": "Salary",
+  "defaultCategoryFreelance": "Freelance",
+  "defaultCategoryInvestment": "Investment",
+  "defaultCategoryOtherIncome": "Other income",
+  "defaultCategoryFood": "Food",
+  "defaultCategoryTransport": "Transport",
+  "defaultCategoryHousing": "Housing",
+  "defaultCategoryUtilities": "Utilities",
+  "defaultCategoryEntertainment": "Entertainment",
+  "defaultCategoryHealth": "Health",
+  "defaultCategoryEducation": "Education",
+  "defaultCategoryShopping": "Shopping",
+  "defaultCategoryInsurance": "Insurance",
+  "defaultCategoryMaintenance": "Maintenance",
+  "defaultCategoryOtherExpense": "Other expense",
+  "financeOverview": "Overview",
+  "financeMovements": "Movements",
+  "financeBudget": "Budget",
+  "financeAnalytics": "Analytics",
+  "financeBackToSgi": "Back to SGI",
+  "financeMore": "More",
+  "financeCategories": "Categories",
+  "financeRegionalSettings": "Regional settings",
+  "financeListFilters": "List filters",
+  "financePeriod": "Period",
+  "financeExportScopeTitle": "Export transactions",
+  "financeExportScopeHint": "Choose what to include before generating the file.",
+  "financeExportScopePeriod": "Full period ({period})",
+  "@financeExportScopePeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "financeExportScopeFiltered": "Filtered result ({count})",
+  "@financeExportScopeFiltered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeExportScopeSelection": "Selection ({count})",
+  "@financeExportScopeSelection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeExportScopeAll": "All transactions ({count})",
+  "@financeExportScopeAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeDateRangeInvalid": "The start date must be on or before the end date.",
+  "financeNoComparableData": "No comparable data",
+  "financeSavingsRateLabel": "Savings rate",
+  "@financeBudgetForMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "financeSpent": "Spent",
+  "financeRemaining": "Remaining",
+  "financeExcess": "Excess",
+  "financeWithinLimit": "Within limit",
+  "financeConsumedPercent": "{percent}% used",
+  "@financeConsumedPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "financeHighestSpending": "Highest spending",
+  "financeHighestExcess": "Highest excess",
+  "financePatrimonyEstimated": "Estimated net worth",
+  "financePatrimonyEstimatedHint": "Declared holdings plus the net flow of transactions after the valuation date.",
+  "financeEstimated": "Estimated",
+  "financeOverviewEmptyTitle": "Start tracking your finances",
+  "financeOverviewEmptyMessage": "Add your first transaction to see income, expenses and balance.",
+  "financeAddFirstTransaction": "Add first transaction",
+  "financeActiveRule": "Active",
+  "financePausedRule": "Paused",
+  "financeFinishedRule": "Finished",
+  "financeTagsEditorLabel": "Tags (comma separated)",
+  "financeTagsHint": "Separate tags with commas",
+  "financeAverageOverActiveMonths": "Average over {count} active months",
+  "@financeAverageOverActiveMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeComparedToPrevious": "vs. {period}",
+  "@financeComparedToPrevious": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "financeViewData": "View data",
+  "financeHideData": "Hide data",
+  "financeResolveCategory": "Resolve",
+  "financeUnresolvedCategories": "Unresolved legacy categories",
+  "financeUnresolvedCategoriesHint": "These references could not be matched safely. Choose a category for each one.",
+  "financeUnresolvedKindTransaction": "Transaction",
+  "financeUnresolvedKindRecurring": "Recurring",
+  "financeUnresolvedKindBudget": "Budget limit",
+  "financeUnresolvedReasonMissing": "Category not found",
+  "financeUnresolvedReasonAmbiguous": "Multiple categories share that name",
+  "financeCategoryIcon": "Icon",
+  "financeCategoryColor": "Color",
+  "financeRecentActivity": "Recent activity",
+  "financeUpcomingRecurring": "Upcoming recurring",
+  "financeEmptyPeriod": "No transactions in this period",
+  "financePeriodSummary": "Period summary",
+  "financeCashFlow": "Cash flow",
+  "financeEditTags": "Edit tags",
+  "financeFilteredSummary": "Filtered result",
+  "financeAllMovements": "All transactions",
+  "financeClearSearch": "Clear search",
+  "financeFavoriteHint": "Favorite",
+  "financeDuplicateTransaction": "Duplicate transaction",
+  "statsFinanceRange": "Range",
+  "statsFinanceFullYear": "Full year",
+  "statsFinanceLast12Months": "Last 12 months",
+  "statsFinanceLast12Title": "Last 12 months flow",
+  "saveStatusUnchanged": "No changes",
+  "saveStatusError": "Save error",
+  "deadlineBeforeStartError": "The deadline cannot be earlier than the start date",
+  "noAreas": "No areas",
+  "projectAreasHint": "Areas separated by commas",
+  "notCompletedTasks": "Not completed",
+  "duplicateProjectTitle": "Duplicate project",
+  "duplicateProjectMessage": "Project details, tags, areas and linked goals will be copied. Tasks and notes will not be copied.",
+  "applyTemplateConfirmTitle": "Apply template",
+  "applyTemplateConfirmMessage": "The current title, description, objective, emoji and color will be replaced. Dates, status, priority, tasks, notes, goals, areas and tags will be kept; the template tag will be added.",
+  "projectLinksSyncError": "The project was saved, but its links could not be synced. Try again.",
+  "projectReassignWarning": "Tasks or notes from another project will be reassigned when you save.",
+  "reassignedFromProject": "Will move from “{project}”",
+  "@reassignedFromProject": {
+    "placeholders": {
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionTipTitle": "Did you know...?",
+  "sectionTipDismiss": "Got it",
+  "sectionTipAnother": "Another tip",
+  "tipDashboard": "Here is your day at a glance: today's tasks, your schedule and project progress.",
+  "tipDashboard2": "Reorder or hide dashboard sections in Settings > Home layout to keep only what you use.",
+  "tipDashboard3": "Tap a module card in the overview to jump straight to that section.",
+  "tipDashboard4": "The calendar widget shows the events and tasks for the selected day.",
+  "tipDashboard5": "The timeline summarises upcoming items from several modules in one place.",
+  "tipDashboard6": "The status donut chart breaks down your tasks at a glance.",
+  "tipDashboard7": "The weekly activity bars help you spot your most productive days.",
+  "tipDashboard8": "The heatmap shows how your activity is distributed over time.",
+  "tipDashboard9": "The overdue card highlights the tasks that need attention first.",
+  "tipDashboard10": "Recent notes gives you quick access to your latest ideas.",
+  "tipDashboard11": "The sparkline tracks progress without opening each module.",
+  "tipDashboard12": "Widgets in Settings > Widgets preview today's summary for tasks, finance and events.",
+  "tipCalendar": "Tap any day to see its events and tasks. Public holidays follow the region chosen in Settings.",
+  "tipCalendar2": "Use the day, month and year views to zoom from one day to a whole year.",
+  "tipCalendar3": "Add an event from the + button and choose its date, time or all-day mode.",
+  "tipCalendar4": "Repeat an event daily, weekly, monthly or yearly with a recurrence rule.",
+  "tipCalendar5": "Create custom event types with their own color, icon and notification sound.",
+  "tipCalendar6": "Events can store a location and a link so you have the details when you need them.",
+  "tipCalendar7": "Toggle all-day events to keep birthdays and trips at the top of the day.",
+  "tipCalendar8": "Show or hide tasks and projects on the calendar from Settings > Language and region.",
+  "tipCalendar9": "Holiday colors and regions are configurable in Settings > Language and region.",
+  "tipCalendar10": "Tap an event to edit its times, reminders, notes or favourite state.",
+  "tipCalendar11": "Reminders respect your notification preferences and quiet hours.",
+  "tipCalendar12": "The time grid shows overlapping events side by side so nothing gets hidden.",
+  "tipTasks": "Swipe a task or long-press it to select several. Use the + button to create tasks by typing in plain language.",
+  "tipTasks2": "Quick capture understands phrases like 'Buy milk tomorrow at 18:00' and fills the due date for you.",
+  "tipTasks3": "Break a task into subtasks to track progress step by step.",
+  "tipTasks4": "Set a recurrence to turn a task into a repeating habit.",
+  "tipTasks5": "Link tasks to notes, goals or a project to keep all the context together.",
+  "tipTasks6": "Filter by status, priority, tag or due date to focus on a large list.",
+  "tipTasks7": "Long-press to enter selection mode and complete, reschedule or delete several tasks at once.",
+  "tipTasks8": "Record estimated and actual hours to compare your planning with reality.",
+  "tipTasks9": "Add a reminder in minutes to get notified before the task is due.",
+  "tipTasks10": "Mark a task as a milestone to highlight key checkpoints.",
+  "tipTasks11": "Use search operators like tipo:tarea, estado:pendiente or etiqueta:work.",
+  "tipTasks12": "Change the default tasks view and sort order in Settings > Behavior.",
+  "tipProjects": "Switch between board and list views, filter by status, and long-press a project to select several at once.",
+  "tipProjects2": "Start a project from a template to get tasks and notes organised from day one.",
+  "tipProjects3": "Group projects by areas and filter by status to focus on active work.",
+  "tipProjects4": "Set a deadline and the app warns you if it is earlier than the start date.",
+  "tipProjects5": "Link goals, tasks and notes to see progress and context in one place.",
+  "tipProjects6": "Use the board view to move projects through their statuses visually.",
+  "tipProjects7": "Use tags and colors to tell projects apart at a glance.",
+  "tipProjects8": "Long-press a project to select several and apply bulk actions.",
+  "tipProjects9": "Write an objective so the purpose of the project stays visible.",
+  "tipProjects10": "Project progress combines linked tasks and goals automatically.",
+  "tipProjects11": "Search projects by title, area, tag or status from the collection header.",
+  "tipProjects12": "Mark a project as completed when finished to keep your active list clean.",
+  "tipGoals": "Define goals with a time horizon and track their progress from each goal's detail screen.",
+  "tipGoals2": "Track numeric goals with a current value and target to see exact progress.",
+  "tipGoals3": "Choose monthly, quarterly or yearly horizons to organise your plans.",
+  "tipGoals4": "Use board view to review goals by horizon at a glance.",
+  "tipGoals5": "Link projects to a goal to connect daily work with long-term objectives.",
+  "tipGoals6": "Customize the metric label to match what you measure: books, savings, kilometres...",
+  "tipGoals7": "Pick a color for each goal to spot it quickly in lists and cards.",
+  "tipGoals8": "Tap a goal to update its progress without leaving the detail screen.",
+  "tipGoals9": "Filter goals by status and search by title or description.",
+  "tipGoals10": "Add a description to record why the goal matters and how you will reach it.",
+  "tipGoals11": "Goals with linked projects update their progress as projects advance.",
+  "tipGoals12": "Review your goals weekly from the dashboard overview.",
+  "tipNotes": "Organize your notes into notebooks and use search to find them by content.",
+  "tipNotes2": "Use the rich text editor to format headings, lists and quotes.",
+  "tipNotes3": "Create notebooks to separate work, personal and project notes.",
+  "tipNotes4": "Add tags to find related notes across notebooks.",
+  "tipNotes5": "Link notes to tasks, projects, goals or other notes to build your second brain.",
+  "tipNotes6": "Attach files and images to a note and open them from the note detail.",
+  "tipNotes7": "Notes save automatically while you write, so you never lose changes.",
+  "tipNotes8": "Choose a color and emoji for each note to make your list easier to scan.",
+  "tipNotes9": "Search inside note content, not just titles, with the global search.",
+  "tipNotes10": "Open a note's relations panel to see its links and backlinks.",
+  "tipNotes11": "Mark important notes as favourites to reach them faster.",
+  "tipNotes12": "Change the default notes view between list and grid in Settings > Behavior.",
+  "tipDiary": "Write one entry a day and pick a template to reflect faster.",
+  "tipDiary2": "Pick a template to start writing without staring at a blank page.",
+  "tipDiary3": "Record your mood with each entry to see patterns over time.",
+  "tipDiary4": "Switch between week, month and year views to revisit memories.",
+  "tipDiary5": "Add photos to an entry to keep the moment with the story.",
+  "tipDiary6": "Link diary entries to notes, tasks, goals or projects.",
+  "tipDiary7": "The editor autosaves your entry while you write.",
+  "tipDiary8": "Use the diary search to find entries by title, mood or text.",
+  "tipDiary9": "Export your diary entries from Data management when you need a backup.",
+  "tipDiary10": "Tags help you group entries by theme or trip.",
+  "tipDiary11": "Today's entry is one tap away from the main diary screen.",
+  "tipDiary12": "Set a daily reminder in Settings > Notifications to keep the habit.",
+  "tipFinance": "Switch between day, month and year views. Tap a transaction to edit it or analyze it by category.",
+  "tipFinance2": "Record income and expenses with categories, tags and notes.",
+  "tipFinance3": "Set monthly budgets per category and watch the progress bar.",
+  "tipFinance4": "Switch between daily, monthly and yearly periods to analyse spending.",
+  "tipFinance5": "Mark frequent transactions as favourites for quick access.",
+  "tipFinance6": "Create recurring transactions for rent, subscriptions or salary.",
+  "tipFinance7": "Track assets in Patrimony to see your net worth evolve.",
+  "tipFinance8": "Manage categories with custom colors and icons to personalise reports.",
+  "tipFinance9": "Export transactions and reports to PDF or Excel from the export menu.",
+  "tipFinance10": "Use the analytics view to compare income, expenses and savings.",
+  "tipFinance11": "Choose your currency symbol and decimal places in Settings > Language and region.",
+  "tipFinance12": "Search movements by description, category or tag.",
+  "tipTrips": "Save destinations with dates, photos and companions, then open a trip to see its full story.",
+  "tipTrips2": "Add photos to a trip and relive it from the detail screen.",
+  "tipTrips3": "Set a status to filter your trips: planned, travelling, completed and more.",
+  "tipTrips4": "Open a trip's location in Google Maps with one tap.",
+  "tipTrips5": "Rate your trips to remember the best ones.",
+  "tipTrips6": "Mark favourite trips to find them quickly.",
+  "tipTrips7": "Use tags to group trips by season, type or company.",
+  "tipTrips8": "Add a description and notes to plan activities and memories.",
+  "tipTrips9": "Filter trips by status or search by destination.",
+  "tipTrips10": "Keep start and end dates to see upcoming and past trips in order.",
+  "tipTrips11": "Your trips also appear in the statistics screen and dashboard.",
+  "tipTrips12": "Plan trip dates alongside events in the calendar.",
+  "tipParking": "Save your vehicle's location and a photo so you can find it again from the parking record.",
+  "tipParking2": "Save a photo of your parking spot to recognise it when you return.",
+  "tipParking3": "Add the spot label, floor or street to find the car faster.",
+  "tipParking4": "Register the vehicle plate when you use several cars.",
+  "tipParking5": "Tap a parking record to open its location on the map.",
+  "tipParking6": "The parking timer shows how long the vehicle has been parked.",
+  "tipParking7": "Keep a history of past parking records and clear old ones.",
+  "tipParking8": "Add notes about tickets, floor or payment details.",
+  "tipParking9": "Search parking records by address, spot or plate.",
+  "tipParking10": "The map picker lets you fine-tune the exact parked location.",
+  "tipParking11": "Use the current location button when saving a new parking record.",
+  "tipParking12": "Parking records stay private and encrypted like the rest of your data.",
+  "tipMedia": "Track movies and series with their status. You can change the catalogue source in Settings > Data sources.",
+  "tipMedia2": "Track movies and series with statuses like watching, planned or completed.",
+  "tipMedia3": "Rate what you watch to build your personal ranking.",
+  "tipMedia4": "Keep season and episode counts for series to follow your progress.",
+  "tipMedia5": "Search the catalogue by title and add results with one tap.",
+  "tipMedia6": "Switch between the built-in catalogue and TMDB in Settings > Data sources.",
+  "tipMedia7": "Genres and overview help you choose what to watch next.",
+  "tipMedia8": "Add personal notes with your impressions after watching.",
+  "tipMedia9": "Use the statistics screen to see your favourite genres and totals.",
+  "tipMedia10": "Filter your library by media type or status.",
+  "tipMedia11": "Import titles directly from search results without typing all details.",
+  "tipMedia12": "Mark titles as favourites to keep them at hand.",
+  "tipGames": "Add games with their platform and status, and check your statistics from the chart icon.",
+  "tipGames2": "Add games from search results and choose the platforms you own.",
+  "tipGames3": "Track statuses such as playing, completed, pending or dropped.",
+  "tipGames4": "Rate games and keep personal notes about your experience.",
+  "tipGames5": "Filter your library by platform or status.",
+  "tipGames6": "Use the statistics screen to see how many games you finished.",
+  "tipGames7": "Switch between CheapShark and RAWG in Settings > Data sources.",
+  "tipGames8": "Genres and release year help you organise your backlog.",
+  "tipGames9": "Search by title to add games without filling metadata by hand.",
+  "tipGames10": "Mark favourites to build a shortlist for your next session.",
+  "tipGames11": "Keep notes about achievements, difficulty or tips.",
+  "tipGames12": "Review your backlog regularly to decide what to play next.",
+  "tipBooks": "Update your current page as you read to keep track of your reading progress.",
+  "tipBooks2": "Search Open Library or Google Books to add books with covers and metadata.",
+  "tipBooks3": "Update your current page to see reading progress.",
+  "tipBooks4": "Track status: want to read, reading, completed or paused.",
+  "tipBooks5": "Rate books and write personal notes after reading.",
+  "tipBooks6": "Organise books with categories and tags.",
+  "tipBooks7": "Filter your library by status or search by title and author.",
+  "tipBooks8": "The statistics screen shows pages read and favourite genres.",
+  "tipBooks9": "Switch the book catalogue source in Settings > Data sources.",
+  "tipBooks10": "Set a page count to get a percentage progress bar.",
+  "tipBooks11": "Mark favourites to keep your next reads close.",
+  "tipBooks12": "Record quotes or reflections in the notes field.",
+  "tipMedications": "Schedule routines with daily times and mark each dose from the main screen.",
+  "tipMedications2": "Choose between medication and supplement for each record.",
+  "tipMedications3": "Record dose, method and time to keep a reliable history.",
+  "tipMedications4": "Set daily schedule times and mark each dose from the main screen.",
+  "tipMedications5": "Use notes to remember instructions or side effects.",
+  "tipMedications6": "Filter by date to review what you took on a specific day.",
+  "tipMedications7": "Search medications by name, dose or notes.",
+  "tipMedications8": "The today view shows pending and completed doses.",
+  "tipMedications9": "Keep a consistent schedule to avoid missing doses.",
+  "tipMedications10": "Add multiple daily times for split doses.",
+  "tipMedications11": "Check the history before appointments to describe your routine.",
+  "tipMedications12": "Notifications remind you when a scheduled dose is due.",
+  "tipGym": "Log workouts and weights to follow your personal records over time.",
+  "tipGym2": "Choose the activity type: strength, cardio, mobility or other.",
+  "tipGym3": "Record duration and intensity to compare sessions.",
+  "tipGym4": "Add notes about exercises, sets or how you felt.",
+  "tipGym5": "Use the statistics screen to see weekly volume and trends.",
+  "tipGym6": "Filter workouts by date to review your week.",
+  "tipGym7": "Search sessions by title or notes.",
+  "tipGym8": "Log workouts right after training for accurate records.",
+  "tipGym9": "Track personal records over time to stay motivated.",
+  "tipGym10": "Mix strength, cardio and mobility for a balanced routine.",
+  "tipGym11": "Duration is stored in minutes, so you can compare sessions easily.",
+  "tipGym12": "Review your gym history before planning the next week.",
+  "weeklyReviewTitle": "Weekly review",
+  "weeklyReviewSubtitle": "A quick check-in to close the week and prepare the next one.",
+  "weeklyReviewOverdue": "Overdue tasks",
+  "weeklyReviewDueThisWeek": "Due this week",
+  "weeklyReviewProjects": "Active projects",
+  "weeklyReviewGoals": "Goals in progress",
+  "weeklyReviewEvents": "This week's events",
+  "weeklyReviewFinance": "This month's finances",
+  "weeklyReviewNotes": "Recent notes",
+  "weeklyReviewNoOverdue": "You have no overdue tasks.",
+  "weeklyReviewNoDueThisWeek": "No pending tasks due this week.",
+  "weeklyReviewNoProjects": "There are no active projects.",
+  "weeklyReviewNoGoals": "There are no goals in progress.",
+  "weeklyReviewNoEvents": "There are no events this week.",
+  "weeklyReviewNoNotes": "There are no recent notes.",
+  "weeklyReviewOpenTasks": "Open tasks",
+  "weeklyReviewOpenProjects": "Open projects",
+  "weeklyReviewOpenGoals": "Open goals",
+  "weeklyReviewOpenFinance": "Open finance",
+  "weeklyReviewOpenEvents": "Open calendar",
+  "weeklyReviewOpenNotes": "Open notes",
+  "weeklyReviewSummaryOverdue": "Overdue",
+  "weeklyReviewSummaryDue": "This week",
+  "weeklyReviewSummaryProjects": "Projects",
+  "weeklyReviewSummaryCompleted": "Done",
+  "weeklyReviewProjectNoDeadline": "No deadline",
+  "weeklyReviewProjectsWithoutNext": "{count} active project(s) have no pending task. Add a next step.",
+  "@weeklyReviewProjectsWithoutNext": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updatePolicyGraceNote": "You have a maximum of 24 hours to update. If the deadline passes without updating, the app will be completely locked.",
+  "updatePolicyGraceExpired": "The 24-hour update window has ended. The app will stay locked until you install the new version.",
+  "appMaintenanceTitle": "Maintenance in progress",
+  "appMaintenanceMessage": "The app is temporarily under maintenance. Please try again in a few minutes.",
+  "appMaintenanceRetry": "Check again",
+  "moduleDisabledTitle": "Module disabled",
+  "moduleDisabledMessage": "The administrator has temporarily disabled {module}.",
+  "@moduleDisabledMessage": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "detailPlanning": "Planning",
+  "detailPace": "Pace and projection",
+  "detailRemaining": "Remaining",
+  "detailDaysLeft": "Days left",
+  "detailProjectedProgress": "Projected progress",
+  "detailSearchRelations": "Search linked items...",
+  "detailSummary": "Summary",
+  "availableVariablesLabel": "Available variables:",
+  "previewLabel": "Preview",
+  "notificationPreviewTimestamp": "now · 2h",
+  "settingsInfoSupportSubtitle": "Help, version and reset",
+  "showKey": "Show key",
+  "hideKey": "Hide key",
+  "exportReadableData": "Export readable data",
+  "exportReadableSubtitle": "Creates a ZIP with your documents and daily plans as readable JSON. Attachments, settings, trash and backups are not included.",
+  "exportReadableConfirmTitle": "Export unencrypted data?",
+  "exportReadableConfirmBody": "The ZIP file will not be encrypted and anyone who receives it can read its contents. Share it only over a secure channel.",
+  "exportReadableCreated": "Readable data exported. Share it carefully.",
+  "financeImport": "Import transactions",
+  "financeImportAction": "Import",
+  "financeImportConfirmTitle": "Import transactions?",
+  "financeImportValidRows": "Valid transactions: {count}",
+  "@financeImportValidRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeImportSkippedRows": "Skipped rows: {count}",
+  "@financeImportSkippedRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeImportHint": "New categories will be created automatically.",
+  "financeImportInvalidFormat": "The file does not have the expected format. Use CSV or XLSX with Date, Type, Amount and, optionally, Category, Description and Notes columns.",
+  "financeImportTooLarge": "The file exceeds the 8 MB limit.",
+  "financeImportTooManyRows": "The file exceeds the 5,000-row limit.",
+  "financeImportNoValidRows": "No valid transactions were found in the file.",
+  "financeImportSuccess": "Transactions imported: {count}",
+  "@financeImportSuccess": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeImportFailed": "Could not import transactions.",
+  "portableBackupNever": "Portable backup: you have not exported one yet. Export one so you can recover your data on another device.",
+  "portableBackupLast": "Last portable backup: {date}",
+  "@portableBackupLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "portableBackupStale": "Last portable backup: {date} (over 30 days ago). Export a new one.",
+  "@portableBackupStale": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifChannelBackupName": "Portable backup",
+  "notifChannelBackupDesc": "Reminder to export a portable backup",
+  "backupReminderSection": "BACKUP",
+  "backupReminderTitle": "Portable backup reminder",
+  "backupReminderSubtitle": "Notifies 30 days after exporting a portable backup",
+  "backupReminderNotificationTitle": "Portable backup",
+  "backupReminderNotificationBody": "It has been 30 days since your last portable backup. Export a new one in Management of data.",
+  "financeReusePreviousBudget": "Reuse previous month",
+  "licensesPackagesCount": "{count, plural, =1{1 package} other{{count} packages}}",
+  "@licensesPackagesCount": {"placeholders":{"count":{"type":"int"}}},
+  "licensesFontsCount": "{count, plural, =1{1 font} other{{count} fonts}}",
+  "@licensesFontsCount": {"placeholders":{"count":{"type":"int"}}},
+  "licensesSearchHint": "Search packages or licenses…",
+  "licensesResultCount": "{count, plural, =0{No results} =1{1 result} other{{count} results}}",
+  "@licensesResultCount": {"placeholders":{"count":{"type":"int"}}},
+  "licensesFontsSection": "Fonts",
+  "licensesFontsSectionSubtitle": "Typefaces bundled with the application",
+  "licensesFontsTitle": "Bundled fonts",
+  "licensesPackagesSection": "Packages",
+  "licensesPackagesSectionSubtitle": "Flutter, Dart, plugins and engine components",
+  "licensesEntriesCount": "{count, plural, =1{1 license} other{{count} licenses}}",
+  "@licensesEntriesCount": {"placeholders":{"count":{"type":"int"}}},
+  "licensesOtherType": "Other license",
+  "licensesSearchEmptyMessage": "No packages or fonts match “{query}”.",
+  "@licensesSearchEmptyMessage": {"placeholders":{"query":{"type":"String"}}},
+  "licensesLoadFailed": "The licenses could not be loaded.",
+  "licensesLoadFailedHint": "Licenses are read from the app's local registry. Please try again.",
+  "licensesTextSection": "License text",
+  "licensesTextSectionSubtitle": "Full text bundled with the application",
+  "licensesCopyAll": "Copy licenses",
+  "licensesFooterNote": "Texts are loaded from the app, offline. SGI's own license is under “View full license”."
+}

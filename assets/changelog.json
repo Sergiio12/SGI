@@ -1,0 +1,611 @@
+{
+  "entries": [
+    {
+      "version": "2.1.15-beta",
+      "build": 1790509175,
+      "date": "2026-10-22",
+      "notes": [
+        {
+          "title": "fuentes de datos configurables, fotos de destinos correctas y fin del error en pantalla",
+          "details": "Anade ajustes de proveedores (TVmaze/iTunes/TMDB, Open Library/Google Books, Nominatim/Google Places, Wikimedia/Google CSE) con credenciales cifradas, exportacion, importacion y reinicio.\n\nLas fotos de un destino se piden con el nombre del lugar elegido y solo con articulos y ficheros que sean de ese lugar, y el buscador ya no destruye su controlador al cerrarse, lo que provocaba la pantalla de error.\n\nLa tira de fotos escala con el tamano de texto para no desbordarse."
+        },
+        {
+          "title": "el buscador de películas vuelve a funcionar y toda la app respeta el safe area",
+          "details": "Las películas se buscaban en el catálogo de iTunes, que ya no las sirve: cualquier consulta devolvía cero resultados, así que la pestaña «Película» salía siempre vacía. El proveedor gratuito usa ahora el buscador de IMDb, que devuelve título, año, póster e id de IMDb; las series siguen viniendo de TVmaze. El host nuevo queda declarado en la allowlist de red y en el inventario de privacidad.\n\nTodas las pantallas y hojas modales quedan dentro del SafeArea: el detalle de libro, película, viaje, nota, tarea, proyecto, objetivo, evento, parking, revisión semanal, tipos de evento y el visor de ficheros podían pintar su última fila bajo la barra de gestos, y el selector de color del editor de notas bajo la misma barra.\n\nAñade check_safe_area.py a los checks estáticos para que no vuelva a colarse un cuerpo de Scaffold sin insets, y corrige dos allowlists que habían quedado desfasadas por el último commit."
+        }
+      ],
+      "commit": "d0eeaf31c4fe6c147e4579c4d7d4a96a96f10f7a"
+    },
+    {
+      "version": "2.1.16-beta",
+      "build": 1790509200,
+      "date": "2026-10-23",
+      "notes": [
+        {
+          "title": "Acerca de y ayuda visual, y la red vuelve a la release",
+          "details": "Acerca de enseña solo la versión y la plataforma; autoría, compilación, commit, huella y licencia quedan en un desplegable. El correo de soporte sale con asunto, cuerpo y datos técnicos bien formateados.\n\nLa ayuda ahora es una guía visual con capturas reales de los doce módulos, agrupadas por objetivo y ampliables con zoom; ya no es una lista de atajos de teclado.\n\nEl APK release vuelve a declarar INTERNET: sin ese permiso los buscadores de películas, series, libros y fotos de ubicaciones solo funcionaban en debug. Verificado en un APK release ofuscado."
+        },
+        {
+          "title": "Captura en lenguaje natural, planificar el día y presupuestos por categoría",
+          "details": "La captura rápida entiende fechas, horas, prioridad, etiquetas y proyecto en una sola línea y permite corregirlos antes de guardar.\n\n«Planificar mi día» reparte las tareas vencidas, de hoy, en curso y urgentes en los huecos libres, sin solapar bloques, con deshacer.\n\nFinanzas añade límites de gasto por categoría y marca las categorías excedidas. El onboarding permite terminar sin nombre."
+        }
+      ],
+      "commit": "e0fa5dcf93a87b92e4d0dcdf9a03006bdcd69f69"
+    },
+    {
+      "version": "2.2.18-beta",
+      "build": 1790509201,
+      "date": "2026-10-26",
+      "notes": [
+        {
+          "title": "paginación, refresco y avisos unificados en toda la app",
+          "details": "Todas las pantallas de listas paginan y se pueden refrescar tirando hacia abajo.\n\nLos avisos usan un único formato legible en cualquier tema, sin el subrayado amarillo, y el selector de copias de seguridad muestra la fecha y el tamaño de cada copia."
+        }
+      ],
+      "commit": "d9a09fddf72433aca6c41f3258fef639f2576a19"
+    },
+    {
+      "version": "3.0.0",
+      "build": 1790509202,
+      "date": "2026-11-03",
+      "notes": [
+        {
+          "title": "corrige papelera, finanzas, pin, backups y fechas tras auditoria",
+          "details": "- papelera: escritura directa, borrado individual, reconciliacion al arrancar y rollback en proveedores - finanzas: deduplicacion de recurrentes y guardado con espera/rollback - pin: flush serializado, persistencia inmediata y rollback del verificador - notificaciones: reschedules serializados y resumen diario con recuento por dia - fechas: aritmetica de calendario sin drift DST y semana configurable - backups: ZIP por streaming fuera del isolate de UI - arranque: sin doble init ni doble carga del planificador; lecturas por lotes - limpieza de codigo muerto, claves ARB y docs de calendario"
+        },
+        {
+          "title": "separa los dialogos de finanzas y corrige futuros sin esperar",
+          "details": "- finance_screen: mueve los dialogos de transaccion, presupuesto y categorias a part files - home_screen: comprueba mounted antes de abrir el changelog desde el post-frame - tasks_screen: envuelve las sincronizaciones de proyecto en unawaited"
+        },
+        {
+          "title": "convierte los dialogos de finanzas en librerias y actualiza los gates",
+          "details": "- finance dialogs: librerias separadas con imports explicitos, widgets publicos y estado privado - finance dialog common: confirmacion de descarte compartida - checks: aceptan el set portable compartido y la validacion de id formateada"
+        },
+        {
+          "title": "actualiza la auditoria con la verificacion final",
+          "details": "- 901/901 tests y analyze limpio tras los arreglos - deja constancia del limite de memoria pendiente en la restauracion de backups"
+        },
+        {
+          "title": "mejora busqueda, informes y acciones por lotes",
+          "details": "Incluye las correcciones pendientes de auditoria, la busqueda por idioma, el rediseno de informes PDF y XLSX, los mensajes de sistema con deshacer y la exportacion masiva de elementos seleccionados."
+        },
+        {
+          "title": "corrige persistencia, restauracion, adjuntos y busqueda tras auditoria",
+          "details": "- serializa backup/restore y recupera restauraciones interrumpidas - limita y transmite adjuntos sin duplicarlos en memoria - corrige recurrencias, finanzas y flush de tareas - espera la carga de providers en la busqueda global - actualiza pruebas y .gitignore"
+        },
+        {
+          "title": "blinda atajos y autoguardado de notas",
+          "details": "- ignora atajos de una tecla mientras se escribe en un campo de texto - guarda notas cada 5 s y al pasar la app a segundo plano - permite guardar desde el dialogo de cambios sin guardar - anade pruebas del guard de atajos"
+        },
+        {
+          "title": "acelera el arranque y limpia navegacion y rotacion",
+          "details": "- carga tareas, proyectos, notas y metas en paralelo antes de entrar - elimina las pausas artificiales y baja el minimo visual a 800 ms - evita que la barra inferior marque Panel en destinos fuera de la barra - permite girar la app en Android, iOS y iPad - oculta la version de relleno mientras se lee la real - quita la entrada deshabilitada de IA en el diario - corrige la guia: las notas son editor de texto, no enriquecido"
+        },
+        {
+          "title": "mejora analisis, exportacion y tareas recurrentes de finanzas",
+          "details": ""
+        },
+        {
+          "title": "confirma el descarte al cerrar los dialogos de finanzas",
+          "details": ""
+        },
+        {
+          "title": "mejora el contraste de botones y etiquetas semanticas",
+          "details": ""
+        },
+        {
+          "title": "conserva el borrador al gestionar categorias y mejora el contraste de la transaccion",
+          "details": ""
+        },
+        {
+          "title": "sigue la categoria renombrada en el borrador de la transaccion",
+          "details": ""
+        },
+        {
+          "title": "confirma la copia concreta antes de restaurarla",
+          "details": ""
+        },
+        {
+          "title": "abre la pantalla correcta al tocar el resumen diario y las tareas completadas",
+          "details": ""
+        },
+        {
+          "title": "muestra el contenido de la copia antes de restaurarla",
+          "details": ""
+        },
+        {
+          "title": "muestra el contenido del archivo portable antes de restaurarlo",
+          "details": ""
+        },
+        {
+          "title": "lista los atajos de teclado en la ayuda",
+          "details": ""
+        },
+        {
+          "title": "elimina los atajos de teclado del formato movil",
+          "details": ""
+        },
+        {
+          "title": "pregunta si conservar el almacenamiento previo antes de configurar la app",
+          "details": "- detecta datos de una instalacion anterior al arrancar el onboarding - conservar mantiene los datos y eliminar exige confirmacion con cuenta atras - reutiliza el dialogo de borrado destructivo de Gestion de datos"
+        }
+      ],
+      "commit": "316bc766185b2ccfb2a5dc5123adf8cfaffd2295"
+    },
+    {
+      "version": "3.1.0",
+      "build": 1790509203,
+      "date": "2026-11-04",
+      "notes": [
+        {
+          "title": "un editor de notas mas amplio y avisos con deshacer",
+          "details": "- la nota ocupa toda el area de escritura, con margenes comodos, adjuntos en una hoja y guardado siempre a mano - los avisos de exito usan una tarjeta elevada con un boton de deshacer claro y discreto"
+        },
+        {
+          "title": "finanzas y widgets con resumenes utiles",
+          "details": "- crear un ingreso o un gasto ya no falla al guardar - el resumen de widgets muestra ingresos, gastos y balance del mes, y los eventos de hoy y de la semana"
+        },
+        {
+          "title": "buzon de avisos oficiales, busqueda comun y contraste corregido",
+          "details": "- el buzon deja de mezclar notas y muestra solo los avisos oficiales de SGI, con contador de no leidos y opcion de marcarlos todos - tareas, objetivos, proyectos y notas comparten buscador y estados vacios - los textos rojos y verdes semanticos cumplen contraste en todas las pantallas - toda la app respeta el safe area en cabeceras, barras inferiores, dialogos y formularios"
+        }
+      ],
+      "commit": "38be9aa79b685f92fc393564af81148ed48ec140"
+    },
+    {
+      "version": "4.0.0",
+      "build": 1790509207,
+      "date": "2026-11-07",
+      "notes": [
+        {
+          "title": "nuevos módulos de medicamentos y gimnasio y parking independiente #MAJOR #MINOR",
+          "details": "Incluye búsqueda global de los nuevos módulos, mejoras de filtros y vistas, ajuste de permisos de alarmas exactas, rendimiento de notificaciones y búsqueda de libros."
+        }
+      ],
+      "commit": "8abfcd923aa14964ff0ea3faef800a98ed9fd491"
+    },
+    {
+      "version": "4.1.0",
+      "build": 1790509208,
+      "date": "2026-11-08",
+      "notes": [
+        {
+          "title": "refactoriza el onboarding, los avisos y los módulos de seguimiento",
+          "details": "Onboarding de cuatro pasos sin tutorial ni perfil, avisos oficiales limitados a la versión actual, Proyectos/Objetivos/Notas con la estructura de Tareas, Medicamentos organizados por días y Gimnasio con progreso, icono de notificaciones Android corregido y detalles técnicos en un modal independiente."
+        }
+      ],
+      "commit": "d97d4a14c53e8dc7eb5ef4666c9fdd2ab5cd3b7b"
+    },
+    {
+      "version": "4.2.0",
+      "build": 1790509209,
+      "date": "2026-11-13",
+      "notes": [
+        {
+          "title": "refactoriza las tareas: elimina el tablero y añade filtros por rango",
+          "details": "- elimina la vista de tablero, sus columnas, filtros y preferencia guardada - sustituye los filtros de fecha por rangos manuales de vencimiento y creación - añade filtros de estado y solo favoritas, con sus chips y limpieza - actualiza textos, pruebas y la documentación del módulo"
+        }
+      ],
+      "commit": "38bd8df3baa588fbc23f0db122e2ee4d80d0f8c6"
+    },
+    {
+      "version": "5.3.0",
+      "build": 1790509210,
+      "date": "2026-11-13",
+      "notes": [
+        {
+          "title": "nueva pantalla de bloqueo con PIN, feedback rojo y verde y contraseña del dispositivo",
+          "details": "La pantalla de bloqueo sigue el tema claro u oscuro: título, puntos centrados, enlace para usar la contraseña del dispositivo, teclado grande y botón redondo de volver. Un PIN incorrecto hace parpadear los puntos en rojo durante dos segundos y muestra el error; uno correcto los hace parpadear en verde durante un segundo antes de desbloquear. Se conservan el hash PBKDF2, la migración del hash antiguo, el bloqueo por intentos, la biometría y la accesibilidad."
+        },
+        {
+          "title": "limpieza del proyecto y release 5.3.0",
+          "details": "Se eliminan 67 claves de localización sin uso y tres widgets huérfanos, se corrigen futuros descartados, etiquetas accesibles, contrastes de texto y riesgos de desbordamiento, y se ajustan los chequeos estáticos. La suite completa, el análisis y los 69 chequeos pasan antes de generar el APK firmados y ofuscados."
+        }
+      ],
+      "commit": "5c9befc162015b816269d3b78be309af50eb8376"
+    },
+    {
+      "version": "5.3.1",
+      "build": 1794748772,
+      "date": "2026-11-15",
+      "notes": [
+        {
+          "title": "mejora la fiabilidad y la interfaz tras una revision completa",
+          "details": "- finanzas: importes con centavos, presupuestos y recurrentes sin filas basura; los duplicados conservan la fecha - fechas: semanas sin drift DST, anos de dos cifras, horas 12/24 h y festivos por pais y ano - buscador: etiquetas por nombre, consultas con retardo y resultados sin duplicados - bloqueo: reloj atrasado, intentos fallidos, PIN correcto y avisos localizados - datos: adjuntos del diario, captura rapida y exportaciones con aviso de error; confirmaciones de borrado - limpieza de codigo muerto, checks del repositorio y documentacion de version"
+        }
+      ],
+      "commit": "ea193d90533bd8ec1947fa481cadb474df549445"
+    },
+    {
+      "version": "5.4.0",
+      "build": 1794750230,
+      "date": "2026-11-15",
+      "notes": [
+        {
+          "title": "mejora la fiabilidad y la interfaz tras una revision completa",
+          "details": "- finanzas: importes con centavos, presupuestos y recurrentes sin filas basura; los duplicados conservan la fecha - fechas: semanas sin drift DST, anos de dos cifras, horas 12/24 h y festivos por pais y ano - buscador: etiquetas por nombre, consultas con retardo y resultados sin duplicados - bloqueo: reloj atrasado, intentos fallidos, PIN correcto y avisos localizados - datos: adjuntos del diario, captura rapida y exportaciones con aviso de error; confirmaciones de borrado - limpieza de codigo muerto, checks del repositorio y documentacion de version"
+        },
+        {
+          "title": "personaliza los colores de las tarjetas de la agenda de tareas",
+          "details": "- modelo Task: colorValue persistido y propagado en alta, duplicado y recurrencia - ajustes: modo de color de tarjetas (por prioridad o personalizado) - agenda: color por prioridad o color custom con respaldo por prioridad - formulario de tarea y menu contextual: selector de color con paleta - textos en ingles y espanol"
+        }
+      ],
+      "commit": "16d3064abe9f179af2ef03483aed05c02b8d10d9"
+    },
+    {
+      "version": "5.4.1",
+      "build": 1794750370,
+      "date": "2026-11-15",
+      "notes": [
+        {
+          "title": "personaliza los colores de las tarjetas de la agenda de tareas",
+          "details": "- modelo Task: colorValue persistido y propagado en alta, duplicado y recurrencia - ajustes: modo de color de tarjetas (por prioridad o personalizado) - agenda: color por prioridad o color custom con respaldo por prioridad - formulario de tarea y menu contextual: selector de color con paleta - textos en ingles y espanol"
+        }
+      ],
+      "commit": "136ab52ac7d7b7b74c6da2370037af0506969792"
+    },
+    {
+      "version": "5.4.2",
+      "build": 1794751722,
+      "date": "2026-11-15",
+      "notes": [
+        {
+          "title": "mejora el selector de color de la agenda con paleta completa",
+          "details": "- selector HSV de cualquier color, mas opcion automatica - etiqueta unificada \"Color agenda\" - ajuste movido a su propia seccion en ajustes de comportamiento"
+        }
+      ],
+      "commit": "7abfcf2169437132fd08a73efd272b0eead63a81"
+    },
+    {
+      "version": "5.4.3",
+      "build": 1794753645,
+      "date": "2026-11-15",
+      "notes": [
+        {
+          "title": "mejora el selector de color de la agenda con paleta completa",
+          "details": "- selector HSV de cualquier color, mas opcion automatica - etiqueta unificada \"Color agenda\" - ajuste movido a su propia seccion en ajustes de comportamiento"
+        },
+        {
+          "title": "simplifica el color de agenda: se elige en el detalle de la tarea",
+          "details": "- elimina el modo global por prioridad/personalizado - la tarjeta usa el color custom si existe y si no el de prioridad - ajustes ya no muestran la opcion de modo de color"
+        }
+      ],
+      "commit": "e577c670063602c05521f91c524b62414430ee79"
+    },
+    {
+      "version": "5.4.4",
+      "build": 1794758693,
+      "date": "2026-11-15",
+      "notes": [
+        {
+          "title": "calendario y agenda: visibilidad por modulo, fecha con hora y vista mensual",
+          "details": "- selectores de fecha de tareas permiten elegir hora - calendario: chips para mostrar/ocultar festivos, tareas, proyectos, objetivos - agenda de tareas: nueva vista por mes PY"
+        }
+      ],
+      "commit": "161892150cc8e8a890072f60661def5ab6c040b5"
+    },
+    {
+      "version": "5.4.5",
+      "build": 1794759771,
+      "date": "2026-11-15",
+      "notes": [
+        {
+          "title": "agenda mensual en modo calendario con barras de color",
+          "details": "- vista por mes ahora muestra rejilla de calendario - cada tarea se pinta como barra horizontal con su color - pulsar un dia cambia a la vista diaria PY"
+        }
+      ],
+      "commit": "e5d7386d2f0925ef318e60d3a5b86f750032372a"
+    },
+    {
+      "version": "5.5.0",
+      "build": 1794779339,
+      "date": "2026-11-16",
+      "notes": [
+        {
+          "title": "agenda y calendario, finanzas seguras y planificador diario",
+          "details": "- Agenda con fila Todo el dia, vista mensual y colores legibles. - Calendario sin metas ni notas fantasma; solo tareas, proyectos y festivos. - Finanzas: la papelera se escribe antes de borrar y las categorias se recargan tras restaurar. - El planificador diario guarda un archivo por dia y migra los documentos antiguos. - Notificaciones y backups mas eficientes, con presupuesto de almacenamiento completo."
+        },
+        {
+          "title": "mejora objetivos y proyectos: ritmo, progreso, filtros y acciones rápidas",
+          "details": "Objetivos: indicador de ritmo por periodo, filtro de atrasados y edición de progreso con valor exacto. Proyectos: filtros por objetivo y etiqueta, estado abandonado, avisos de vencimiento y creación rápida de tareas vinculadas."
+        },
+        {
+          "title": "rediseña los campos de vinculación de tareas, objetivos, proyectos y notas",
+          "details": "Los vínculos usan tarjetas grandes con icono, etiqueta y valor actual. Las filas de elementos vinculados muestran emoji, título, contexto y un botón de desvincular cómodo. Las notas ya permiten vincular un proyecto."
+        },
+        {
+          "title": "unifica y agranda los campos de vinculación en detalles y editores",
+          "details": "Proyecto, objetivos, notas y etiquetas comparten el mismo diseño en tareas, objetivos y proyectos. Los selectores de etiquetas y cuadernos muestran filas más grandes y legibles."
+        },
+        {
+          "title": "agranda las filas de selección de objetivos, tareas y notas en proyectos",
+          "details": "Los selectores de objetivos, tareas y notas de un proyecto muestran título, subtítulo y marca de selección más grandes."
+        }
+      ],
+      "commit": "bf7edfb347a54549776379756812c2c6ffa4d7d2"
+    },
+    {
+      "version": "5.6.0",
+      "build": 1794860652,
+      "date": "2026-11-16",
+      "notes": [
+        {
+          "title": "unifica seleccion, acciones, colores de notas y autoguardado",
+          "details": "- header de seleccion visible con un elemento y acciones en varias filas - long press entra en seleccion sin abrir menus emergentes - exportaciones y borrado limpian la seleccion al terminar - colores de notas mas vivos y paleta personalizada siempre visible - autoguardado de notas opcional desde ajustes con aviso en notas - fecha y hora unificadas en tareas, finanzas, viajes y proyectos"
+        },
+        {
+          "title": "mantiene el aviso de autoguardado por encima de los filtros de notas",
+          "details": ""
+        },
+        {
+          "title": "rediseña los informes pdf y excel con estilo oficial",
+          "details": "- paleta sobria en negro, gris y azul pizarra - cabeceras con reglas finas y sello SGI sin relleno - secciones con linea inferior y metricas monocromas - tablas y avisos sin esquinas redondeadas ni colores decorativos - numeracion de pagina siempre visible - excel con acento pizarra en lugar de morado"
+        },
+        {
+          "title": "corrige invariantes de backup, recargas y localización",
+          "details": "- Los backups aceptan el adjunto máximo y una copia portable puede restaurarlo. - Las recargas respetan los cambios pendientes y las finanzas recurrentes se actualizan solas. - Etiquetas y categorías por defecto se muestran en el idioma de la app, también en datos antiguos. - La búsqueda de libros solo consulta la fuente elegida y los festivos ya no se quedan en el año equivocado. - Borrar o restaurar un elemento de la papelera no descifra el resto de la papelera. - Libros, series, viajes, gimnasio y medicación solo confirman el alta cuando el dato está en disco. - El panel usa las fechas reales en sus gráficos y el ritmo de objetivos cuenta días naturales. - Exportar, restaurar o borrar datos espera a que todo esté guardado, y cerrar la app limpia las etiquetas pendientes."
+        }
+      ],
+      "commit": "722adaeeda2464c55d1e102c0aade00371a825a5"
+    },
+    {
+      "version": "5.6.1",
+      "build": 1794930731,
+      "date": "2026-11-17",
+      "notes": [
+        {
+          "title": "corrige la captura rápida, los borrados y la restauración",
+          "details": "La captura rápida guarda las tareas de día completo como citas a las 09:00 y las etiquetas escritas con # no llegaban al sistema de etiquetas. Ahora las etiquetas se resuelven por id o nombre, se crean si faltan y las tareas sin hora quedan como de día completo.\n\nDiario, libros y media guardaban la lista activa antes de escribir la papelera: un corte entre ambas escrituras podía perder el registro. La copia recuperable se escribe primero.\n\nUna restauración que ya había cambiado los directorios podía anunciarse como fallida y dejar a los providers con los datos anteriores. Ahora se recargan siempre y no se borra el verificador del PIN restaurado durante un commit fallido.\n\nLa gestión de datos ya no permite borrar la carpeta de adjuntos, que dejaba notas y diario con rutas muertas. En iOS los recordatorios de eventos respetan el límite de 64 notificaciones. Los eventos recurrentes de varios días se muestran todos sus días. Los cambios de objetivo y proyecto solo anuncian éxito cuando se han guardado, y la búsqueda recarga de verdad y normaliza sin asignar una cadena por carácter."
+        }
+      ],
+      "commit": "588cdfd7fe3e2703bf9fff8be6807f09b74ec62e"
+    },
+    {
+      "version": "6.1.0",
+      "build": 1794942299,
+      "date": "2026-11-17",
+      "notes": [
+        {
+          "title": "corrige restauración, guardados y papelera y migra a PolyForm Noncommercial",
+          "details": "- Evita que una restauración sea sobrescrita por una carga anterior y bloquea guardados tras una recarga fallida. - Conserva adjuntos, importes, mood/rating y metadatos del diario durante los guardados. - Escribe antes de borrar en guardados masivos y acelera papelera, presupuesto de adjuntos y arranque. - Invalida la búsqueda al volver, limpia enlaces inversos y persiste el índice reparado. - Migra LICENSE, avisos, cabeceras SPDX, documentación, textos de la app, procedencia y SBOM a PolyForm Noncommercial 1.0.0.\n\n#MAJOR #MINOR"
+        }
+      ],
+      "commit": "a377942b5c18ecc8f51f21f1a2e73155909e8397"
+    },
+    {
+      "version": "6.2.0",
+      "build": 1794946798,
+      "date": "2026-11-17",
+      "notes": [
+        {
+          "title": "actualiza la documentacion al estado actual",
+          "details": ""
+        },
+        {
+          "title": "elimina la seccion de herramientas de desarrollador y corrige el sistema de errores",
+          "details": "La seccion Ajustes > Herramientas de desarrollador desaparece junto con su pantalla de registros y las simulaciones de error; la flag SGI_INTERNAL_DIAGNOSTICS conserva solo el log legible en disco.\n\nEl sistema de errores muestra ahora un unico modal: la supresion se guarda por huella del fallo (tipo mas traza) durante toda la sesion, asi que un mismo fallo cerrado no vuelve a abrir el modal por mucho que su subtree siga reconstruyendose. Un fallo nuevo distinto hace cola y aparece al cerrar el anterior, en lugar de descartarse por el cooldown de 3 segundos, y la notificacion garantiza un frame real, porque con la app inactiva el flag interno quedaba atascado y los errores posteriores ya no abrian ningun modal."
+        }
+      ],
+      "commit": "8e2fc87ad4ec1b8adb71ecbc0f00a77e1c96d35c"
+    },
+    {
+      "version": "6.2.1",
+      "build": 1794957160,
+      "date": "2026-11-18",
+      "notes": [
+        {
+          "title": "elimina la seccion de herramientas de desarrollador y corrige el sistema de errores",
+          "details": "La seccion Ajustes > Herramientas de desarrollador desaparece junto con su pantalla de registros y las simulaciones de error; la flag SGI_INTERNAL_DIAGNOSTICS conserva solo el log legible en disco.\n\nEl sistema de errores muestra ahora un unico modal: la supresion se guarda por huella del fallo (tipo mas traza) durante toda la sesion, asi que un mismo fallo cerrado no vuelve a abrir el modal por mucho que su subtree siga reconstruyendose. Un fallo nuevo distinto hace cola y aparece al cerrar el anterior, en lugar de descartarse por el cooldown de 3 segundos, y la notificacion garantiza un frame real, porque con la app inactiva el flag interno quedaba atascado y los errores posteriores ya no abrian ningun modal."
+        },
+        {
+          "title": "agenda de tareas con seleccion por lote y detalle directo",
+          "details": "Una pulsacion larga sobre cualquier tarea de la agenda (bloque horario, fila de todo el dia o barra del mes) la mete en la seleccion por lote y habilita la misma barra de acciones que la lista, con una marca de check sobre las elegidas; pulsar de nuevo o en modo seleccion alterna la tarea. El tap abre el detalle directamente y desaparece el menu contextual.\n\nEl aviso fijo de guardado automatico en Notas ya no aparece cuando el guardado automatico esta desactivado y se puede cerrar con la cruz; los demas mensajes fijos (permisos, documentos ilegibles y avisos flotantes) ya tenian su cierre.\n\nEl boton que colapsa la cabecera de busqueda y filtros pasa a estar en linea con la busqueda, y colapsado deja una tira de 28 px con contador de filtros activos en vez de una fila con la flecha."
+        },
+        {
+          "title": "relicencia a Apache-2.0 y preparacion de distribucion",
+          "details": "- LICENSE/NOTICE/AUTHORS/CONTRIBUTING y 498 cabeceras SPDX a Apache-2.0 (D-012) - fingerprint de procedencia con licenseId nuevo; verificador Dart/Python alineado - visor de licencia parsea la estructura numerada de Apache; textos ARB EN/ES - EULA 0.4 sin prohibicion de uso comercial del codigo fuente - PrivacyInfo.xcprivacy (iOS) + ITSAppUsesNonExemptEncryption=false - atribucion OSM en mapas y credito TVmaze con enlace (CC BY-SA) - UA de teselas corregido (es.sgi.system); UAs de Nominatim/Wikipedia/OpenLibrary estables - fuentes: OFL.txt y Nunito instanciado a peso regular desde upstream - docs: politica de privacidad borrador, terminos de proveedores, declaraciones de tiendas, marca, SGIENC03 - comunidad: SECURITY.md, SUPPORT.md, CODE_OF_CONDUCT.md - vigia check_settings_export restaurado; gate estatico en verde (5 hallazgos reparados) - docs: deriva de versiones corregida; SBOM con licencias verificadas contra pub-cache"
+        }
+      ],
+      "commit": "0e2cc78d3bdd2e5c4f2e68165fd9c9517eef69be"
+    },
+    {
+      "version": "6.2.2",
+      "build": 1795005006,
+      "date": "2026-11-18",
+      "notes": [
+        {
+          "title": "SGIENC03: prefijo de nonce de 96 bits y migracion 01/02-03 (D-013)",
+          "details": "- SecureDataCipher: SGIENC03 con prefijo de 96 bits por escritura, cabecera de 32 bytes, AAD v3; decrypt acepta 01/02/03; reencryptFile convierte v1 y v2 a v3 rebobinando la cabecera del origen; encryptFile y encryptBytes(contexto) escriben v3; sondeo de cabecera danada por ambos offsets. - StorageEngine: migracion versionada del marcador (v2 valido => barrido de restos v1/v2 hacia v3 y marcador reescrito como v3; crash-safe); la reparacion del contexto legacy de papelera corre tambien en la migracion; isPathBoundPayload acepta v2/v3. - BackupManager: metadata \"secure values\" del backup interno con contexto fijo (v3); la restauracion distingue eras y sigue leyendo manifests v1/v2. - Tests: fixtures autenticos v1/v2 (test/helpers/legacy_cipher_fixtures.dart), formato v3, retrocompatibilidad, migracion con y sin marcador, reparacion de papelera, no-repeticion de prefijos; vigia fail-closed actualizado (16 checks). - Suite completa 1.126/1.126; analyze limpio; docs actualizadas."
+        },
+        {
+          "title": "re-licencia a PolyForm Noncommercial 1.0.0 por decision del titular (D-014)",
+          "details": "- LICENSE/NOTICE/EULA/docs/LICENSING restaurados verbatim del historial - 499 cabeceras SPDX a PolyForm-Noncommercial-1.0.0 - CONTRIBUTING: push/PR de terceros autorizados con acuerdo de contribucion - textos de la app (ARB EN/ES), visor de licencia (Required Notice + URL PolyForm) - SgiProvenance.licenseId y verificador Python alineados (golden PolyForm) - checkers (spdx/sbom/provenance/hosts) alineados; host informativo polyformproject.org - docs: README/AUTHORS/ARCHITECTURE/FUNCTIONAL_GUIDE/RELEASE_CHECKLIST/PROVENANCE/ TRADEMARK/notas de seguridad; .aiagents D-014 y conocimiento 20 - SGIENC03 no se ve afectada (formato criptografico, no licencia)"
+        },
+        {
+          "title": "modulo de videojuegos: biblioteca completa con catalogo CheapShark/RAWG",
+          "details": "- modelo GameItem con plataformas multi-seleccion y estados de juego - GameProvider con SaveGuard/LoadGuard y papelera (TrashItemType.game) - GameSearchService: CheapShark sin clave por defecto, RAWG opcional con clave - GamesScreen (3 pestanas + seleccion multiple), GameFormSheet y GameDetailScreen - tab 'games' en navegacion, dashboard, stats y busqueda global con filtro - fuente de datos en Ajustes con clave RAWG; hosts documentados en el inventario - l10n EN/ES completo; tests de modelo, provider y parsers; mock ampliado"
+        }
+      ],
+      "commit": "4987bf936cc8e4bf54a8bdf81125a364b89992b2"
+    },
+    {
+      "version": "6.2.3",
+      "build": 1795007554,
+      "date": "2026-11-18",
+      "notes": [
+        {
+          "title": "mejora de los avisos oficiales: buscador, tarjetas y modal rediseñados",
+          "details": "- buscador en el inbox: filtra el historial por version y contenido, con estado vacio propio y boton para limpiar - tarjetas del historial: los titulos se previsualizan sin el bloque de detalles (el detalle completo sigue en el modal al abrir el aviso) - modal de novedades rediseñado: esquinas redondeadas, cabecera con icono, tarjeta por version con pildora de version y fecha, vinetas de acento - l10n EN/ES de la nueva pista de busqueda; test del inbox ampliado con el filtrado (precalentando el changelog antes del primer pump, como el patron original, para evitar el IO real dentro de la zona de pump)"
+        }
+      ],
+      "commit": "53cfb56edda3259024a6d35fad8b6e186ae02dfc"
+    },
+    {
+      "version": "6.2.4",
+      "build": 1795178034,
+      "date": "2026-11-20",
+      "notes": [
+        {
+          "title": "guardado y restauracion mas seguros; detalles y biblioteca mas agiles",
+          "details": "- Las altas y ediciones se bloquean si la coleccion no se ha leido, para no reemplazar datos guardados; las altas fallidas ya no se anuncian como creadas. - Mover o duplicar tareas y notas actualiza los enlaces de todos los proyectos; el detalle de proyecto guarda cada coleccion una sola vez. - La restauracion valida y prepara la copia antes de instalar su clave, reconstruye el marcador de formato y sigue adelante si un documento esta danado. - El borrado de categorias financieras se niega mientras haya movimientos, reglas recurrentes o presupuestos que las usen. - La busqueda global incluye videojuegos; el diario limpia las imagenes que descarta y el almacenamiento elimina adjuntos sin referencias. - Los archivos grandes se cifran fuera del hilo de interfaz y la papelera reutiliza su indice descifrado. - Biblioteca de libros, peliculas y juegos unificada; pantallas de detalle de proyecto y diario mas ligeras."
+        }
+      ],
+      "commit": "bed71828c02f6ceedc51dcfbe087b6d0f20ebfb8"
+    },
+    {
+      "version": "6.2.5",
+      "build": 1795180023,
+      "date": "2026-11-20",
+      "notes": [
+        {
+          "title": "patrimonio y graficos: activos, total y visualizaciones renovadas",
+          "details": "- Patrimonio: activos con tipo (metalico, cuenta, inversion, inmueble, otros), entidad o lugar e importe; total agregado y pantalla de desglose con alta, edicion y borrado. - Finanzas: barras de ingresos y gastos por mes con ejes y tooltips, donut de categorias con total, porcentajes y detalle al tocar, y tendencia mensual con linea cero, balance anual y tooltip completo. - Resto de graficos: estadisticas de finanzas, donuts de estado, actividad semanal, gimnasio y sparkline del panel con escalas legibles, importes compactos, animaciones y resumenes accesibles. - Herramientas: escala de ejes compartida y formato de importes compactos; pruebas de modelo, provider, almacenamiento, escala y pantallas."
+        }
+      ],
+      "commit": "9c2eef0338f6f28485ae10ccaae1e6843675bf2c"
+    },
+    {
+      "version": "6.2.6",
+      "build": 1795191575,
+      "date": "2026-11-20",
+      "notes": [
+        {
+          "title": "patrimonio dinamico: total segun ingresos, gastos y fecha de valoracion",
+          "details": "- El patrimonio actual suma a los activos declarados los ingresos y resta los gastos posteriores a una fecha de valoracion persistente. - La fecha se puede cambiar o fijar con \"Valorar ahora\"; los movimientos anteriores se consideran incluidos en los saldos. - El panel de patrimonio muestra total actual, declarado y variacion; evolucion estimada de 12 meses, distribucion por tipo y desglose de ingresos/gastos por categoria. - La tarjeta de Finanzas muestra el total dinamico y su variacion desde la valoracion. - Pruebas de modelo, persistencia, fecha de valoracion, flujos por categoria, historico y UI."
+        }
+      ],
+      "commit": "49bc0a990f153868d84c5612340dd03ff838d612"
+    },
+    {
+      "version": "6.2.9",
+      "build": 1795631605,
+      "date": "2026-11-25",
+      "notes": [
+        {
+          "title": "errores de validacion en linea y cursor al pulsar en los campos",
+          "details": "- Cada error de validacion se muestra bajo su campo con borde, icono y mensaje rojos; dejan de usar avisos emergentes y se limpian al corregir el valor. - Los campos migrados al campo de texto compartido tambien validan en linea. - No se puede borrar la ultima categoria financiera ni el ultimo tipo de evento: la accion se oculta. - Un toque en un campo de texto coloca el cursor en el punto pulsado; solo la pulsacion larga o el arrastre seleccionan texto, tambien en escritorio. - Prueba de regresion del foco en Windows y del error en linea."
+        },
+        {
+          "title": "corrige enlaces de proyectos, diario de texto plano y guardados con fallos",
+          "details": "- Los enlaces entre proyectos, tareas y notas se guardan de verdad y una edición del proyecto ya no desvincula elementos. - Las entradas de diario creadas rápido o guardadas como texto plano conservan su cuerpo al abrirlas y guardarlas. - Gimnasio y medicación restauran el registro correcto si falla el guardado; las recurrentes tienen intervalo limitado y no se solapan. - Se corrigen los días de calendario en cambios de hora, los selectores de fecha con fechas antiguas y los nombres largos de cuadernos. - Se refuerzan notificaciones, papelera, búsqueda, etiquetas, miniaturas temporales y avisos con acciones. - Se añaden pruebas de regresión para los flujos corregidos."
+        }
+      ],
+      "commit": "a077118854725b82688928fe70f6412dbc6fb50a"
+    },
+    {
+      "version": "7.0.0",
+      "build": 1795691273,
+      "date": "2026-11-26",
+      "notes": [
+        {
+          "title": "colecciones renovadas; guardados, copias y busqueda mas seguros",
+          "details": "Las pantallas de colecciones comparten filtros, cabeceras, tarjetas y estados vacios, con menos duplicacion y una respuesta mas agil.\n\nGuardados y tareas revierten el cambio en memoria si falla el disco, las etiquetas serializan sus escrituras y los ajustes evitan carreras al restablecer o persistir intentos de PIN.\n\nLas copias se validan en streaming sin cargar el ZIP entero, la busqueda acota el texto indexado, Open Library solo usa el catalogo secundario si el principal falla y se limpian los temporales de restauracion."
+        }
+      ],
+      "commit": "608c9b3601598807e673d8c5e5de3aba2b93014f"
+    },
+    {
+      "version": "7.1.0",
+      "build": 1796905844,
+      "date": "2026-12-10",
+      "notes": [
+        {
+          "title": "estadísticas rediseñadas con iconos, progreso y gráficos",
+          "details": "Las pantallas de estadísticas de tareas, proyectos, objetivos, notas, finanzas, media, juegos, libros y viajes usan tarjetas uniformes con icono, valor y barra de progreso, y añaden recuentos de estados, ratios y promedios. Se conservan los gráficos de estado, prioridad, géneros, categorías y flujo mensual."
+        },
+        {
+          "title": "avisos oficiales, medicación y gimnasio",
+          "details": "La bandeja muestra avisos oficiales con caché cifrada, modo sin conexión y aviso local. Medicación incorpora pautas con varias horas y tomas del día; gimnasio añade récords y un encabezado compacto. Los festivos se filtran por comunidad autónoma."
+        },
+        {
+          "title": "navegación y mensajes",
+          "details": "La barra inferior permite etiquetas siempre, solo en la pestaña activa o nunca, y la app puede reanudar la última pestaña. Los encabezados de lista pueden quedar compactos. La pila de mensajes se limita al 45 % de la pantalla, deja espacio a los toasts y se vuelve a medir al cambiar de pestaña o ruta."
+        }
+      ],
+      "commit": "5486309bcbb6e7e8862b7bd9595c4c2d5bec2d77"
+    },
+    {
+      "version": "8.0.0",
+      "build": 1797445137,
+      "date": "2026-12-16",
+      "notes": [
+        {
+          "category": "features",
+          "title": "Planes de medicación y avisos oficiales",
+          "details": "Organiza tus tratamientos diarios y recibe avisos oficiales verificados con autenticidad reforzada."
+        },
+        {
+          "category": "features",
+          "title": "Gestión centralizada de actualizaciones",
+          "details": "Nuevo canal de gestión y repositorio oficial para actualizaciones más ágiles y seguras."
+        },
+        {
+          "category": "improvements",
+          "title": "Acciones masivas y eliminación en lote",
+          "details": "Selecciona múltiples elementos a la vez para gestionarlos o eliminar con un solo toque."
+        },
+        {
+          "category": "improvements",
+          "title": "Optimización de carga y lectura",
+          "details": "Mayor velocidad al consultar fuentes y feeds de información en tiempo real."
+        },
+        {
+          "category": "security",
+          "title": "Seguridad y privacidad HTTP reforzada",
+          "details": "Protección de datos mejorada, encriptación y validación de canales seguros."
+        }
+      ],
+      "commit": "bd1f5511b306a47d2f08cf189e172ca6664d0a56"
+    },
+    {
+      "version": "8.0.1",
+      "build": 1797976230,
+      "date": "2026-12-23",
+      "notes": [
+        {
+          "title": "Nuevo icono, licencias y Ajustes renovados",
+          "details": "Estrena el icono renovado de SGI en Android, iOS, macOS, Windows y web. Explora las licencias de terceros y de las fuentes con buscador, secciones y detalle. Acerca de y Ajustes se han rediseñado y los documentos legales (política de privacidad, aviso legal y términos de uso) se leen sin conexión desde Acerca de > Legal.",
+          "category": "improvements"
+        },
+        {
+          "title": "Privacidad por defecto en Android",
+          "details": "La protección de pantalla y la ocultación en el conmutador de apps quedan desactivadas por defecto y se migran una sola vez; puedes activarlas cuando quieras en Ajustes > Privacidad.",
+          "category": "security"
+        },
+        {
+          "title": "Seguridad y estabilidad reforzadas",
+          "details": "Recuperación de clave con journal verificable, lecturas HTTP acotadas que cancelan respuestas excesivas, serial schema 1 no autenticado ignorado, comprobación previa del ZIP en la importación XLSX (64 MiB expandidos y 4.096 entradas), protección de categorías referenciadas en la papelera y rollback al guardar cuadernos.",
+          "category": "security"
+        },
+        {
+          "title": "Calidad y accesibilidad",
+          "details": "1.671 tests en verde, gate estático completo, documentación y README bilingüe renovados con capturas reales, y objetivo táctil de 48 px restaurado en los grupos de opciones de Ajustes.",
+          "category": "improvements"
+        }
+      ],
+      "commit": "4a241f476e63ad7ec37df82dc2610d41c946aea7"
+    },
+    {
+      "version": "8.0.2",
+      "build": 1798059812,
+      "date": "2026-12-23",
+      "notes": [
+        {
+          "title": "Distribución directa desde GitHub Releases",
+          "details": "SGI se distribuye únicamente como APK firmadas en la sección Releases de este repositorio. Se retiran la ruta de publicación en tiendas, la dependencia Play Core y las comprobaciones asociadas.",
+          "category": "security"
+        },
+        {
+          "title": "Textos legales v2.1",
+          "details": "La política de privacidad (ES/EN), el aviso legal y los términos del binario oficial se actualizan y se leen sin conexión en Ajustes > Acerca de > Legal. Solo incluyen el nombre del titular y el correo de contacto.",
+          "category": "improvements"
+        },
+        {
+          "title": "Estabilidad y CI",
+          "details": "Corregida la instalación de utilidades en el job de Windows de CI. Se mantienen las mejoras de la versión 8.0.2: actualizaciones APK directas verificadas, documentos legales sin conexión, importación CSV/XLSX, exportación ZIP legible y recordatorio de copia portable.",
+          "category": "improvements"
+        }
+      ]
+    }
+  ]
+}
