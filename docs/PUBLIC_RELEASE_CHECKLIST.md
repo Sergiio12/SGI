@@ -34,9 +34,10 @@
 
 - [x] `main` y `develop` apuntan al mismo commit raíz limpio; ramas y PRs de Dependabot antiguos cerrados y eliminados.
 - [x] Visibilidad pública verificada sin autenticación: `https://api.github.com/repos/Sergiio12/SGI` devuelve 200, `private:false`, `visibility:public`.
-- [x] GitHub limpio: 0 artifacts, 0 cachés, sin secrets/variables/environments heredados.
+- [x] Purga previa en GitHub: 0 runs, artifacts y cachés heredados; sin secrets/variables/environments antiguos. Los runs nuevos de CI generan sus propios artifacts (SBOM, cobertura y builds).
 - [x] Topics configurados (`android`, `dart`, `encryption`, `flutter`, `local-first`, `offline-first`, `personal-organizer`, `privacy`).
-- [ ] Confirmar `CI` y `Branch check` en verde sobre el commit publicado y anotar los run IDs.
+- [x] `Branch check` en verde (run `51446763397`, commit `bb6a995`). `CI` (run `51446760919`, commit `bb6a995`): `static-checks`, `analyze`, `test`, `build-android` y `build-windows` en verde.
+- [ ] `build-ios` en CI: el job quedó 15 min en cola sin runner macOS y fue cancelado en dos intentos; validar el build iOS cuando haya runner disponible.
 
 ## 5. Comprobaciones rápidas antes de pulsar «Make public»
 
