@@ -4,7 +4,7 @@
 
 ## 1. Seguridad e historial
 
-- [x] Historial reescrito a un único commit raíz limpio (23-12-2026), sin la clave histórica de Google, correos personales, ubicaciones, `.aiagents/`, `dist/`, referencias a tiendas ni herramientas internas.
+- [x] Historial reescrito a un único commit raíz limpio (23-12-2026), sin la clave histórica de Google, correos personales, datos personales de más, `.aiagents/`, `dist/`, referencias a tiendas ni herramientas internas.
 - [x] Escaneo de secretos en árbol, historial y referencias remotas/PRs: 0 patrones (23-12-2026).
 - [x] Sin `.jks/.keystore/.p12/.pfx/.env/key.properties/.apk/.ipa/.mobileprovision` versionados ni `channel/` inventado.
 - [x] Purga previa en GitHub antes de publicar: runs, artifacts, cachés, secrets, variables y environments antiguos eliminados (23-12-2026).
@@ -15,10 +15,10 @@
 
 - [x] Licencia [PolyForm Noncommercial 1.0.0](../LICENSE) source-available (no OSI open source), explicada en README/ES, NOTICE, AUTHORS y LICENSING.
 - [x] Aviso de no afiliación con Silicon Graphics International (HPE) en README/ES, Aviso legal y Términos del binario.
-- [x] Textos legales v2.1 (política de privacidad ES/EN, aviso legal, términos del binario) aprobados, con solo nombre y correo del titular (sin ubicación ni dirección), incluidos en la app y enlazados desde **Ajustes → Acerca de → Legal**; ubicación pública: `https://github.com/Sergiio12/SGI/blob/main/docs/PRIVACY_POLICY.md`.
+- [x] Textos legales v2.1 (política de privacidad ES/EN, aviso legal, términos del binario) aprobados, con solo nombre y correo del titular, incluidos en la app y enlazados desde **Ajustes → Acerca de → Legal**; URL pública: `https://github.com/Sergiio12/SGI/blob/main/docs/PRIVACY_POLICY.md`.
 - [x] README.md y README.es.md renovados con banner, capturas reales, sección de descarga de APK, privacidad, arquitectura, inicio rápido y mapa de documentación.
 - [x] Documentación revisada y enlazada; `check_doc_links.py` y el resto de `scripts/checks/run_all.sh` en verde.
-- [x] Retirada la ruta de distribución en tiendas: código y dependencia Play Core/In-App Updates, scripts de publicación, checks y referencias documentales eliminados; la app solo se distribuye como APK directa.
+- [x] Retirada la ruta de distribución en tiendas: código y dependencias de actualización de tienda, scripts de publicación, checks y referencias documentales eliminados; la app solo se distribuye como APK directa.
 - [x] Material obsoleto eliminado del árbol (`assets/onboarding/`, borrador ECC/licencias y referencias sin uso).
 - [ ] Revisar los riesgos de marca «SGI» y de proveedores (Wikimedia, IMDb, OSM/Nominatim, TMDB) antes de difundir el repositorio fuera de GitHub.
 

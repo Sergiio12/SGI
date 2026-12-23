@@ -592,7 +592,7 @@
       "notes": [
         {
           "title": "Distribución directa desde GitHub Releases",
-          "details": "SGI se distribuye únicamente como APK firmadas en la sección Releases de este repositorio. Se retiran la ruta de publicación en tiendas, la dependencia Play Core y las comprobaciones asociadas.",
+          "details": "SGI se distribuye únicamente como APK firmadas en la sección Releases de este repositorio. Se retiran las dependencias y rutas de publicación en tiendas y las comprobaciones asociadas.",
           "category": "security"
         },
         {

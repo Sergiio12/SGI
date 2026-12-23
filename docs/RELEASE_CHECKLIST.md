@@ -6,11 +6,11 @@ Los textos legales vigentes son la [Política de privacidad](PRIVACY_POLICY.md) 
 
 ## Decisiones y datos del titular
 
-- [x] Identidad de los textos: `Sergio Asensio Rodríguez`, persona física no empresaria; proyecto personal gratuito y sin ánimo de lucro. Sin ubicación, domicilio ni otros datos personales en el repositorio.
+- [x] Identidad de los textos: `Sergio Asensio Rodríguez`, persona física no empresaria; proyecto personal gratuito y sin ánimo de lucro. Los textos de privacidad solo incluyen su nombre y el correo de contacto.
 - [x] Correo público de soporte y privacidad: `sergiioar@protonmail.com`.
 - [x] Política de conservación del correo de soporte (máximo 12 meses), bases jurídicas y papel del titular respecto a los datos locales (Política de privacidad v2.1).
 - [x] Textos legales v2.1 aprobados por el titular, incluidos en la app y enlazados en **Ajustes → Acerca de → Legal**.
-- [x] Decisión de distribución: **solo APK directa desde GitHub Releases del repositorio oficial**, sin tiendas de aplicaciones.
+- [x] Decisión de distribución: **solo APK directa desde GitHub Releases del repositorio oficial**.
 - [x] Política de privacidad publicada en el propio repositorio público: https://github.com/Sergiio12/SGI/blob/main/docs/PRIVACY_POLICY.md
 - [ ] Revisión recomendada por un abogado de privacidad, consumo y propiedad intelectual antes de difundir ampliamente las APK (no bloquea técnicamente).
 - [ ] Resolver los riesgos de proveedores revisados en [PROVIDER_TERMS_REVIEW.md](PROVIDER_TERMS_REVIEW.md): crédito por imagen de Wikimedia Commons, endpoint no oficial de IMDb, caché/endpoint configurable de teselas OSM y atribución literal/logo de TMDB.

@@ -26,7 +26,7 @@ Changes prepared after the 8.0.0 tag for version 8.0.2 (`pubspec.yaml` = `8.0.2+
 - **Android privacy defaults:** screenshot and app-switcher protection are opt-in (off by default) with a one-time migration.
 - **Settings touch target:** option rows restore the 48 px minimum target.
 - **Direct APK updates:** `REQUEST_INSTALL_PACKAGES` and Android 8+ unknown-apps permission flow; the app verifies size, SHA-256, package, versionCode and certificate before opening the system installer.
-- **Direct distribution only:** the store publication path, Play Core/In-App Updates dependency and related scripts/checks were removed; signed APKs are published only in this repository's GitHub Releases.
+- **Direct distribution only:** the store publication path, store update SDK dependency and related scripts/checks were removed; signed APKs are published only in this repository's GitHub Releases.
 
 ### Changed
 - Redesigned Settings, About and several detail screens (tasks, goals, projects, events, notes, trips) with grouped cards, tinted icons and consistent spacing.
