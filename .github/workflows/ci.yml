@@ -45,7 +45,7 @@ jobs:
       - name: Generate CycloneDX SBOM
         run: python3 scripts/generate_sbom.py --output build/sbom.json
       - name: Upload SBOM
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sgi-sbom-${{ github.run_number }}
           path: build/sbom.json
@@ -77,7 +77,7 @@ jobs:
       - run: flutter gen-l10n
       - run: flutter test --coverage
       - name: Archive test coverage
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage-lcov
           path: coverage/lcov.info
@@ -100,13 +100,13 @@ jobs:
           flutter build apk --release --obfuscate --split-debug-info=build/symbols/android \
             --dart-define=SGI_BUILD_COMMIT=${{ github.event.pull_request.head.sha || github.sha }} \
             --dart-define=SGI_BUILD_VERSION="$version"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
       - name: Archive Android symbols privately
         if: github.event.repository.private == true
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: android-obfuscation-symbols-${{ github.run_number }}
           path: build/symbols/android/
@@ -134,13 +134,13 @@ jobs:
           flutter build windows --release --obfuscate --split-debug-info=build/symbols/windows \
             --dart-define=SGI_BUILD_COMMIT=${{ github.event.pull_request.head.sha || github.sha }} \
             --dart-define=SGI_BUILD_VERSION="$version"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-windows
           path: build/windows/x64/runner/Release/
       - name: Archive Windows symbols privately
         if: github.event.repository.private == true
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: windows-obfuscation-symbols-${{ github.run_number }}
           path: build/symbols/windows/
@@ -165,13 +165,13 @@ jobs:
           flutter build ios --release --no-codesign --obfuscate --split-debug-info=build/symbols/ios \
             --dart-define=SGI_BUILD_COMMIT=${{ github.event.pull_request.head.sha || github.sha }} \
             --dart-define=SGI_BUILD_VERSION="$version"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-ios
           path: build/ios/iphoneos/
       - name: Archive iOS symbols privately
         if: github.event.repository.private == true
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ios-obfuscation-symbols-${{ github.run_number }}
           path: build/symbols/ios/
