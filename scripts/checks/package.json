@@ -4,6 +4,6 @@
   "description": "Optional grammar for scripts/checks/dartparse.js",
   "dependencies": {
     "@plurnk/plurnk-mimetypes-grammar-dart": "^1.16.2",
-    "web-tree-sitter": "^0.27.0"
+    "web-tree-sitter": "^0.27.3"
   }
 }
