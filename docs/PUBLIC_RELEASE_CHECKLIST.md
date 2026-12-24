@@ -25,9 +25,9 @@
 
 ## 3. GitHub Release con APK
 
-- [x] APK firmadas y ofuscadas por ABI generadas con `scripts/build_release_apk.sh` desde el commit raíz limpio y verificadas con `apksigner`/`aapt2`: v2+v3, un firmante `fd0e402e…`, minSdk 24, targetSdk 36, `REQUEST_INSTALL_PACKAGES` presente, `allowBackup=false`, `usesCleartextTraffic=false`; tamaños y SHA-256 en las notas de la release `v8.0.2`.
-- [x] Tag `v8.0.2` y GitHub Release con assets estables: `sgi-android-arm64-v8a.apk`, `sgi-android-armeabi-v7a.apk`, `sgi-android-x86_64.apk`, sus tres `.sha256` y `sbom-8.0.2.cdx.json`.
-- [x] README con enlaces `/releases/latest/download/` comprobados sin autenticación.
+- [x] APK firmadas y ofuscadas por ABI generadas con `scripts/build_release_apk.sh` desde el commit `85430b2` (8.0.3+1798138926) y verificadas con `apksigner`/`aapt2`: v2+v3, un firmante `fd0e402e…`, minSdk 24, targetSdk 36, `REQUEST_INSTALL_PACKAGES` presente, `allowBackup=false`, `usesCleartextTraffic=false`; hashes y SBOM en `05-entregables/release-8.0.3/`.
+- [ ] Tag `v8.0.3` y GitHub Release con assets estables: `sgi-android-arm64-v8a.apk`, `sgi-android-armeabi-v7a.apk`, `sgi-android-x86_64.apk`, sus tres `.sha256`, `sbom-8.0.3.cdx.json` y `SHA256SUMS` (pendiente de subida).
+- [x] README con enlaces `/releases/latest/download/` estables (verificados con `v8.0.2`; apuntan automáticamente a `v8.0.3` al publicar la release).
 - [x] Símbolos de ofuscación conservados solo en almacenamiento privado del mantenedor, fuera del repositorio y de Releases.
 - [x] Notas de release con requisitos (Android 7.0+, API 24), hashes, huella del certificado `fd0e402e…`, fingerprint de procedencia, enlace a la política de privacidad y licencia source-available.
 

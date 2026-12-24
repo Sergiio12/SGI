@@ -57,6 +57,7 @@ La herramienta privada de firma **no forma parte de este repositorio**; el repos
 
 ## 7. Acciones externas pendientes
 
+- Crear el tag `v8.0.3` y publicar en GitHub Releases las APK firmadas de `05-entregables/release-8.0.3/` con sus `.sha256`, `sbom-8.0.3.cdx.json` y `SHA256SUMS` (build local ya verificada).
 - Publicar los cuatro archivos firmados de `channel/` con la herramienta privada del mantenedor para activar avisos, control remoto y actualizaciones firmadas.
 - Completar las pruebas en dispositivo real descritas en [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 - Revocar la credencial histórica de Google Custom Search descrita en [PUBLIC_RELEASE_CHECKLIST.md](PUBLIC_RELEASE_CHECKLIST.md); el historial de Git se mantiene limpio.

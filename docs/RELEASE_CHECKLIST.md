@@ -45,21 +45,22 @@ Los textos legales vigentes son la [Política de privacidad](PRIVACY_POLICY.md) 
 
 - [x] Verificación local sobre el árbol de release: `flutter gen-l10n`, `flutter analyze --no-fatal-infos`, `flutter test --no-pub` (1.670 tests), `run_all.sh` completo con parser tree-sitter, OSV sin vulnerabilidades conocidas y `check_secrets.py` limpio.
 - [x] `CI` y `Branch check` en verde sobre el commit publicado (`static-checks`, `analyze`, `test`, `build-android`, `build-windows` y `build-ios`, con `build-ios` en `macos-15-intel`); consultar los runs en la pestaña Actions.
-- [x] APK firmadas y ofuscadas compiladas con `scripts/build_release_apk.sh` desde el commit raíz limpio; `apksigner verify` v2+v3 correcto, huella `fd0e402e…`, minSdk 24, targetSdk 36; tamaños, versionCodes y SHA-256 publicados en las notas de la release `v8.0.2`.
+- [x] APK firmadas y ofuscadas compiladas con `scripts/build_release_apk.sh` desde el commit `85430b2` (8.0.3+1798138926); `apksigner verify` v2+v3 correcto, huella `fd0e402e…`, minSdk 24, targetSdk 36, versionCodes `1798140926` (arm64-v8a), `1798139926` (armeabi-v7a) y `1798142926` (x86_64); APK, `.sha256`, SBOM y `SHA256SUMS` en `05-entregables/release-8.0.3/`.
 - [x] Manifiesto fusionado final de las APK revisado: permisos esperados, `allowBackup=false`, `usesCleartextTraffic=false`, sin claves de API ni secretos embebidos.
 - [ ] Probar instalación y arranque en dispositivo Android real (API 31+ y, si es posible, 24): abrir APK desde el navegador, autorizar apps desconocidas, conservar datos al actualizar sobre una versión anterior y comprobar la huella de firma.
 - [ ] Probar la actualización directa: descarga de una APK nueva desde el manifiesto firmado, verificación de integridad, apertura del ajuste de apps desconocidas en Android 8+ e instalación tras conceder permiso; rechazo de una APK manipulada.
 - [ ] Probar notificaciones, alarmas exactas/inexactas, permisos, backups internos/portables y restauración, importación CSV/XLSX, exportación legible ZIP, recordatorio de copia portable y bloqueo/biometría en dispositivo real.
 - [ ] Publicar los cuatro archivos firmados de `channel/` (`notifications.json`, `announcement.json`, `update-manifest.json`, `app-config.json`) con la herramienta privada del mantenedor para activar avisos, control remoto y actualizaciones firmadas; hasta entonces esas funciones permanecen inertes y las actualizaciones son descargas manuales desde Releases.
-- [x] APK publicadas en GitHub Release `v8.0.2` con assets estables (`sgi-android-<abi>.apk`, `.apk.sha256`) y SBOM; descarga directa verificada sin autenticación.
+- [x] Release `v8.0.2` publicada previamente con assets estables (`sgi-android-<abi>.apk`, `.apk.sha256`) y SBOM; los enlaces `/releases/latest/download/` del README son los mismos nombres estables para `v8.0.3`.
+- [ ] Publicar la release `v8.0.3`: subir las APK estables, sus `.sha256`, `sbom-8.0.3.cdx.json` y `SHA256SUMS` de `05-entregables/release-8.0.3/` a GitHub Releases y comprobar la descarga sin autenticación.
 
 ## Publicación de la release en GitHub
 
-- [x] Versión estable en `pubspec.yaml`: `8.0.2+1798059812`, `assets/changelog.json` actualizado y árbol limpio.
-- [x] Ejecutar `bash scripts/build_release_apk.sh` desde el commit raíz limpio y guardar en privado los símbolos de ofuscación.
-- [x] Crear el tag `v8.0.2` sobre el commit raíz y subir las APK a GitHub Releases con nombres estables (`sgi-android-<abi>.apk`, su `.sha256` y SBOM CycloneDX).
-- [x] Notas de release con novedades, requisitos (Android 7.0+, API 24), huella SHA-256 del certificado (`fd0e402e72acae31a1e7683a327107888865aee84b6c1670afd073e67f35deed`), hashes, enlace a la política de privacidad y aviso source-available (PolyForm Noncommercial, no open source).
-- [x] Enlaces de descarga del README comprobados sin autenticación y `.sha256` publicado.
+- [x] Versión estable en `pubspec.yaml`: `8.0.3+1798138926`, `assets/changelog.json` actualizado y árbol limpio tras el commit `85430b2`.
+- [x] Ejecutar `bash scripts/build_release_apk.sh` desde el commit `85430b2` y guardar en privado los símbolos de ofuscación en `08-copias-seguridad/2026-12-24_simbolos-ofuscacion-android-8.0.3-85430b2-apk/`.
+- [ ] Crear el tag `v8.0.3` sobre el commit `85430b2` y subir las APK a GitHub Releases con nombres estables (`sgi-android-<abi>.apk`, su `.sha256`, `sbom-8.0.3.cdx.json` y `SHA256SUMS`).
+- [ ] Notas de release con novedades, requisitos (Android 7.0+, API 24), huella SHA-256 del certificado (`fd0e402e72acae31a1e7683a327107888865aee84b6c1670afd073e67f35deed`), hashes, fingerprint de procedencia `e7d53df5521aea33`, enlace a la política de privacidad y aviso source-available (PolyForm Noncommercial, no open source).
+- [ ] Enlaces de descarga del README comprobados tras publicar `v8.0.3` y `.sha256` disponibles.
 - [ ] Mientras no se rote la clave de firma, mantener el keystore fuera de Git y con copia offline cifrada; perderlo impide publicar actualizaciones instalables sobre la misma app.
 
 ## Condición de salida
