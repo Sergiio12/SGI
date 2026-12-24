@@ -1,6 +1,6 @@
 # SGI · índice de documentación
 
-Este directorio reúne la documentación técnica, funcional, legal y operativa de SGI. El [README principal](../README.md) (en inglés) y su [versión en español](../README.es.md) son la puerta de entrada y la [guía funcional](FUNCTIONAL_GUIDE.md) explica el producto módulo por módulo. Los documentos describen el estado del código de la versión **8.0.2** a **23 de diciembre de 2026**; lo que aún requiere dispositivo, publicación de release o acciones externas está separado en [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) y [PUBLIC_RELEASE_CHECKLIST.md](PUBLIC_RELEASE_CHECKLIST.md).
+Este directorio reúne la documentación técnica, funcional, legal y operativa de SGI. El [README principal](../README.md) (en inglés) y su [versión en español](../README.es.md) son la puerta de entrada y la [guía funcional](FUNCTIONAL_GUIDE.md) explica el producto módulo por módulo. Los documentos describen el estado del código de la versión **8.0.2** a **23 de diciembre de 2026** (revisión de publicación: 24 de diciembre de 2026); lo que aún requiere dispositivo, publicación de release o acciones externas está separado en [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) y [PUBLIC_RELEASE_CHECKLIST.md](PUBLIC_RELEASE_CHECKLIST.md).
 
 ## Por dónde empezar según tu objetivo
 
@@ -41,7 +41,7 @@ Este directorio reúne la documentación técnica, funcional, legal y operativa 
 - [Inventario técnico de datos y privacidad](PRIVACY_DATA_INVENTORY.md) — datos locales, hosts, permisos, cachés, exportaciones y solicitudes externas.
 - [Revisión de proveedores](PROVIDER_TERMS_REVIEW.md) — condiciones, atribuciones y riesgos de APIs externas.
 - [Revisión de marca](TRADEMARK_REVIEW.md) — «SGI», riesgo conocido y búsqueda formal pendiente.
-- [Checklist de publicación pública](PUBLIC_RELEASE_CHECKLIST.md) — limpieza del árbol, historial y secretos antes de publicar.
+- [Checklist de publicación pública](PUBLIC_RELEASE_CHECKLIST.md) — estado de publicación, seguridad del repositorio, release APK y comprobaciones previas.
 
 ## Desarrollo y calidad
 
@@ -60,7 +60,7 @@ Este directorio reúne la documentación técnica, funcional, legal y operativa 
 - [Autenticidad de actualizaciones y app](AUTHENTICITY.md) — firmas Ed25519, canal oficial, verificación de APK y procedencia.
 - [Avisos oficiales](OFFICIAL_NOTIFICATIONS.md) — feed firmado, formato, publicación, consumo en la app, caché y límites.
 - [Checklist de release](RELEASE_CHECKLIST.md) — controles incluidos, bloqueantes legales/seguridad y validación técnica en dispositivos y de la release APK.
-- [Checklist de publicación pública](PUBLIC_RELEASE_CHECKLIST.md) — secretos, historial, licencia, visibilidad del repositorio y pasos posteriores.
+- [Checklist de publicación pública](PUBLIC_RELEASE_CHECKLIST.md) — secretos, historial, licencia, visibilidad del repositorio y verificación final.
 
 > Las herramientas privadas de firma, publicación de canal y releases del mantenedor **no forman parte de este repositorio**; este repositorio solo incluye la app, los checks y la documentación pública.
 
@@ -70,4 +70,4 @@ Este directorio reúne la documentación técnica, funcional, legal y operativa 
 - Los enlaces internos son relativos y se comprueban con `python3 scripts/checks/check_doc_links.py`; al añadir un documento, inclúyelo en `DEFAULT_TARGETS` de `scripts/checks/check_doc_links.py` y enlázalo desde este índice.
 - Las afirmaciones técnicas se contrastan con el código y los checks de `scripts/checks/`; las fechas de revisión indican el corte, no una certificación.
 - Los textos legales vigentes son los de `PRIVACY_POLICY.md`, `PRIVACY_POLICY_EN.md`, `LEGAL_NOTICE.md` y `EULA_BINARIOS.md`; cualquier cambio futuro debe reflejarse también en la app y en `assets/changelog.json`/docs relacionados.
-- El material local no versionado (por ejemplo `.aiagents/`, sesiones de agentes o auditorías en bruto) no forma parte de la documentación pública. Los informes históricos retirados quedan en el historial de Git y en el [CHANGELOG](../CHANGELOG.md).
+- El material local no versionado (por ejemplo `.aiagents/`, sesiones de agentes o auditorías en bruto) no forma parte de la documentación pública. Los informes históricos retirados quedan fuera de este repositorio (archivo privado del mantenedor) y el [CHANGELOG](../CHANGELOG.md) resume las versiones.

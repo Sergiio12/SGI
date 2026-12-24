@@ -7,6 +7,7 @@
   <img src="https://img.shields.io/badge/Dart-3.13%2B-0175C2?logo=dart&logoColor=white" alt="Dart 3.13+">
   <img src="https://img.shields.io/badge/licencia-PolyForm%20Noncommercial%201.0.0-orange" alt="Licencia: PolyForm Noncommercial 1.0.0 (source-available)">
   <img src="https://img.shields.io/badge/plataformas-Android%20%7C%20iOS%20%7C%20macOS%20%7C%20Windows%20%7C%20Linux-lightgrey" alt="Plataformas compatibles">
+  <a href="https://github.com/Sergiio12/SGI/actions/workflows/ci.yml"><img src="https://github.com/Sergiio12/SGI/actions/workflows/ci.yml/badge.svg?branch=main" alt="Estado de CI"></a>
   <img src="https://img.shields.io/badge/estado-offline--first%20%C2%B7%20cifrado%20%C2%B7%20local-success" alt="Offline-first, cifrado, local">
   <a href="https://github.com/Sergiio12/SGI/releases/latest"><img src="https://img.shields.io/badge/%E2%AC%87%20Descargar-APK-2ea043?logo=android&logoColor=white" alt="Descargar APK desde GitHub Releases"></a>
 </p>
@@ -258,7 +259,7 @@ Estas tareas siguen requiriendo acciones manuales fuera del árbol de código:
 - publicar los archivos firmados del canal oficial (`channel/`) con la herramienta privada de firma del mantenedor (avisos, política de actualización y control remoto quedan inertes hasta entonces);
 - completar las pruebas en dispositivo real de la checklist de release;
 - revisar las condiciones de proveedores (Wikimedia, IMDb, OpenStreetMap, TMDB) y la marca «SGI»;
-- acción externa: revocar la credencial histórica de Google Custom Search expuesta antes de reescribir el historial de Git (ver [Checklist pública](docs/PUBLIC_RELEASE_CHECKLIST.md)).
+- acción externa de seguridad: revocar la credencial histórica de Google Custom Search (ver [Checklist pública](docs/PUBLIC_RELEASE_CHECKLIST.md)).
 
 Ver [Checklist de release](docs/RELEASE_CHECKLIST.md) para la lista completa.
 

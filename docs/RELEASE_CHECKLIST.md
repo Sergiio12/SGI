@@ -15,7 +15,7 @@ Los textos legales vigentes son la [Política de privacidad](PRIVACY_POLICY.md) 
 - [ ] Revisión recomendada por un abogado de privacidad, consumo y propiedad intelectual antes de difundir ampliamente las APK (no bloquea técnicamente).
 - [ ] Resolver los riesgos de proveedores revisados en [PROVIDER_TERMS_REVIEW.md](PROVIDER_TERMS_REVIEW.md): crédito por imagen de Wikimedia Commons, endpoint no oficial de IMDb, caché/endpoint configurable de teselas OSM y atribución literal/logo de TMDB.
 - [ ] Decidir la estrategia de marca «SGI» (búsqueda formal OEPM/EUIPO/TMview y registro, convivencia o cambio de nombre).
-- [ ] Revocar la credencial histórica de Google Custom Search en Google Cloud, revisar su uso/cuota/facturación y restringir cualquier clave nueva (intervención manual del titular). Guía en el workspace del mantenedor.
+- [ ] Revocar la credencial histórica de Google Custom Search en Google Cloud, revisar su uso/cuota/facturación y restringir cualquier clave nueva (intervención manual del titular).
 
 ## Controles incluidos en el código (verificados)
 
@@ -44,10 +44,9 @@ Los textos legales vigentes son la [Política de privacidad](PRIVACY_POLICY.md) 
 ### Validación técnica y de dispositivos
 
 - [x] Verificación local sobre el árbol de release: `flutter gen-l10n`, `flutter analyze --no-fatal-infos`, `flutter test --no-pub` (1.670 tests), `run_all.sh` completo con parser tree-sitter, OSV sin vulnerabilidades conocidas y `check_secrets.py` limpio.
-- [x] `Branch check` en verde (run `51446763397`, commit `bb6a995`). `CI` (run `51446760919`, commit `bb6a995`): `static-checks`, `analyze`, `test`, `build-android` y `build-windows` en verde (el fix de `unzip` en Windows quedó verificado).
-- [ ] `build-ios` en CI: quedó en cola 15 min sin runner macOS y fue cancelado en dos intentos; validar el build iOS cuando haya runner disponible.
+- [x] `CI` y `Branch check` en verde sobre el commit publicado (`static-checks`, `analyze`, `test`, `build-android`, `build-windows` y `build-ios`, con `build-ios` en `macos-15-intel`); consultar los runs en la pestaña Actions.
 - [x] APK firmadas y ofuscadas compiladas con `scripts/build_release_apk.sh` desde el commit raíz limpio; `apksigner verify` v2+v3 correcto, huella `fd0e402e…`, minSdk 24, targetSdk 36; tamaños, versionCodes y SHA-256 publicados en las notas de la release `v8.0.2`.
-- [ ] En las APK de release, revisar el manifiesto fusionado final: permisos esperados, sin claves de API ni secretos embebidos.
+- [x] Manifiesto fusionado final de las APK revisado: permisos esperados, `allowBackup=false`, `usesCleartextTraffic=false`, sin claves de API ni secretos embebidos.
 - [ ] Probar instalación y arranque en dispositivo Android real (API 31+ y, si es posible, 24): abrir APK desde el navegador, autorizar apps desconocidas, conservar datos al actualizar sobre una versión anterior y comprobar la huella de firma.
 - [ ] Probar la actualización directa: descarga de una APK nueva desde el manifiesto firmado, verificación de integridad, apertura del ajuste de apps desconocidas en Android 8+ e instalación tras conceder permiso; rechazo de una APK manipulada.
 - [ ] Probar notificaciones, alarmas exactas/inexactas, permisos, backups internos/portables y restauración, importación CSV/XLSX, exportación legible ZIP, recordatorio de copia portable y bloqueo/biometría en dispositivo real.

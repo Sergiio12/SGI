@@ -7,6 +7,7 @@
   <img src="https://img.shields.io/badge/Dart-3.13%2B-0175C2?logo=dart&logoColor=white" alt="Dart 3.13+">
   <img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-orange" alt="License: PolyForm Noncommercial 1.0.0 (source-available)">
   <img src="https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20macOS%20%7C%20Windows%20%7C%20Linux-lightgrey" alt="Supported platforms">
+  <a href="https://github.com/Sergiio12/SGI/actions/workflows/ci.yml"><img src="https://github.com/Sergiio12/SGI/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
   <img src="https://img.shields.io/badge/state-offline--first%20%C2%B7%20encrypted%20%C2%B7%20local-success" alt="Offline-first, encrypted, local">
   <a href="https://github.com/Sergiio12/SGI/releases/latest"><img src="https://img.shields.io/badge/%E2%AC%87%20Download-APK-2ea043?logo=android&logoColor=white" alt="Download APK from GitHub Releases"></a>
 </p>
@@ -258,7 +259,7 @@ The following items still require manual actions outside the source tree:
 - publication of the signed official channel files (`channel/`) by the maintainer's private signing tooling (notifications, update policy and remote control remain inert until then);
 - final real-device testing on the release checklist;
 - review of provider terms (Wikimedia, IMDb, OpenStreetMap, TMDB) and trademark review of the name "SGI";
-- external action: revoke the historical Google Custom Search credential exposed before the Git history rewrite (see [Public release checklist](docs/PUBLIC_RELEASE_CHECKLIST.md)).
+- external security housekeeping: revoke the historical Google Custom Search credential (see [Public release checklist](docs/PUBLIC_RELEASE_CHECKLIST.md)).
 
 See [Release checklist](docs/RELEASE_CHECKLIST.md) for the complete list.
 

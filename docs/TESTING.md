@@ -89,7 +89,7 @@ En Windows sin `bash`, ejecuta los scripts individualmente con `python`/`node`; 
 | Release directa | Tag `vX.Y.Z` y publicación manual/API | `bash scripts/build_release_apk.sh` y assets APK + `.sha256` + SBOM en GitHub Releases |
 | `.github/workflows/official-notifications.yml` | Push a `main`, `master`, `desarrollo` que cambie el feed fuente/script/workflow, o `workflow_dispatch` | validación del JSON de avisos; no publica |
 
-Los workflows fijan **Flutter 3.50.1**, **Node 26** y Python 3; `check_toolchain_claims.py` compara los pins con README y `scripts/checks/README.md`.
+Los workflows fijan **Flutter 3.50.1**, **Node 26** y Python 3; `check_toolchain_claims.py` compara los pins con README y `scripts/checks/README.md`. El job `build-ios` usa `macos-15-intel` para evitar las colas de los runners macOS arm64.
 
 ### Verificación técnica del 23-12-2026
 

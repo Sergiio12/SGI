@@ -108,9 +108,10 @@ security.
 ## Known, already-tracked items
 
 See [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) for validated
-blockers and pending device checks. The Git history was rewritten to a single clean root commit; the reachable tree,
-history and remote refs no longer contain the historical Google credential, but
-that credential still requires revocation in Google Cloud (manual owner action). The
+blockers and pending device checks. The public repository was recreated from a clean history with a single root
+commit; the reachable tree and history no longer contain the historical Google
+credential, but that credential still requires revocation in Google Cloud
+(manual owner action). The
 `SGIENC03` format uses a 96-bit per-write prefix and authenticated backup
 inventories; see [`docs/SGIENC03_DESIGN.md`](docs/SGIENC03_DESIGN.md). Other
 tracked limitations: no real-device `integration_test` suite runs in CI,

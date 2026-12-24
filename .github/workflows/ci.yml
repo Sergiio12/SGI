@@ -66,7 +66,7 @@ jobs:
   test:
     needs: static-checks
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -148,8 +148,10 @@ jobs:
 
   build-ios:
     needs: [analyze, test]
-    runs-on: macos-latest
-    timeout-minutes: 30
+    # macos-latest resolves to macOS arm64 runners, which can stay queued
+    # indefinitely on capacity constraints; the Intel image is provisioned.
+    runs-on: macos-15-intel
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2

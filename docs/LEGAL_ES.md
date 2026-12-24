@@ -7,7 +7,7 @@
 
 SGI es una app **offline-first**, sin cuentas, sin backend propio, sin analítica y sin publicidad. La distribución es una **APK firmada en GitHub Releases** del propio repositorio. El desarrollador no recibe los registros del usuario. Los riesgos restantes son:
 
-1. **Clave histórica de Google Custom Search pendiente de revocación** en Google Cloud (el historial de Git se reescribió a un único commit raíz limpio y no la contiene; borrar la credencial del historial no la invalida).
+1. **Clave histórica de Google Custom Search pendiente de revocación** en Google Cloud (el historial de Git publicado está limpio y no la contiene; borrar la credencial del historial no la invalida).
 2. **Proveedores externos:** atribución por imagen en Wikimedia Commons, endpoint no oficial de IMDb como opción por defecto, caché/atribución de teselas OSM/Nominatim y atribución TMDB.
 3. **Marca «SGI»** frente a Silicon Graphics/HPE y otras apps; falta búsqueda formal y decisión.
 4. **Autoría y licencia del icono** nuevo (procede de un diseño aportado por el titular; conservar fuente y licencia).
@@ -77,8 +77,8 @@ No hay cookies propias, newsletters, formularios web ni comunicaciones comercial
 
 | Riesgo | Estado | Acción |
 |---|---|---|
-| Credencial histórica de Google Custom Search | Historial reescrito a un commit raíz limpio; **revocación externa pendiente** | Revocar/rotar en Google Cloud, revisar cuota/facturación y restringir claves nuevas |
-| Historial con datos personales antiguos | Eliminado mediante reescritura a commit raíz limpio y purga de referencias | No publicar copias privadas del historial anterior |
+| Credencial histórica de Google Custom Search | Historial público limpio; **revocación externa pendiente** | Revocar/rotar en Google Cloud, revisar cuota/facturación y restringir claves nuevas |
+| Historial con datos personales antiguos | Eliminado del repositorio público (historial recreado); el archivo privado anterior no se publica | No publicar copias privadas del historial anterior |
 | Correos personales en commits nuevos | Usar correo noreply de GitHub | Revisar configuración local antes de futuros commits |
 | Secretos futuros | `check_secrets.py` en CI, secret scanning y push protection | No añadir `.env`, keystores ni claves |
 | Fugas en issues/PRs | Plantillas que piden no incluir datos personales; SECURITY.md | No publicar datos médicos/financieros ni capturas privadas |
