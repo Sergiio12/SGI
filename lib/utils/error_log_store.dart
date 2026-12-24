@@ -18,8 +18,10 @@ String sanitizeLocalPaths(String text) {
   final localPath = RegExp(
     r'(?:/home/[^\r\n]+|/Users/[^\r\n]+|[A-Za-z]:\\Users\\[^\r\n]+)',
   );
+  // Credentials, coordinates and free-text queries (places, catalogues,
+  // search boxes) must not survive in copied diagnostics or support emails.
   final sensitiveQuery = RegExp(
-    r'([?&](?:api_key|key|cx|token|access_token|auth)=)[^&\s)]+',
+    r'([?&](?:api_key|key|cx|token|access_token|auth|q|query|search|gsrsearch|searchtext|text|address|latlng)=)[^&\s)]+',
     caseSensitive: false,
   );
   final bearerToken = RegExp(

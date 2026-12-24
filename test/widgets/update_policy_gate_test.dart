@@ -26,7 +26,7 @@ SignedUpdateManifest _manifest({
   notes: 'Mejoras',
   reason: 'Correcciones',
   packageName: UpdatePolicyService.expectedPackageName,
-  signerSha256: 'b' * 64,
+  signerSha256: UpdatePolicyService.officialSignerSha256,
 );
 
 Widget _app(Widget child) => MaterialApp(

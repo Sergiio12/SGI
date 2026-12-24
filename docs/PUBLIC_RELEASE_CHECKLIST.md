@@ -16,7 +16,7 @@
 
 - [x] Licencia [PolyForm Noncommercial 1.0.0](../LICENSE) source-available (no OSI open source), explicada en README/ES, NOTICE, AUTHORS y LICENSING.
 - [x] Aviso de no afiliación con Silicon Graphics International (HPE) en README/ES, Aviso legal y Términos del binario.
-- [x] Textos legales v2.1 (política de privacidad ES/EN, aviso legal, términos del binario) aprobados, con solo nombre y correo del titular, incluidos en la app y enlazados desde **Ajustes → Acerca de → Legal**; URL pública: `https://github.com/Sergiio12/SGI/blob/main/docs/PRIVACY_POLICY.md`.
+- [x] Textos legales v2.2 (política de privacidad ES/EN, aviso legal, términos del binario) aprobados, con solo nombre y correo del titular, incluidos en la app y enlazados desde **Ajustes → Acerca de → Legal**; URL pública: `https://github.com/Sergiio12/SGI/blob/main/docs/PRIVACY_POLICY.md`.
 - [x] README.md y README.es.md renovados con banner, capturas reales, descarga de APK, privacidad, arquitectura, inicio rápido, mapa de documentación y badge de CI.
 - [x] Documentación revisada y enlazada; `check_doc_links.py` y el resto de `scripts/checks/run_all.sh` en verde.
 - [x] Retirada la ruta de distribución en tiendas: código y dependencias de actualización de tienda, scripts de publicación, checks y referencias documentales eliminados; la app solo se distribuye como APK directa.

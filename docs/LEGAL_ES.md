@@ -1,7 +1,7 @@
 # SGI · revisión legal para publicación pública (UE)
 
-**Fecha:** 1 de diciembre de 2026 · **Última revisión:** 23 de diciembre de 2026
-**Alcance:** revisión técnica y documental del repositorio y de la app antes de distribuir la APK directamente desde GitHub Releases. **No es un dictamen jurídico ni sustituye a un abogado.** Los textos legales publicados en `docs/` están en versión 2.1 (23-12-2026): [Política de privacidad](PRIVACY_POLICY.md) ([EN](PRIVACY_POLICY_EN.md)), [Aviso legal](LEGAL_NOTICE.md) y [Términos del binario](EULA_BINARIOS.md).
+**Fecha:** 1 de diciembre de 2026 · **Última revisión:** 24 de diciembre de 2026
+**Alcance:** revisión técnica y documental del repositorio y de la app antes de distribuir la APK directamente desde GitHub Releases. **No es un dictamen jurídico ni sustituye a un abogado.** Los textos legales publicados en `docs/` están en versión 2.2 (24-12-2026): [Política de privacidad](PRIVACY_POLICY.md) ([EN](PRIVACY_POLICY_EN.md)), [Aviso legal](LEGAL_NOTICE.md) y [Términos del binario](EULA_BINARIOS.md).
 
 ## 1. Conclusión ejecutiva
 
@@ -40,7 +40,7 @@ No se venden datos ni se comparten con fines publicitarios.
 
 ### 3.3. Transparencia, conservación y derechos
 
-- La [Política de privacidad](PRIVACY_POLICY.md) v2.1 describe responsable, fines, bases jurídicas, destinatarios/proveedores, transferencias internacionales, conservación, derechos y reclamación ante la autoridad de control. Está incluida en la app y enlazada desde **Ajustes → Acerca de → Legal** y desde el README.
+- La [Política de privacidad](PRIVACY_POLICY.md) v2.2 describe responsable, fines, bases jurídicas, destinatarios/proveedores, transferencias internacionales, conservación, derechos y reclamación ante la autoridad de control. Está incluida en la app y enlazada desde **Ajustes → Acerca de → Legal** y desde el README.
 - Conservación: datos locales hasta borrado/desinstalación; papelera 30 días; copias internas hasta 7 (256 MiB); copia portable y exportaciones legales una vez compartidas fuera del control del desarrollador; correo de soporte máximo 12 meses; sin logs remotos.
 - Derechos: la app ofrece exportación y borrado local; el correo de privacidad permite ejercer los derechos. No hay datos en servidores del desarrollador.
 - Ante una brecha de datos bajo control del responsable se notificará a la autoridad de control y a los afectados conforme al RGPD; no hay servidor central propio.
@@ -51,14 +51,14 @@ SGI no está dirigida a menores de 14 años y no tiene funciones sociales ni cue
 
 ## 4. LSSI y aviso legal
 
-La Ley 34/2002 (LSSI) exige información al prestador de servicios de la sociedad de la información. El [Aviso legal](LEGAL_NOTICE.md) v2.1 incluye titular, contacto, objeto, propiedad intelectual y licencia, enlaces de terceros, responsabilidad, privacidad, legislación aplicable y contacto, limitando los datos personales al nombre y correo por minimización y porque no hay actividad empresarial. Si la app se distribuyera como actividad profesional habría que añadir los datos del prestador.
+La Ley 34/2002 (LSSI) exige información al prestador de servicios de la sociedad de la información. El [Aviso legal](LEGAL_NOTICE.md) v2.2 incluye titular, contacto, objeto, propiedad intelectual y licencia, enlaces de terceros, responsabilidad, privacidad, legislación aplicable y contacto, limitando los datos personales al nombre y correo por minimización y porque no hay actividad empresarial. Si la app se distribuyera como actividad profesional habría que añadir los datos del prestador.
 
 No hay cookies propias, newsletters, formularios web ni comunicaciones comerciales.
 
 ## 5. Consumidores y distribución directa
 
-- La app es gratuita, sin compras, suscripciones ni publicidad. La distribución es una APK firmada publicada en GitHub Releases del propio repositorio.
-- Los [Términos de uso del binario oficial](EULA_BINARIOS.md) v2.1 preservan los derechos imperativos de consumidores y usuarios; la app no muestra ni registra una aceptación expresa adicional.
+- La app es gratuita, sin compras, suscripciones ni publicidad. La distribución es una APK firmada publicada en GitHub Releases del propio repositorio. En la revisión del 24-12-2026 se actualizaron los textos a la versión 2.2 para detallar el diagnóstico local y el soporte por correo, la distinción entre peticiones HTTPS de la app y enlaces externos, y la fijación del certificado oficial de firma Android; no cambian los fines, las bases jurídicas ni los proveedores. El mismo día se corrigieron hallazgos técnicos de la revisión de seguridad (validación real del tamaño descomprimido de XLSX, límites de descarga y redacción de consultas en diagnósticos) sin alterar el tratamiento descrito.
+- Los [Términos de uso del binario oficial](EULA_BINARIOS.md) v2.2 preservan los derechos imperativos de consumidores y usuarios; la app no muestra ni registra una aceptación expresa adicional.
 - Al distribuirse solo desde GitHub Releases no hay obligaciones propias de plataformas de aplicaciones.
 - El canal de actualización firmado y la verificación de la APK se describen en [AUTHENTICITY.md](AUTHENTICITY.md) y [SECURITY_MODEL.md](SECURITY_MODEL.md).
 
@@ -88,7 +88,7 @@ No hay cookies propias, newsletters, formularios web ni comunicaciones comercial
 ## 8. Plan de acción recomendado
 
 1. **Revocar la clave histórica de Google Custom Search** en Google Cloud y guardar evidencia.
-2. **Publicar la Política de privacidad v2.1** en la URL pública del repositorio y mantenerla enlazada en el README y en la app (ya incluida en **Ajustes → Acerca de → Legal**).
+2. **Publicar la Política de privacidad v2.2** en la URL pública del repositorio y mantenerla enlazada en el README y en la app (ya incluida en **Ajustes → Acerca de → Legal**).
 3. **Resolver los riesgos de proveedores** (Wikimedia, IMDb, OSM/Nominatim, TMDB) y documentar las decisiones.
 4. **Búsqueda formal de marca «SGI»** y decisión sobre registro o cambio de nombre.
 5. **Revisión recomendada por un abogado** de privacidad, consumo y propiedad intelectual antes de una difusión amplia.

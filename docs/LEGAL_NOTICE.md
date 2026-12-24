@@ -1,6 +1,6 @@
 # Aviso legal de SGI
 
-**Versión:** 2.1 · **Última actualización:** 23 de diciembre de 2026
+**Versión:** 2.2 · **Última actualización:** 24 de diciembre de 2026
 **Entrada en vigor:** desde la publicación de esta versión en el repositorio oficial de GitHub del proyecto.
 **Ubicación oficial:** https://github.com/Sergiio12/SGI/blob/main/docs/LEGAL_NOTICE.md
 
@@ -38,7 +38,7 @@ Los recordatorios, alarmas y notificaciones dependen del sistema operativo, la b
 
 ## 4. Privacidad
 
-El tratamiento de datos personales se explica en la [Política de privacidad](PRIVACY_POLICY.md) (y su [traducción al inglés](PRIVACY_POLICY_EN.md)). En resumen: SGI no tiene cuentas ni backend propio; los datos se guardan cifrados en el dispositivo y solo se contacta con terceros cuando el usuario usa una función que lo necesita o para comprobar el canal oficial firmado (archivos públicos sin contenido personal). La importación CSV/XLSX y la exportación legible de Gestión de datos se procesan localmente; el ZIP legible no está cifrado por diseño y solo se comparte si el usuario lo decide. El inventario técnico está en [PRIVACY_DATA_INVENTORY.md](PRIVACY_DATA_INVENTORY.md) y el modelo de seguridad en [SECURITY_MODEL.md](SECURITY_MODEL.md).
+El tratamiento de datos personales se explica en la [Política de privacidad](PRIVACY_POLICY.md) (y su [traducción al inglés](PRIVACY_POLICY_EN.md)). En resumen: SGI no tiene cuentas ni backend propio; los datos se guardan cifrados en el dispositivo y solo se contacta con terceros cuando el usuario usa una función que lo necesita o para comprobar el canal oficial firmado (archivos públicos sin contenido personal). La importación CSV/XLSX y la exportación legible de Gestión de datos se procesan localmente; el ZIP legible no está cifrado por diseño y solo se comparte si el usuario lo decide. Los diagnósticos son locales y acotados; solo se comparten si el usuario copia un informe o envía un correo de soporte desde su propia aplicación de correo, cuyo borrador incluye datos técnicos del build (sección 5.5 de la Política de privacidad). El inventario técnico está en [PRIVACY_DATA_INVENTORY.md](PRIVACY_DATA_INVENTORY.md) y el modelo de seguridad en [SECURITY_MODEL.md](SECURITY_MODEL.md).
 
 ## 5. Enlaces externos y servicios de terceros
 

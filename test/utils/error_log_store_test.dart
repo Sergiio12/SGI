@@ -141,48 +141,52 @@ void main() {
         expect(stored, isNot(contains(secret)));
       }
       expect(stored, contains('api_key=<redacted>'));
+      expect(stored, contains('query=<redacted>'));
       expect(stored, contains('Bearer <redacted>'));
     },
   );
 
-  test('an unexpected error keeps its reference and safety-net source', () async {
-    final store = ErrorLogStore.instance;
-    store.enqueue(
-      ErrorLogRecord(
-        timestamp: DateTime.now(),
-        level: LogLevel.error.name,
-        category: LogCategory.unhandled.name,
-        zone: LogZone.general.name,
-        message: 'Unexpected error E-0001 (zone, StateError)',
-        errorType: 'StateError',
-        errorMessage: 'bad state',
-        stackTrace:
-            '#0      BackupManager.restoreFromZip (package:second_brain/services/storage/backup/backup_manager.dart:320:22)\n'
-            '#1      main.<anonymous closure> (file:///C:/Users/example/app/main.dart:12:3)\n',
-        reference: 'E-0001',
-        source: 'zone',
-      ),
-    );
-    await store.flush();
+  test(
+    'an unexpected error keeps its reference and safety-net source',
+    () async {
+      final store = ErrorLogStore.instance;
+      store.enqueue(
+        ErrorLogRecord(
+          timestamp: DateTime.now(),
+          level: LogLevel.error.name,
+          category: LogCategory.unhandled.name,
+          zone: LogZone.general.name,
+          message: 'Unexpected error E-0001 (zone, StateError)',
+          errorType: 'StateError',
+          errorMessage: 'bad state',
+          stackTrace:
+              '#0      BackupManager.restoreFromZip (package:second_brain/services/storage/backup/backup_manager.dart:320:22)\n'
+              '#1      main.<anonymous closure> (file:///C:/Users/example/app/main.dart:12:3)\n',
+          reference: 'E-0001',
+          source: 'zone',
+        ),
+      );
+      await store.flush();
 
-    final record = (await store.readRecent()).single;
-    expect(record['reference'], 'E-0001');
-    expect(record['source'], 'zone');
-    expect(record['errorType'], 'StateError');
-    expect(record['id'], isNotEmpty);
-    expect(record['epochMs'], isA<int>());
+      final record = (await store.readRecent()).single;
+      expect(record['reference'], 'E-0001');
+      expect(record['source'], 'zone');
+      expect(record['errorType'], 'StateError');
+      expect(record['id'], isNotEmpty);
+      expect(record['epochMs'], isA<int>());
 
-    // The reported origin is the app frame, and local paths never survive.
-    final origin = record['origin'] as Map<String, dynamic>;
-    expect(origin['member'], 'BackupManager.restoreFromZip');
-    expect(
-      origin['file'],
-      'package:second_brain/services/storage/backup/backup_manager.dart',
-    );
-    expect(origin['line'], 320);
-    expect(record['stack'], contains('<local-path>'));
-    expect(record['stack'], isNot(contains('example')));
-  });
+      // The reported origin is the app frame, and local paths never survive.
+      final origin = record['origin'] as Map<String, dynamic>;
+      expect(origin['member'], 'BackupManager.restoreFromZip');
+      expect(
+        origin['file'],
+        'package:second_brain/services/storage/backup/backup_manager.dart',
+      );
+      expect(origin['line'], 320);
+      expect(record['stack'], contains('<local-path>'));
+      expect(record['stack'], isNot(contains('example')));
+    },
+  );
 
   test('redacts the whole home path when the user name has spaces', () {
     final windows = sanitizeLocalPaths(

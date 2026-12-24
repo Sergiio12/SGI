@@ -4,6 +4,26 @@ SGI uses **Semantic Versioning** and monotonic numeric build numbers. The releas
 
 See [Versioning and releases](docs/VERSIONADO.md) for the tag/build procedure.
 
+## 8.0.3 — 24 December 2026
+
+Security, legal and documentation update for version 8.0.3 (`pubspec.yaml` = `8.0.3+1798138926`), distributed as signed direct APKs through this repository's GitHub Releases. No data-model or storage-format migration is required over 8.0.2.
+
+### Security and privacy
+- **Pinned Android signing certificate:** `UpdatePolicyService.officialSignerSha256` requires the official release certificate (`fd0e402e…deed`) in the signed update manifest before any download; rotating the certificate requires shipping a new app build with the new fingerprint.
+- **Central HTTPS and bounded downloads:** `SgiHttp` rejects non-HTTPS URLs, caps error previews at 64 KiB and cancels oversized streams instead of draining them; the remote image cache also requires HTTPS and cancels excessive responses.
+- **Hardened XLSX import:** every ZIP entry is inflated into a capped sink and must match its declared size before decoding, rejecting forged headers (zip bombs) and symlinks while keeping the 64 MiB / 4,096-entry / 5,000-row limits.
+- **Cleaner diagnostics:** copied error reports also redact search terms, addresses and coordinates (`q`, `query`, `search`, `gsrsearch`, `text`, `address`, `latlng`).
+- **Supply chain and CI:** OSV dependency scanning covers both `pubspec.lock` and the npm lockfile of `scripts/checks` (198 packages); all GitHub Actions checkouts set `persist-credentials: false`.
+
+### Legal and documentation
+- **Legal texts v2.2 (24-12-2026):** Privacy Policy (ES/EN), Legal Notice and Official Binary Terms clarify local diagnostics and the debug-only log, support email and the technical draft details, HTTPS for app-initiated requests versus external links, and the pinned Android signing certificate; added explicit portable-backup data scope and Proton Mail support mailbox details.
+- **Reworked in-app legal viewer:** renders the repository Markdown sources with headings, paragraphs, lists, emphasis, inline code, tappable links and readable table cards instead of showing raw Markdown symbols. It loads the same `docs/` assets shipped in the repository and adds a direct **View in repository** action to the exact GitHub file; About subtitles now show v2.2.
+- **Documentation refresh:** functional guide (including security guidance for testers), security model, authenticity, privacy inventory, finance module, decisions, testing, licensing, versioning, provider terms, checklists and bilingual READMEs aligned with the code and v2.2 texts.
+
+### Fixed
+- Removed the residual ZIP-header trust issue in Finance XLSX import and the stale v2.1 legal labels/subtitles in Settings → About → Legal.
+- Added regression tests for forged XLSX headers, non-HTTPS URL rejection, pinned update certificate, diagnostics redaction and the legal Markdown viewer (1,676 tests green).
+
 ## 8.0.2 — 23 December 2026
 
 Changes prepared after the 8.0.0 tag for version 8.0.2 (`pubspec.yaml` = `8.0.2+1798059812`), distributed as signed direct APKs through this repository's GitHub Releases. This build replaces the short-lived 8.0.1 release (tag withdrawn) and includes its changes:

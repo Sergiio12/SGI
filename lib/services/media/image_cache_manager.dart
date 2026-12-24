@@ -103,16 +103,26 @@ class BoundedHttpFileService extends fcm.FileService {
     String url, {
     Map<String, String>? headers,
   }) async {
-    final request = http.Request('GET', Uri.parse(url));
+    final uri = Uri.tryParse(url);
+    if (uri == null ||
+        uri.scheme.toLowerCase() != 'https' ||
+        uri.host.isEmpty) {
+      throw ArgumentError.value(url, 'url', 'Image URLs must use HTTPS.');
+    }
+    final request = http.Request('GET', uri);
     if (headers != null) request.headers.addAll(headers);
     final response = await _client.send(request).timeout(timeout);
     final declared = response.contentLength;
     if (declared != null && declared > maxBytes) {
-      await response.stream.drain<void>();
+      final subscription = response.stream.listen(
+        (_) {},
+        onError: (Object _) {},
+      );
+      await subscription.cancel();
       throw fcm.HttpExceptionWithStatus(
         response.statusCode,
         'Image response exceeds the $maxBytes-byte limit.',
-        uri: response.request?.url,
+        uri: uri,
       );
     }
     return _BoundedResponse(fcm.HttpGetResponse(response), maxBytes, timeout);

@@ -3126,22 +3126,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyPolicy => 'Privacy policy';
 
   @override
-  String get privacyPolicySubtitle => 'Version 2.1 · 23 December 2026';
+  String get privacyPolicySubtitle => 'Version 2.2 · 24 December 2026';
 
   @override
   String get legalNotice => 'Legal notice';
 
   @override
-  String get legalNoticeSubtitle => 'Version 2.1 · 23 December 2026';
+  String get legalNoticeSubtitle => 'Version 2.2 · 24 December 2026';
 
   @override
   String get termsOfUse => 'Terms of use';
 
   @override
-  String get termsOfUseSubtitle => 'Official binary terms · Version 2.1';
+  String get termsOfUseSubtitle => 'Official binary terms · Version 2.2';
 
   @override
   String get legalDocumentLoadFailed => 'The document could not be loaded.';
+
+  @override
+  String get legalSourceNote =>
+      'Document bundled in the app from the official repository.';
+
+  @override
+  String get legalViewInRepository => 'View in repository';
 
   @override
   String get acknowledgementsSection => 'ACKNOWLEDGEMENTS';

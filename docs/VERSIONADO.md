@@ -10,13 +10,13 @@ La versión vive en `pubspec.yaml` y sigue el formato de Flutter:
 MAJOR.MINOR.PATCH[-PRERELEASE]+BUILD_NUMBER
 ```
 
-Versión declarada en este corte: `8.0.2+1798059812`.
+Versión declarada en este corte: `8.0.3+1798138926`.
 
 - `BUILD_NUMBER` es numérico para Android/iOS, aumenta en cada bump de `scripts/bump_version.py` y debe ser único para cada artefacto publicado.
 - El `versionCode` debe ser inferior a `2.100.000.000`; tanto el bumper como el validador de tags bloquean valores fuera de ese límite, y el validador también exige que el build supere releases anteriores.
-- La versión de marketing estable usa tres componentes numéricos (`MAJOR.MINOR.PATCH`, por ejemplo `8.0.2`); el validador de tags rechaza prereleases como `-beta`.
+- La versión de marketing estable usa tres componentes numéricos (`MAJOR.MINOR.PATCH`, por ejemplo `8.0.3`); el validador de tags rechaza prereleases como `-beta`.
 
-Con el estado actual, `python scripts/bump_version.py patch` convertiría `8.0.2+1798059812` en `8.0.3+<timestamp actual>`: aumenta el PATCH y el build number.
+Con el estado actual, `python scripts/bump_version.py patch` convertiría `8.0.3+1798138926` en `8.0.4+<timestamp actual>`: aumenta el PATCH y el build number.
 
 ## Script y creación de releases
 
@@ -120,7 +120,7 @@ Android/iOS se construyen con `--obfuscate` y `--split-debug-info`. Los símbolo
 
 ## EULA y distribución legal
 
-`LICENSE` regula el código fuente y permite distribuir copias (también modificadas) para fines no comerciales conservando la licencia y los avisos. Los [términos del binario](EULA_BINARIOS.md) (v2.1) cubren la app distribuida y preservan los derechos imperativos de consumo; la [política de privacidad](PRIVACY_POLICY.md) (v2.1) describe el tratamiento. Antes de una difusión amplia, revisa ambos textos con un abogado y decide si la app necesita una pantalla de aceptación/registro de términos.
+`LICENSE` regula el código fuente y permite distribuir copias (también modificadas) para fines no comerciales conservando la licencia y los avisos. Los [términos del binario](EULA_BINARIOS.md) (v2.2) cubren la app distribuida y preservan los derechos imperativos de consumo; la [política de privacidad](PRIVACY_POLICY.md) (v2.2) describe el tratamiento. Antes de una difusión amplia, revisa ambos textos con un abogado y decide si la app necesita una pantalla de aceptación/registro de términos.
 
 ## Procedencia del release en CI
 

@@ -115,11 +115,12 @@ credential, but that credential still requires revocation in Google Cloud
 `SGIENC03` format uses a 96-bit per-write prefix and authenticated backup
 inventories; see [`docs/SGIENC03_DESIGN.md`](docs/SGIENC03_DESIGN.md). Other
 tracked limitations: no real-device `integration_test` suite runs in CI,
-legacy Gist fallback remains for an
-explicitly empty channel URL, Finance XLSX import limits compressed size, rows,
-entries and declared expanded ZIP size through a preflight that trusts ZIP
-headers (residual local DoS risk documented in `docs/SECURITY_MODEL.md`), legacy v1/v2 ciphertext and plaintext v1 restore
-journals remain accepted for compatibility, and the signed official channel is
-checked automatically on launch/resume as documented in the privacy inventory.
-Reporting something already tracked there is still welcome — the tracker may
-be stale.
+legacy Gist fallback remains for an explicitly empty channel URL, legacy v1/v2
+ciphertext and plaintext v1 restore journals remain accepted for compatibility,
+and the signed official channel is checked automatically on launch/resume as
+documented in the privacy inventory. Finance XLSX import verifies real
+decompressed sizes with a capped sink instead of trusting ZIP headers, the
+update manifest requires the pinned official Android signing certificate, and
+copied error diagnostics redact credentials, paths, search terms and
+coordinates. Reporting something already tracked there is still welcome — the
+tracker may be stale.

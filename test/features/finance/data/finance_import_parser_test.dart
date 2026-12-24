@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Sergio Asensio Rodriguez
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,44 +15,68 @@ Matcher throwsImportError(FinanceImportError code) => throwsA(
   isA<FinanceImportException>().having((error) => error.code, 'code', code),
 );
 
+int _u32(List<int> bytes, int offset) =>
+    bytes[offset] |
+    (bytes[offset + 1] << 8) |
+    (bytes[offset + 2] << 16) |
+    (bytes[offset + 3] << 24);
+
+/// Rewrites the first central-directory entry's declared uncompressed size
+/// while leaving its compressed data unchanged (a forged ZIP header).
+List<int> _withCentralUncompressedSize(List<int> zip, int newSize) {
+  final out = List<int>.from(zip);
+  var eocd = -1;
+  for (var i = out.length - 22; i >= 0; i--) {
+    if (_u32(out, i) == 0x06054b50) {
+      eocd = i;
+      break;
+    }
+  }
+  expect(eocd, greaterThanOrEqualTo(0));
+  final cursor = _u32(out, eocd + 16);
+  expect(_u32(out, cursor), 0x02014b50);
+  out[cursor + 24] = newSize & 0xff;
+  out[cursor + 25] = (newSize >> 8) & 0xff;
+  out[cursor + 26] = (newSize >> 16) & 0xff;
+  out[cursor + 27] = (newSize >> 24) & 0xff;
+  return out;
+}
+
 void main() {
-  test(
-    'parses semicolon CSV with BOM, quotes, decimal commas and skips invalid rows',
-    () {
-      final csv =
-          '\uFEFFFecha;Tipo;Categoría;Descripción;Importe;Notas\r\n'
-          '2026-10-01 08:30;Ingresos;Salario;Nómina;2.500,50;Pago mensual\r\n'
-          '02/10/2026;Gastos;Comida;"Supermercado; semanal";-45,25;"Compra ""grande"""\r\n'
-          ';Gastos;Comida;Sin fecha;10,00;\r\n'
-          '31/02/2026;Gastos;Comida;Fecha imposible;5,00;\r\n'
-          ';;;;;;\r\n';
+  test('parses semicolon CSV with BOM, quotes, decimal commas and skips invalid rows', () {
+    final csv =
+        '\uFEFFFecha;Tipo;Categoría;Descripción;Importe;Notas\r\n'
+        '2026-10-01 08:30;Ingresos;Salario;Nómina;2.500,50;Pago mensual\r\n'
+        '02/10/2026;Gastos;Comida;"Supermercado; semanal";-45,25;"Compra ""grande"""\r\n'
+        ';Gastos;Comida;Sin fecha;10,00;\r\n'
+        '31/02/2026;Gastos;Comida;Fecha imposible;5,00;\r\n'
+        ';;;;;;\r\n';
 
-      final preview = FinanceImportParser.parse(
-        fileName: 'movimientos.csv',
-        bytes: utf8.encode(csv),
-      );
+    final preview = FinanceImportParser.parse(
+      fileName: 'movimientos.csv',
+      bytes: utf8.encode(csv),
+    );
 
-      expect(preview.rows, hasLength(2));
-      expect(preview.skippedRows, 2);
-      expect(preview.totalRows, 4);
+    expect(preview.rows, hasLength(2));
+    expect(preview.skippedRows, 2);
+    expect(preview.totalRows, 4);
 
-      final income = preview.rows[0];
-      expect(income.type, TransactionType.income);
-      expect(income.date, DateTime(2026, 10, 1, 8, 30));
-      expect(income.category, 'Salario');
-      expect(income.description, 'Nómina');
-      expect(income.amount, 2500.50);
-      expect(income.notes, 'Pago mensual');
+    final income = preview.rows[0];
+    expect(income.type, TransactionType.income);
+    expect(income.date, DateTime(2026, 10, 1, 8, 30));
+    expect(income.category, 'Salario');
+    expect(income.description, 'Nómina');
+    expect(income.amount, 2500.50);
+    expect(income.notes, 'Pago mensual');
 
-      final expense = preview.rows[1];
-      expect(expense.type, TransactionType.expense);
-      expect(expense.date, DateTime(2026, 10, 2));
-      expect(expense.category, 'Comida');
-      expect(expense.description, 'Supermercado; semanal');
-      expect(expense.amount, 45.25);
-      expect(expense.notes, 'Compra "grande"');
-    },
-  );
+    final expense = preview.rows[1];
+    expect(expense.type, TransactionType.expense);
+    expect(expense.date, DateTime(2026, 10, 2));
+    expect(expense.category, 'Comida');
+    expect(expense.description, 'Supermercado; semanal');
+    expect(expense.amount, 45.25);
+    expect(expense.notes, 'Compra "grande"');
+  });
 
   test(
     'round-trips the SGI XLSX export and ignores its totals footer',
@@ -179,6 +204,26 @@ void main() {
     );
   });
 
+  test('rejects an XLSX whose ZIP header lies about its expanded size', () {
+    final content = List<int>.filled(4096, 65);
+    final archive = Archive()
+      ..addFile(
+        ArchiveFile.noCompress(
+          'xl/worksheets/sheet1.xml',
+          content.length,
+          Uint8List.fromList(content),
+        ),
+      );
+    final forged = _withCentralUncompressedSize(
+      ZipEncoder().encode(archive)!,
+      1,
+    );
+    expect(
+      () => FinanceImportParser.parse(fileName: 'forged.xlsx', bytes: forged),
+      throwsImportError(FinanceImportError.fileTooLarge),
+    );
+  });
+
   test('falls back to Latin-1 for legacy CSV exports', () {
     final preview = FinanceImportParser.parse(
       fileName: 'legacy.csv',
@@ -193,40 +238,37 @@ void main() {
     expect(preview.rows.single.amount, 3.5);
   });
 
-  test(
-    'rejects unsupported, malformed and oversized inputs with typed errors',
-    () {
-      expect(
-        () => FinanceImportParser.parse(
-          fileName: 'notas.txt',
-          bytes: utf8.encode('hola'),
+  test('rejects unsupported, malformed and oversized inputs with typed errors', () {
+    expect(
+      () => FinanceImportParser.parse(
+        fileName: 'notas.txt',
+        bytes: utf8.encode('hola'),
+      ),
+      throwsImportError(FinanceImportError.unsupportedFile),
+    );
+    expect(
+      () => FinanceImportParser.parse(
+        fileName: 'roto.csv',
+        bytes: utf8.encode('Fecha,Tipo\n2026-01-01,Gastos\n'),
+      ),
+      throwsImportError(FinanceImportError.invalidFormat),
+    );
+    expect(
+      () => FinanceImportParser.parse(
+        fileName: 'muchas.csv',
+        bytes: utf8.encode(
+          'Fecha,Tipo,Importe\n'
+          '${List.generate(FinanceImportParser.maxRows + 1, (i) => '2026-01-01,Gastos,1.00').join('\n')}',
         ),
-        throwsImportError(FinanceImportError.unsupportedFile),
-      );
-      expect(
-        () => FinanceImportParser.parse(
-          fileName: 'roto.csv',
-          bytes: utf8.encode('Fecha,Tipo\n2026-01-01,Gastos\n'),
-        ),
-        throwsImportError(FinanceImportError.invalidFormat),
-      );
-      expect(
-        () => FinanceImportParser.parse(
-          fileName: 'muchas.csv',
-          bytes: utf8.encode(
-            'Fecha,Tipo,Importe\n'
-            '${List.generate(FinanceImportParser.maxRows + 1, (i) => '2026-01-01,Gastos,1.00').join('\n')}',
-          ),
-        ),
-        throwsImportError(FinanceImportError.tooManyRows),
-      );
-      expect(
-        () => FinanceImportParser.parse(
-          fileName: 'grande.csv',
-          bytes: List<int>.filled(FinanceImportParser.maxFileBytes + 1, 0),
-        ),
-        throwsImportError(FinanceImportError.fileTooLarge),
-      );
-    },
-  );
+      ),
+      throwsImportError(FinanceImportError.tooManyRows),
+    );
+    expect(
+      () => FinanceImportParser.parse(
+        fileName: 'grande.csv',
+        bytes: List<int>.filled(FinanceImportParser.maxFileBytes + 1, 0),
+      ),
+      throwsImportError(FinanceImportError.fileTooLarge),
+    );
+  });
 }

@@ -5914,7 +5914,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyPolicySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Version 2.1 · 23 December 2026'**
+  /// **'Version 2.2 · 24 December 2026'**
   String get privacyPolicySubtitle;
 
   /// No description provided for @legalNotice.
@@ -5926,7 +5926,7 @@ abstract class AppLocalizations {
   /// No description provided for @legalNoticeSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Version 2.1 · 23 December 2026'**
+  /// **'Version 2.2 · 24 December 2026'**
   String get legalNoticeSubtitle;
 
   /// No description provided for @termsOfUse.
@@ -5938,7 +5938,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsOfUseSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Official binary terms · Version 2.1'**
+  /// **'Official binary terms · Version 2.2'**
   String get termsOfUseSubtitle;
 
   /// No description provided for @legalDocumentLoadFailed.
@@ -5946,6 +5946,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The document could not be loaded.'**
   String get legalDocumentLoadFailed;
+
+  /// No description provided for @legalSourceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Document bundled in the app from the official repository.'**
+  String get legalSourceNote;
+
+  /// No description provided for @legalViewInRepository.
+  ///
+  /// In en, this message translates to:
+  /// **'View in repository'**
+  String get legalViewInRepository;
 
   /// No description provided for @acknowledgementsSection.
   ///

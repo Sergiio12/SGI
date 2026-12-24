@@ -21,6 +21,19 @@ abstract final class SgiHttp {
   static const String userAgent = 'SGI';
   static const Duration defaultTimeout = Duration(seconds: 12);
   static const int defaultMaxJsonBytes = 2 * 1024 * 1024;
+  static const int _maxErrorPreviewBytes = 64 * 1024;
+
+  /// Every SGI-owned request must use TLS. Callers build HTTPS URIs, and this
+  /// central guard keeps a future call site from silently downgrading to HTTP.
+  static void _requireHttps(Uri uri) {
+    if (uri.scheme.toLowerCase() != 'https' || uri.host.isEmpty) {
+      throw ArgumentError.value(
+        uri.toString(),
+        'uri',
+        'SGI network requests must use an https:// URL.',
+      );
+    }
+  }
 
   static final http.Client _client = _TimeoutClient(
     http.Client(),
@@ -42,6 +55,7 @@ abstract final class SgiHttp {
     bool Function(int status)? isRetryable,
     http.Client? client,
   }) {
+    _requireHttps(uri);
     return _requestJson(
       () => http.Request('GET', uri)
         ..headers.addAll({
@@ -67,6 +81,7 @@ abstract final class SgiHttp {
     bool Function(int status)? isRetryable,
     http.Client? client,
   }) {
+    _requireHttps(uri);
     return _requestJson(
       () => http.Request('POST', uri)
         ..headers.addAll({
@@ -124,7 +139,10 @@ abstract final class SgiHttp {
                   response.statusCode == 429 ||
                   response.statusCode >= 500));
       if (!retry) {
-        final bytes = await _drainBounded(response.stream, maxBytes);
+        final bytes = await _drainBounded(
+          response.stream,
+          _maxErrorPreviewBytes,
+        );
         throw SgiHttpException(
           statusCode: response.statusCode,
           uri: request.url,
@@ -168,17 +186,18 @@ abstract final class SgiHttp {
     Duration idleTimeout = const Duration(seconds: 30),
     http.Client? client,
   }) async {
+    _requireHttps(uri);
     final active = client ?? _active;
     final request = http.Request('GET', uri)
       ..headers.addAll({'User-Agent': userAgent});
     final response = await active.send(request).timeout(timeout);
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      await _drainBounded(response.stream, maxBytes);
+      await _discardBounded(response.stream).timeout(timeout);
       throw SgiHttpException(statusCode: response.statusCode, uri: uri);
     }
     final declared = response.contentLength;
     if (declared != null && declared > maxBytes) {
-      await response.stream.drain<void>();
+      await _cancelStream(response.stream);
       throw SgiBodyTooLargeException(declared, maxBytes);
     }
     final sink = file.openWrite();

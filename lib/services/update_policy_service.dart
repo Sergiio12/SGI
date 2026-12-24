@@ -113,6 +113,15 @@ abstract final class UpdatePolicyService {
   static const String gistDescription = 'SGI update manifest';
   static const String gistFileName = 'update-manifest.json';
   static const String expectedPackageName = 'es.sgi.system';
+
+  /// SHA-256 of the official SGI Android release signing certificate.
+  ///
+  /// Pinning it in the app means a compromised channel-signing key still
+  /// cannot make SGI offer an APK signed by another key; Android would reject
+  /// that APK as an update, but pinning fails earlier and visibly. Rotating the
+  /// release certificate requires shipping a new app build with this value.
+  static const String officialSignerSha256 =
+      'fd0e402e72acae31a1e7683a327107888865aee84b6c1670afd073e67f35deed';
   static const Duration checkInterval = Duration(hours: 6);
 
   /// Maximum time a user may postpone installing a pending update before the
@@ -272,6 +281,11 @@ abstract final class UpdatePolicyService {
     if (!_sha256Pattern.hasMatch(signerSha256)) {
       throw const UpdatePolicyException(
         'signerSha256 debe tener 64 hex en minúscula.',
+      );
+    }
+    if (signerSha256 != officialSignerSha256) {
+      throw const UpdatePolicyException(
+        'signerSha256 no coincide con el certificado oficial de SGI.',
       );
     }
     final revokedRaw = decoded['revokedVersionCodes'];

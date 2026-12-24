@@ -606,6 +606,33 @@
           "category": "improvements"
         }
       ]
+    },
+    {
+      "version": "8.0.3",
+      "build": 1798138926,
+      "date": "2026-12-24",
+      "notes": [
+        {
+          "title": "Seguridad reforzada en red y actualizaciones",
+          "details": "Las peticiones de red propias exigen HTTPS, cancelan respuestas sobredimensionadas y acotan los cuerpos de error. El manifiesto de actualización exige el certificado oficial de firma Android fijado en la app y las descargas verifican tamaño, SHA-256, paquete, versión y certificado antes de abrir el instalador.",
+          "category": "security"
+        },
+        {
+          "title": "Importación XLSX protegida frente a cabeceras falsificadas",
+          "details": "Cada entrada del ZIP se descomprime en un destino acotado a su tamaño declarado y se exige que el tamaño real coincida antes de decodificar la hoja, además de rechazar symlinks y limitar el total expandido real.",
+          "category": "security"
+        },
+        {
+          "title": "Textos legales v2.2 y visor legal renovado",
+          "details": "Política de privacidad (ES/EN), Aviso legal y Términos del binario oficial v2.2: más detalle sobre diagnóstico local, soporte por correo, HTTPS, enlaces externos y certificado fijado. El visor legal presenta Markdown formateado (títulos, listas, negritas, enlaces y tablas legibles), carga los mismos archivos docs/ del repositorio y ofrece un enlace directo a cada documento en GitHub.",
+          "category": "improvements"
+        },
+        {
+          "title": "Privacidad y diagnósticos más limpios",
+          "details": "Los diagnósticos copiados redactan también términos de búsqueda, direcciones y coordenadas además de rutas y credenciales. El chequeo de dependencias cubre Pub y npm, y los checkouts de CI no persisten credenciales.",
+          "category": "security"
+        }
+      ]
     }
   ]
 }

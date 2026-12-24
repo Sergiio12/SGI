@@ -1,6 +1,6 @@
 # SGI Privacy Policy
 
-**Version:** 2.1 · **Last updated:** 23 December 2026
+**Version:** 2.2 · **Last updated:** 24 December 2026
 **Effective date:** from publication of this version in the project's official GitHub repository. The applicable version is the one bundled with the version of SGI installed on your device.
 **Authentic language:** Spanish. This English text is a courtesy translation; in case of discrepancy, the [Spanish version](PRIVACY_POLICY.md) prevails.
 **Official location:** https://github.com/Sergiio12/SGI/blob/main/docs/PRIVACY_POLICY_EN.md
@@ -23,6 +23,7 @@ SGI is an **offline-first** personal organisation app. Tasks, projects, goals, n
 - You can use the app offline for almost everything. External features are optional.
 - CSV/XLSX transaction import, readable ZIP export and the portable backup reminder are processed on your device: the imported file is not uploaded to any server and the ZIP only leaves your device if you share or save it.
 - **Personal data is never sold or shared with third parties for advertising purposes.**
+- **The app embeds no analytics, advertising, attribution or tracking SDK.** The third-party dependencies are functional UI, storage, network, cryptography, map and document libraries; their licences are listed in `NOTICE` and in the in-app licence viewer.
 
 ## 3. What data is stored and where
 
@@ -34,11 +35,12 @@ SGI is an **offline-first** personal organisation app. Tasks, projects, goals, n
 | Global index and daily planning | Speed up loading and store your daily plan | `brain/metadata/`, encrypted |
 | Attachments you choose (notes, diary, parking) | Link files or photos to your records | `brain/attachments/`, encrypted |
 | Internal backups | Recovery on the same device | `brain/backups/`, encrypted and limited (up to 7, 256 MiB budget; one daily attempt on launch, backgrounding or day change) |
+| Portable backup (ZIP) | Migration or recovery on another device | Created by you on demand; it contains documents, attachments, settings (including optional API keys), index and trash encrypted with AES-256-GCM, with the key wrapped by PBKDF2/AES-GCM using your passphrase. It only leaves the device if you share or save it; ZIP names and sizes are visible |
 | Date of the last portable backup and reminder preference | Warn about backup age and schedule a local reminder | `brain/metadata/settings.json`, encrypted; the reminder is scheduled by the operating system without network access |
 | CSV/XLSX file imported into Finance | Load transactions | Read into memory during import; not copied into the store or sent anywhere; the system file picker may keep its own temporary copy |
 | Readable exports you request (PDF, Markdown, JSON, XLSX or readable ZIP) | Share or save data | System temporary storage and the destination you choose; **unencrypted by design**; SGI deletes its temporary copy on a best-effort basis |
 | Remote covers and photos | Show catalogues and destinations | URL stored in the encrypted document; the image is downloaded from its provider and cached outside the encrypted store |
-| Local diagnostics | App failures | Bounded in-memory buffers; never sent automatically |
+| Local diagnostics | App failures and support | Bounded in-memory buffers (up to 2,000 entries and 500 errors); never sent automatically. Debug builds or builds with `SGI_INTERNAL_DIAGNOSTICS` may write a local, rotated readable log (2 MiB + 3 rotations), never in distributed releases. Persisted error texts redact local paths, URL credentials and search terms. Only what you copy or send from your email app leaves the device |
 
 Store files live in the `brain/` directory inside the app's private sandbox. The file system can see file names and approximate ciphertext sizes. At-rest encryption does not protect against malware or access while the device is unlocked, screenshots, or data you share with another app.
 
@@ -51,7 +53,7 @@ All permissions are optional and requested in context:
 - **Notifications:** task and event reminders, daily summary, official notices and the portable backup reminder. Content may appear on the lock screen depending on your system and channel settings.
 - **Files and sharing:** system pickers are used to import CSV/XLSX, select portable backups and share exports. SGI does not upload those files to the developer's servers; if you share a readable export, the file is unencrypted and is received by the app or service you choose.
 - **Exact alarms (Android):** to deliver reminders on time. If not granted, Android uses inexact alarms.
-- **Installing updates (Android):** if you download an update from the signed official channel or from GitHub Releases, Android may ask you to allow installing unknown apps for SGI. The app only opens the installer after verifying the APK's size, SHA-256, package, version and certificate. It never installs silently.
+- **Installing updates (Android):** if you download an update from the signed official channel or from GitHub Releases, Android may ask you to allow installing unknown apps for SGI. The app only opens the installer after verifying the APK's size, SHA-256, package, version and certificate, and requiring the declared certificate to match SGI's official release certificate pinned in the app. It never installs silently.
 - **Location (while in use only):** save a parking location or search for nearby places.
 - **Camera and photos:** attach an image to a record through the system picker or camera.
 - **Biometrics:** unlock the app. Verification is performed by the operating system; SGI never receives or stores the biometric template.
@@ -110,7 +112,11 @@ If you configure your own HTTPS channel, channel requests go to the host you cho
 
 ### 5.4. External links
 
-The app may open links to third-party websites (GitHub, maps, game catalogues, support email providers or the PolyForm licence text). You open those links yourself through the operating system and they are governed by each site's terms and policies; SGI does not send them additional data.
+The app may open links to third-party websites (GitHub, maps, game catalogues, support email providers or the PolyForm licence text). You open those links yourself through the operating system and they are governed by each site's terms and policies; SGI does not send them additional data. SGI's external launcher only allows the `http`, `https` and `mailto` schemes; network requests made by the app itself always use HTTPS. The browser or app you choose may apply its own protections when opening an `http` link.
+
+### 5.5. Support, email and shared diagnostics
+
+The app's support actions (**Contact the developer** and the error report) only open a draft in your email app; SGI does not send anything by itself. If you choose to send it, the draft may include the public technical details shown in **Settings → About** (version, build number, package, platform and OS version, provenance commit and fingerprint) and, in the error report, the error description and sanitized stack trace kept in memory by the app. Your email provider transmits and stores the message until it reaches the support recipient, whose mailbox is hosted by Proton Mail (Proton AG, Switzerland; https://proton.me/legal/privacy); the developer uses it only to answer your query and keeps it for at most 12 months since the last contact, unless a legal obligation or ongoing claim requires otherwise (section 7). Do not include personal records, passwords, API keys or backups in the email unless they are necessary for the issue.
 
 ## 6. Legal bases
 
@@ -132,7 +138,7 @@ No special categories of data (health, finances) are processed on the developer'
 - **Exports and portable backups:** stored wherever you decide to share or save them. Readable exports are unencrypted by design; SGI deletes its temporary copy on a best-effort basis (and cleans abandoned remnants on launch), not as secure erasure.
 - **Channel cache and metadata:** kept encrypted in settings until replaced by a newer version or your data is erased.
 - **Support email:** for as long as needed to answer the query and, at most, **12 months** since the last contact, unless a legal obligation or ongoing claim requires otherwise.
-- **Security logs:** there is no central server keeping app logs. Local diagnostics stay in bounded memory.
+- **Security logs:** there is no central server keeping app logs. Local diagnostics stay in bounded memory; only debug builds or builds with the internal diagnostics define write a local rotated log, which is never published. A support email you send is kept for at most 12 months since the last contact, unless a legal obligation or ongoing claim requires otherwise.
 
 ## 8. Your rights
 
@@ -152,7 +158,7 @@ I will answer your request within one month, extendable as permitted by the GDPR
 - Optional PIN and biometrics to lock the interface; the PIN does not derive the encryption key.
 - Encrypted internal backups and a portable backup protected by a passphrase you choose (PBKDF2-HMAC-SHA256 with 600,000 iterations for new exports and AES-GCM; the passphrase cannot be recovered).
 - Readable ZIP export under explicit confirmation warning that the file is unencrypted; CSV/XLSX import processed locally with size limits and saved atomically with rollback.
-- All external connections use **HTTPS**; notifications and reminders are local.
+- All network requests started by the app itself use **HTTPS** with time and size limits; external links you choose to open in the browser may use `http` or `https` depending on the destination. Notifications and reminders are local. Android updates require HTTPS and a signed manifest, and compare the APK signing certificate with the official certificate pinned in the binary.
 - There is no first-party server that could suffer a central breach. If a vulnerability affecting users is found, a security notice and an update will be published; if it involved personal data under the controller's control, notification to the supervisory authority and affected people will be considered in accordance with the GDPR.
 
 No system is infallible: at-rest encryption does not protect against malware on an unlocked device, screenshots, or data you share with another app. Reminders and notifications depend on the operating system, battery and device settings, so they must not be used for critical or emergency matters.
@@ -168,6 +174,8 @@ SGI is a personal organisation tool. **It does not replace medical, financial, l
 ## 12. Changes to this policy
 
 This policy may be updated if the app, its providers or applicable law change. The version and last-updated date appear at the top. Material changes will be announced in the repository, in the release notes and in the app before publishing the version that introduces them. The applicable version is the one bundled with the version of SGI you have installed.
+
+**Version 2.2 changes (24-12-2026):** detailed clarifications on local diagnostics and the debug log, email support and technical data in the draft, redaction of paths/credentials/search terms, HTTPS for the app's own requests versus external links, and pinning of the official Android signing certificate. Purposes, legal bases, providers and the absence of automatic transmission of personal records are unchanged.
 
 ## 13. Contact
 

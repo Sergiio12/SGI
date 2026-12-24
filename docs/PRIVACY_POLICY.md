@@ -1,6 +1,6 @@
 # Política de privacidad de SGI
 
-**Versión:** 2.1 · **Última actualización:** 23 de diciembre de 2026
+**Versión:** 2.2 · **Última actualización:** 24 de diciembre de 2026
 **Entrada en vigor:** desde la publicación de esta versión en el repositorio oficial de GitHub del proyecto. La versión aplicable es la incluida en la versión de SGI instalada en tu dispositivo.
 **Idioma auténtico:** español. La [versión en inglés](PRIVACY_POLICY_EN.md) es una traducción de cortesía; en caso de discrepancia, prevalece este texto.
 **Ubicación oficial:** https://github.com/Sergiio12/SGI/blob/main/docs/PRIVACY_POLICY.md
@@ -23,6 +23,7 @@ SGI es una aplicación de organización personal **offline-first**. Tareas, proy
 - Puedes usar la app sin conexión para casi todo. Las funciones externas son opcionales.
 - La importación de movimientos CSV/XLSX, la exportación legible ZIP y el recordatorio de copia portable se procesan en tu dispositivo: el archivo elegido para importar no se sube a ningún servidor y el ZIP solo sale si tú lo compartes o guardas.
 - **No se venden datos personales ni se ceden a terceros con fines publicitarios.**
+- **La app no incorpora SDK de analítica, publicidad, atribución ni rastreo.** Las dependencias de terceros incluidas son librerías funcionales de interfaz, almacenamiento, red, cifrado, mapas y documentos; sus licencias están en `NOTICE` y en el visor de licencias de la app.
 
 ## 3. Qué datos se guardan y dónde
 
@@ -34,11 +35,12 @@ SGI es una aplicación de organización personal **offline-first**. Tareas, proy
 | Índice global y planificación diaria | Acelerar la carga y guardar tu plan del día | `brain/metadata/`, cifrado |
 | Adjuntos que elijas (notas, diario, aparcamiento) | Asociarlos a tus registros | `brain/attachments/`, cifrado |
 | Copias de seguridad internas | Recuperación en el mismo dispositivo | `brain/backups/`, cifradas y limitadas (hasta 7, presupuesto 256 MiB; intento diario al arrancar, pasar a segundo plano o cambiar de día) |
+| Copia portable (ZIP) | Migración o recuperación en otro dispositivo | La creas tú bajo demanda; contiene documentos, adjuntos, ajustes (incluidas claves de API opcionales), índice y papelera cifrados con AES-256-GCM y la clave envuelta con PBKDF2/AES-GCM usando tu frase de paso. Solo sale del dispositivo si tú la compartes o guardas; nombres y tamaños del ZIP son visibles |
 | Fecha de la última copia portable y preferencia de recordatorio | Avisar de la antigüedad de la copia y programar un recordatorio local | `brain/metadata/settings.json`, cifrado; el recordatorio se programa en el sistema operativo sin red |
 | Archivo CSV/XLSX importado en Finanzas | Cargar movimientos | Se lee en memoria durante la importación; no se copia al almacén ni se envía; el selector del sistema puede gestionar su propia copia temporal de servicio |
 | Exportaciones legibles que tú pidas (PDF, Markdown, JSON, XLSX o ZIP legible) | Compartir o guardar datos | Temporal del sistema y destino que elijas; **sin cifrar por diseño**; SGI borra su temporal best-effort |
 | Portadas y fotos remotas | Mostrar catálogos y destinos | URL guardada en el documento cifrado; la imagen se descarga desde su proveedor y se cachea fuera del almacén cifrado |
-| Diagnóstico local | Fallos de la app | Buffers acotados en memoria; no se envían automáticamente |
+| Diagnóstico local | Fallos de la app y soporte | Buffers acotados en memoria (hasta 2.000 entradas y 500 errores); no se envían automáticamente. Los builds de depuración o con `SGI_INTERNAL_DIAGNOSTICS` pueden escribir un log legible local y rotado (2 MiB + 3 rotaciones), nunca en las releases distribuidas. Los textos de error persistidos redactan rutas locales, credenciales de URL y términos de búsqueda. Solo sale lo que tú copies o envíes desde tu app de correo |
 
 Los archivos del almacén viven en el directorio `brain/` dentro del espacio privado de la app. El sistema de archivos puede ver nombres y tamaños aproximados del contenido cifrado. El cifrado en reposo no protege frente a malware o accesos con el dispositivo desbloqueado, capturas de pantalla ni datos que compartas con otra app.
 
@@ -51,7 +53,7 @@ Todos son opcionales y se piden en contexto:
 - **Notificaciones:** recordatorios de tareas, eventos, resumen diario, avisos oficiales y recordatorio de copia portable. El contenido puede aparecer en la pantalla de bloqueo según tu sistema y los canales configurados.
 - **Archivos y compartición:** los selectores del sistema se usan para importar CSV/XLSX, elegir copias portables y compartir exportaciones. SGI no sube esos archivos a servidores del desarrollador; si compartes una exportación legible, el archivo no está cifrado y lo recibe la app o servicio que elijas.
 - **Alarmas exactas (Android):** para que los recordatorios lleguen a la hora. Si no se concede, Android usa alarmas inexactas.
-- **Instalación de actualizaciones (Android):** si descargas una actualización desde el canal oficial firmado o desde GitHub Releases, Android puede pedir autorizar la instalación de apps desconocidas para SGI. La app solo abre el instalador tras verificar tamaño, SHA-256, paquete, versión y certificado de la APK. Nunca instala en silencio.
+- **Instalación de actualizaciones (Android):** si descargas una actualización desde el canal oficial firmado o desde GitHub Releases, Android puede pedir autorizar la instalación de apps desconocidas para SGI. La app solo abre el instalador tras verificar tamaño, SHA-256, paquete, versión y certificado de la APK, y exigir que el certificado declarado coincida con el certificado oficial de firma de SGI fijado en la aplicación. Nunca instala en silencio.
 - **Ubicación (solo en uso):** guardar una ubicación de aparcamiento o buscar lugares cercanos.
 - **Cámara y fotos:** adjuntar una imagen a un registro mediante el selector o la cámara del sistema.
 - **Biometría:** desbloquear la app. La verificación la hace el sistema operativo; SGI no recibe ni almacena la plantilla biométrica.
@@ -110,7 +112,11 @@ Si configuras un canal HTTPS propio, las peticiones del canal se dirigirán al h
 
 ### 5.4. Enlaces externos
 
-La app puede abrir enlaces a sitios de terceros (GitHub, mapas, catálogos de videojuegos, redes de soporte o el texto de la licencia PolyForm). Esas visitas las inicias tú mediante el sistema operativo y se rigen por las condiciones y políticas de cada sitio; SGI no les envía datos adicionales.
+La app puede abrir enlaces a sitios de terceros (GitHub, mapas, catálogos de videojuegos, redes de soporte o el texto de la licencia PolyForm). Esas visitas las inicias tú mediante el sistema operativo y se rigen por las condiciones y políticas de cada sitio; SGI no les envía datos adicionales. SGI solo permite a su lanzador externo los esquemas `http`, `https` y `mailto`; las peticiones de red que realiza la propia app usan siempre HTTPS. El navegador o la app que elijas puede aplicar sus propias protecciones al abrir un enlace `http`.
+
+### 5.5. Soporte, correo y diagnóstico compartido
+
+Las acciones de soporte de la app (**Contactar con el desarrollador** y el informe de error) solo abren un borrador en tu aplicación de correo; SGI no envía nada por sí sola. El borrador puede incluir, si decides enviarlo, los datos técnicos públicos que la app muestra en **Ajustes → Acerca de** (versión, número de build, paquete, plataforma y versión del sistema, commit y fingerprint de procedencia) y, en el informe de error, la descripción del error y la pila saneada que la app haya conservado en memoria. El correo lo transmite y almacena tu proveedor de correo hasta el destinatario de soporte, cuyo buzón está alojado en Proton Mail (Proton AG, Suiza; https://proton.me/legal/privacy); el desarrollador lo usa solo para atender tu consulta y lo conserva como máximo 12 meses desde el último contacto, salvo obligación legal o reclamación en curso (sección 7). No incluyas en el correo registros personales, contraseñas, claves de API ni copias de seguridad si no son necesarios para la incidencia.
 
 ## 6. Base jurídica
 
@@ -132,7 +138,7 @@ No se tratan categorías especiales de datos (salud, finanzas) en servidores del
 - **Exportaciones y copias portables:** se guardan donde tú decidas compartirlas o guardarlas. Las exportaciones legibles no están cifradas por diseño; SGI borra su copia temporal de forma best-effort (y limpia restos abandonados al arrancar), no como borrado seguro.
 - **Caché del canal y metadatos:** se conservan cifrados en ajustes hasta que se sustituyen por una versión más reciente o se borran los datos.
 - **Correo de soporte:** el tiempo necesario para atender la consulta y, como máximo, **12 meses** desde el último contacto, salvo obligación legal o reclamación en curso.
-- **Registros de seguridad:** no hay un servidor central que conserve registros de la app. Los diagnósticos locales se mantienen en memoria acotada.
+- **Registros de seguridad:** no hay un servidor central que conserve registros de la app. Los diagnósticos locales se mantienen en memoria acotada; solo los builds de depuración o con la define interna de diagnóstico escriben un log local rotado que nunca se publica. El correo de soporte enviado por ti se conserva como máximo 12 meses desde el último contacto, salvo obligación legal o reclamación en curso.
 
 ## 8. Tus derechos
 
@@ -152,7 +158,7 @@ Responderé a tu solicitud en el plazo máximo de un mes, ampliable conforme al 
 - PIN opcional y biometría opcional para bloquear la interfaz; el PIN no deriva la clave de cifrado.
 - Copias internas cifradas y copia portátil protegida con una frase de paso que tú eliges (PBKDF2-HMAC-SHA256 con 600.000 iteraciones en exportaciones nuevas y AES-GCM; la frase no se puede recuperar).
 - Exportación legible ZIP bajo confirmación explícita con aviso de que el archivo no está cifrado; importación CSV/XLSX procesada localmente con límites de tamaño y guardada de forma atómica con rollback.
-- Todas las conexiones externas usan **HTTPS**; las notificaciones y recordatorios son locales.
+- Todas las peticiones de red que inicia la propia app usan **HTTPS** con límites de tiempo y tamaño; los enlaces externos que decides abrir en el navegador pueden usar `http` o `https` según el destino. Las notificaciones y recordatorios son locales. Las actualizaciones Android exigen HTTPS y un manifiesto firmado, y comparan el certificado de firma de la APK con el certificado oficial fijado en el binario.
 - No hay servidor propio que pueda sufrir una brecha central. Si se detecta una vulnerabilidad que afecte a usuarios, se publicará un aviso de seguridad y una actualización; si implicara datos personales bajo control del responsable, se valorará la notificación a la autoridad de control y a las personas afectadas conforme al RGPD.
 
 Ningún sistema es infalible: el cifrado en reposo no protege frente a malware con el dispositivo desbloqueado, capturas de pantalla ni datos que compartas con otra app. Los recordatorios y notificaciones dependen del sistema operativo, la batería y los ajustes del dispositivo, por lo que no deben usarse para asuntos críticos o de emergencia.
@@ -168,6 +174,8 @@ SGI es una herramienta de organización personal. **No sustituye asesoramiento m
 ## 12. Cambios en esta política
 
 Esta política puede actualizarse si cambia la app, sus proveedores o la normativa aplicable. La versión y la fecha de última actualización aparecen al inicio. Los cambios sustanciales se anunciarán en el repositorio, en las notas de la release y en la app antes de publicar la versión que los introduzca. La versión aplicable es la incluida en la versión de SGI que tengas instalada.
+
+**Cambios de la versión 2.2 (24-12-2026):** aclaraciones detalladas sobre diagnóstico local y log de depuración, soporte por correo y datos técnicos del borrador, redacción de rutas/credenciales/términos de búsqueda, HTTPS en las peticiones propias frente a enlaces externos, y fijación del certificado oficial de firma Android. No cambian los fines, las bases jurídicas, los proveedores ni la ausencia de envío automático de registros personales.
 
 ## 13. Contacto
 

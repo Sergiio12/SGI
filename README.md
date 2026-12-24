@@ -68,7 +68,7 @@ Instead of juggling a dozen cloud apps that each collect and sync your life, SGI
 
 - **Storage:** AES-256-GCM authenticated encryption (`SGIENC03`) with the random 256-bit key in the platform secure store.
 - **Primary targets:** Android and iOS, with desktop runners for macOS, Windows and Linux. A web shell exists in the repository but Web is **not a supported target** while storage depends on `dart:io` and platform key storage.
-- **Current version:** `8.0.2+1798059812` in `pubspec.yaml`. See [Versioning and releases](docs/VERSIONADO.md).
+- **Current version:** `8.0.3+1798138926` in `pubspec.yaml`. See [Versioning and releases](docs/VERSIONADO.md).
 - **Languages:** English and Spanish for the UI, onboarding, help and legal documents.
 
 ## 📸 Screenshots
@@ -243,7 +243,7 @@ The script injects `SGI_BUILD_COMMIT` and `SGI_BUILD_VERSION`, writes versioned 
 | [Architecture](docs/ARCHITECTURE.md) · [Code map](docs/CODE_MAP.md) | How the app is built and where each responsibility lives |
 | [Security model](docs/SECURITY_MODEL.md) · [SGIENC03 design](docs/SGIENC03_DESIGN.md) | Threat model, crypto formats, keys, backups and residual risks |
 | [Privacy data inventory](docs/PRIVACY_DATA_INVENTORY.md) | Every local file, host, permission and network flow |
-| [Privacy Policy](docs/PRIVACY_POLICY.md) / [EN](docs/PRIVACY_POLICY_EN.md) · [Legal Notice](docs/LEGAL_NOTICE.md) · [Binary terms](docs/EULA_BINARIOS.md) | The legal texts bundled in the app (v2.1, 23 December 2026) |
+| [Privacy Policy](docs/PRIVACY_POLICY.md) / [EN](docs/PRIVACY_POLICY_EN.md) · [Legal Notice](docs/LEGAL_NOTICE.md) · [Binary terms](docs/EULA_BINARIOS.md) | The legal texts bundled in the app (v2.2, 24 December 2026) |
 | [Licensing](docs/LICENSING.md) · [Provenance](docs/PROVENANCE.md) | PolyForm Noncommercial 1.0.0, third-party notices, authorship fingerprint |
 | [Provider terms review](docs/PROVIDER_TERMS_REVIEW.md) · [Trademark review](docs/TRADEMARK_REVIEW.md) · [Legal review](docs/LEGAL_ES.md) | External-service obligations, name risk and open compliance actions |
 | [Testing](docs/TESTING.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) | Quality strategy, FAQ and recovery |
@@ -252,7 +252,7 @@ The script injects `SGI_BUILD_COMMIT` and `SGI_BUILD_VERSION`, writes versioned 
 
 ## 🧭 Project status and roadmap
 
-SGI is actively developed as a source-available personal project. The current release line is **8.0.2**; signed Android APKs are published as assets in this repository's GitHub Releases (see [Download APK](#-download-apk)). This repository is the only official distribution channel, and the legal texts v2.1 are bundled in the app and repository.
+SGI is actively developed as a source-available personal project. The current release line is **8.0.3**; signed Android APKs are published as assets in this repository's GitHub Releases (see [Download APK](#-download-apk)). This repository is the only official distribution channel, and the legal texts v2.2 are bundled in the app and repository.
 
 The following items still require manual actions outside the source tree:
 

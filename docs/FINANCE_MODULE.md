@@ -93,7 +93,7 @@ Antes de escribir la migración, `AppBootstrap` solicita una copia interna cifra
 
 - Desde el menú secundario de Finanzas, «Importar movimientos» acepta `.csv` (separador coma, punto y coma o tabulador; UTF-8 o Latin-1) y `.xlsx` (primera hoja). Las cabeceras pueden estar en español o inglés: Fecha/Date, Tipo/Type e Importe/Amount son obligatorias; Categoría/Category, Descripción/Description y Notas/Notes son opcionales.
 - El tipo admite Ingreso(s)/Gasto(s)/Income/Expense; el importe se toma en valor absoluto y el signo lo determina el tipo (un ingreso negativo o un importe malformado se rechaza). Se aceptan fechas ISO (`yyyy-MM-dd` con hora opcional) y `dd/MM/yyyy`; los importes admiten coma o punto decimal y separadores de miles válidos (por ejemplo `1.234,56`, `"12,50"` o `1,234.56`).
-- Antes de escribir se muestra una confirmación con el número de movimientos válidos y de filas omitidas. Las filas inválidas no abortan la importación; el archivo completo se rechaza si supera 8 MiB comprimidos, 5.000 filas o le faltan las columnas obligatorias. En XLSX se inspecciona el ZIP antes de decodificar: máximo 4.096 entradas y 64 MiB de tamaño expandido declarado.
+- Antes de escribir se muestra una confirmación con el número de movimientos válidos y de filas omitidas. Las filas inválidas no abortan la importación; el archivo completo se rechaza si supera 8 MiB comprimidos, 5.000 filas o le faltan las columnas obligatorias. En XLSX se inspecciona el ZIP antes de decodificar: máximo 4.096 entradas, 64 MiB de tamaño expandido real y validación por entrada en un sink acotado al tamaño declarado, que rechaza cabeceras falsificadas y symlinks.
 - Las categorías existentes se resuelven por nombre y tipo (con comparación sin mayúsculas); las desconocidas se crean automáticamente. La importación se guarda en una sola escritura y revierte transacciones y categorías si falla. No hay detección de duplicados: importar dos veces el mismo archivo duplica los movimientos.
 
 ## Exportaciones
@@ -107,7 +107,7 @@ Antes de escribir la migración, `AppBootstrap` solicita una copia interna cifra
 - No hay conexión bancaria, importación automática de extractos, sincronización ni multi-divisa por movimiento; la divisa es una preferencia global de formato.
 - La importación no detecta duplicados: es responsabilidad del usuario revisar la confirmación y no reimportar el mismo archivo.
 - «Reutilizar mes anterior» copia los valores del presupuesto anterior como borrador editable; no es un arrastre automático de saldo sobrante ni de excesos entre meses.
-- La importación XLSX aplica un preflight al ZIP (8 MiB comprimidos, 4.096 entradas, 64 MiB expandidos declarados) y 5.000 filas. El preflight confía en los tamaños declarados en las cabeceras ZIP, por lo que una cabecera manipulada podría seguir forzando memoria local (riesgo bajo; requiere que el usuario elija el archivo; ver [SECURITY_MODEL.md](SECURITY_MODEL.md)).
+- La importación XLSX aplica un preflight al ZIP (8 MiB comprimidos, 4.096 entradas, 64 MiB expandidos reales) y 5.000 filas. Cada entrada se infla en un sink acotado a su tamaño declarado y se exige que la salida real coincida; una cabecera ZIP manipulada (por ejemplo, un deflate que expande más de lo que declara) se rechaza antes de decodificar la hoja. Ver [SECURITY_MODEL.md](SECURITY_MODEL.md).
 - Los límites por categoría se aplican a gastos; una categoría sin límite no se muestra como excedida. Los límites heredados sin `categoryId` se mantienen hasta resolverse.
 - La exportación XLSX/PDF y el ZIP legible son archivos sin cifrar por diseño; el usuario decide dónde los guarda o comparte.
 
@@ -115,7 +115,7 @@ Antes de escribir la migración, `AppBootstrap` solicita una copia interna cifra
 
 - `test/features/finance/domain/finance_domain_test.dart`: Money, periodos, métricas, presupuestos y patrimonio.
 - `test/features/finance/data/finance_category_migration_test.dart`: migración y auditoría de categorías.
-- `test/features/finance/data/finance_import_parser_test.dart`: CSV con BOM/comillas/Latin-1, ida y vuelta con el XLSX exportado, cabeceras ES/EN, fechas/importes, límites y errores tipados.
+- `test/features/finance/data/finance_import_parser_test.dart`: CSV con BOM/comillas/Latin-1, ida y vuelta con el XLSX exportado, cabeceras ES/EN, fechas/importes, límites, cabecera ZIP falsificada, errores tipados.
 - `test/features/finance/finance_import_dialog_test.dart`: flujo de widget con selector simulado, confirmación con válidos/omitidos e importación real en el provider.
 - `test/providers/finance_import_test.dart`: resolución/creación de categorías, categoría de otro tipo, rollback y lote vacío.
 - `test/features/finance/finance_ui_flows_test.dart`: estados de carga/error/vacío, menús, filtros, presupuesto, reutilización del mes anterior, recurrentes, patrimonio, estadísticas y categorías.

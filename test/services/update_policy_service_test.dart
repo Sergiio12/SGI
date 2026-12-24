@@ -26,8 +26,7 @@ Map<String, dynamic> _manifestPayload({
   String sha256 =
       'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
   String packageName = UpdatePolicyService.expectedPackageName,
-  String signerSha256 =
-      'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+  String signerSha256 = UpdatePolicyService.officialSignerSha256,
   List<int> revokedVersionCodes = const [],
 }) => {
   'schema': 1,
@@ -122,7 +121,7 @@ void main() {
       expect(manifest.serial, 4);
       expect(manifest.apkAssetName, 'SGI-7.2.0.apk');
       expect(manifest.packageName, UpdatePolicyService.expectedPackageName);
-      expect(manifest.signerSha256, 'b' * 64);
+      expect(manifest.signerSha256, UpdatePolicyService.officialSignerSha256);
       expect(manifest.revokedVersionCodes, isEmpty);
     });
 
@@ -190,6 +189,12 @@ void main() {
       expect(
         () => UpdatePolicyService.parseManifest(
           jsonEncode(_manifestPayload(signerSha256: 'not-a-sha')),
+        ),
+        throwsA(isA<UpdatePolicyException>()),
+      );
+      expect(
+        () => UpdatePolicyService.parseManifest(
+          jsonEncode(_manifestPayload(signerSha256: 'b' * 64)),
         ),
         throwsA(isA<UpdatePolicyException>()),
       );
@@ -614,8 +619,14 @@ void main() {
         {..._manifestPayload(), 'publishedAt': 'not-a-date'},
         {..._manifestPayload(), 'apkAssetName': r'bad\name.apk'},
         {..._manifestPayload(), 'apkAssetName': 'bad name.apk'},
-        {..._manifestPayload(), 'revokedVersionCodes': [0]},
-        {..._manifestPayload(), 'revokedVersionCodes': [1500, 1500]},
+        {
+          ..._manifestPayload(),
+          'revokedVersionCodes': [0],
+        },
+        {
+          ..._manifestPayload(),
+          'revokedVersionCodes': [1500, 1500],
+        },
       ];
       for (final payload in invalid) {
         expect(
@@ -634,8 +645,8 @@ void main() {
         ..remove('reason')
         ..remove('publishedAt')
         ..remove('mandatoryFrom')
-        ..['signerSha256'] =
-            'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB';
+        ..['signerSha256'] = UpdatePolicyService.officialSignerSha256
+            .toUpperCase();
       final manifest = UpdatePolicyService.parseManifest(jsonEncode(payload));
       expect(manifest.policy, UpdatePolicyLevel.optional);
       expect(manifest.apkAssetName, isNull);
@@ -643,7 +654,7 @@ void main() {
       expect(manifest.reason, isEmpty);
       expect(manifest.publishedAt, isNull);
       expect(manifest.mandatoryFrom, isNull);
-      expect(manifest.signerSha256, 'b' * 64);
+      expect(manifest.signerSha256, UpdatePolicyService.officialSignerSha256);
     });
 
     test('loadCached ignores malformed or tampered cached envelopes', () async {
@@ -761,5 +772,4 @@ void main() {
       );
     });
   });
-
 }

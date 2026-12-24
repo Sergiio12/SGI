@@ -22,7 +22,7 @@ El fingerprint no es una firma criptográfica del binario: permite reproducir la
 
 ## Cómo demostrar autoría ante terceros
 
-1. **Git firmado:** configura `git config commit.gpgsign true` con tu clave GPG/SSH y firma los tags: `git tag -s v8.0.2 -m "release"`. GitHub muestra «Verified».
+1. **Git firmado:** configura `git config commit.gpgsign true` con tu clave GPG/SSH y firma los tags: `git tag -s v8.0.3 -m "release"`. GitHub muestra «Verified».
 2. **Registro de la propiedad intelectual:** depósito en Safe Creative, Registro Territorial de la Propiedad Intelectual o notario digital con el hash del repositorio.
 3. **Transparencia CI:** las builds de CI publican SBOM y hashes; para releases se pueden añadir attestations de GitHub si se habilitan.
 4. **Marca:** revisar y registrar «SGI» o un nombre distintivo si va a ser nombre comercial (ver [TRADEMARK_REVIEW.md](TRADEMARK_REVIEW.md)).

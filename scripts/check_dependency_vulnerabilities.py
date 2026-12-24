@@ -51,9 +51,45 @@ def parse_pubspec_lock(text: str) -> list[tuple[str, str, str]]:
     return out
 
 
+def parse_package_lock(text: str) -> list[tuple[str, str, str]]:
+    data = json.loads(text)
+    packages = data.get("packages")
+    if not isinstance(packages, dict):
+        return []
+    seen: set[tuple[str, str, str]] = set()
+    for path, meta in packages.items():
+        if not path or not isinstance(meta, dict):
+            continue
+        version = meta.get("version")
+        name = meta.get("name")
+        if not isinstance(name, str) or not name:
+            marker = "node_modules/"
+            if marker not in path:
+                continue
+            name = path.rsplit(marker, 1)[1]
+        if not isinstance(version, str) or not version:
+            continue
+        seen.add(("npm", name, version))
+    return sorted(seen)
+
+
 def self_test() -> int:
     pub = 'packages:\n  http:\n    dependency: "direct main"\n    source: hosted\n    version: "1.6.0"\n'
     assert parse_pubspec_lock(pub) == [("Pub", "http", "1.6.0")]
+    npm = json.dumps(
+        {
+            "lockfileVersion": 3,
+            "packages": {
+                "": {"name": "checks", "dependencies": {"left-pad": "^1.0.0"}},
+                "node_modules/left-pad": {"version": "1.3.0"},
+                "node_modules/a/node_modules/@scope/pkg": {"version": "2.0.0"},
+            },
+        }
+    )
+    assert parse_package_lock(npm) == [
+        ("npm", "@scope/pkg", "2.0.0"),
+        ("npm", "left-pad", "1.3.0"),
+    ]
     print("dependency vulnerability check self-test passed")
     return 0
 
@@ -108,6 +144,9 @@ def main() -> int:
     pubspec_lock = ROOT / "pubspec.lock"
     if pubspec_lock.exists():
         packages.extend(parse_pubspec_lock(pubspec_lock.read_text(encoding="utf-8")))
+    npm_lock = ROOT / "scripts" / "checks" / "package-lock.json"
+    if npm_lock.exists():
+        packages.extend(parse_package_lock(npm_lock.read_text(encoding="utf-8")))
     if not packages:
         print("No lockfiles found to check.")
         return 1

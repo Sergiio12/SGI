@@ -52,7 +52,7 @@ Abre un Issue en el repositorio describiendo el caso.
 - `LICENSE` regula el **codigo fuente** de este repositorio.
 - Los **binarios oficiales** (APK firmadas publicadas en GitHub Releases del repositorio)
   se rigen además por los [Términos de uso del binario oficial](EULA_BINARIOS.md)
-  (versión 2.1, 23 de diciembre de 2026). Esos términos podrán añadir condiciones sobre el
+  (versión 2.2, 24 de diciembre de 2026). Esos términos podrán añadir condiciones sobre el
   binario oficial, pero no reducen los derechos que `LICENSE` concede sobre el
   código fuente.
 - Las **dependencias** (Flutter, `cryptography`, etc.) conservan sus licencias
@@ -149,7 +149,7 @@ R: Puedes citar fragmentos breves con atribución y enlazar el repositorio; reut
 R: Conservan sus propias licencias (MIT, BSD, Apache-2.0, OFL, etc.); PolyForm no las relicencia ni elimina sus obligaciones de aviso y atribución. El SBOM generado en CI y el visor de licencias ayudan a revisarlas antes de distribuir.
 
 **P: ¿La licencia cubre los binarios publicados?**
-R: El código fuente se rige por PolyForm; los binarios oficiales distribuidos en GitHub Releases se rigen además por los [Términos de uso del binario oficial](EULA_BINARIOS.md) (v2.1), sin reducir los derechos que `LICENSE` concede sobre el código.
+R: El código fuente se rige por PolyForm; los binarios oficiales distribuidos en GitHub Releases se rigen además por los [Términos de uso del binario oficial](EULA_BINARIOS.md) (v2.2), sin reducir los derechos que `LICENSE` concede sobre el código.
 
 ## Decisiones y limites
 

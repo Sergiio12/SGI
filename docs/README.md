@@ -1,6 +1,6 @@
 # SGI · índice de documentación
 
-Este directorio reúne la documentación técnica, funcional, legal y operativa de SGI. El [README principal](../README.md) (en inglés) y su [versión en español](../README.es.md) son la puerta de entrada y la [guía funcional](FUNCTIONAL_GUIDE.md) explica el producto módulo por módulo. Los documentos describen el estado del código de la versión **8.0.2** a **23 de diciembre de 2026** (revisión de publicación: 24 de diciembre de 2026); lo que aún requiere dispositivo, publicación de release o acciones externas está separado en [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) y [PUBLIC_RELEASE_CHECKLIST.md](PUBLIC_RELEASE_CHECKLIST.md).
+Este directorio reúne la documentación técnica, funcional, legal y operativa de SGI. El [README principal](../README.md) (en inglés) y su [versión en español](../README.es.md) son la puerta de entrada y la [guía funcional](FUNCTIONAL_GUIDE.md) explica el producto módulo por módulo. Los documentos describen el estado del código de la versión **8.0.3** a **24 de diciembre de 2026** (revisión de publicación y endurecimiento: 24 de diciembre de 2026); lo que aún requiere dispositivo, publicación de release o acciones externas está separado en [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) y [PUBLIC_RELEASE_CHECKLIST.md](PUBLIC_RELEASE_CHECKLIST.md).
 
 ## Por dónde empezar según tu objetivo
 
@@ -30,12 +30,12 @@ Este directorio reúne la documentación técnica, funcional, legal y operativa 
 
 ## Legal y privacidad
 
-> Textos vigentes desde su publicación (versión 2.1, 23 de diciembre de 2026). Están incluidos en la app y se abren sin conexión desde **Ajustes → Acerca de → Legal**.
+> Textos vigentes desde su publicación (versión 2.2, 24 de diciembre de 2026). Están incluidos en la app y se abren sin conexión desde **Ajustes → Acerca de → Legal**.
 
-- [Política de privacidad](PRIVACY_POLICY.md) — v2.1, texto auténtico en español (responsable, datos locales, permisos, proveedores externos, transferencias, conservación, derechos, seguridad y contacto).
+- [Política de privacidad](PRIVACY_POLICY.md) — v2.2, texto auténtico en español (responsable, datos locales, permisos, proveedores externos, transferencias, conservación, derechos, seguridad y contacto).
 - [Privacy policy](PRIVACY_POLICY_EN.md) — traducción de cortesía al inglés.
 - [Aviso legal](LEGAL_NOTICE.md) — titularidad, licencia, uso de la app, privacidad, responsabilidad, jurisdicción y contacto.
-- [Términos de uso del binario oficial](EULA_BINARIOS.md) — condiciones para la APK oficial distribuida desde GitHub Releases; el código fuente se rige por PolyForm Noncommercial 1.0.0 (v2.1).
+- [Términos de uso del binario oficial](EULA_BINARIOS.md) — condiciones para la APK oficial distribuida desde GitHub Releases; el código fuente se rige por PolyForm Noncommercial 1.0.0 (v2.2).
 - [Revisión legal (UE)](LEGAL_ES.md) — análisis técnico-jurídico y acciones externas abiertas. **No es un dictamen ni sustituye a un abogado.**
 - [Licenciamiento](LICENSING.md) — PolyForm Noncommercial 1.0.0, source-available, no OSI open source.
 - [Inventario técnico de datos y privacidad](PRIVACY_DATA_INVENTORY.md) — datos locales, hosts, permisos, cachés, exportaciones y solicitudes externas.

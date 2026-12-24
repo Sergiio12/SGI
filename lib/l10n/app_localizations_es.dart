@@ -3137,22 +3137,29 @@ class AppLocalizationsEs extends AppLocalizations {
   String get privacyPolicy => 'Política de privacidad';
 
   @override
-  String get privacyPolicySubtitle => 'Versión 2.1 · 23 de diciembre de 2026';
+  String get privacyPolicySubtitle => 'Versión 2.2 · 24 de diciembre de 2026';
 
   @override
   String get legalNotice => 'Aviso legal';
 
   @override
-  String get legalNoticeSubtitle => 'Versión 2.1 · 23 de diciembre de 2026';
+  String get legalNoticeSubtitle => 'Versión 2.2 · 24 de diciembre de 2026';
 
   @override
   String get termsOfUse => 'Términos de uso';
 
   @override
-  String get termsOfUseSubtitle => 'Términos del binario oficial · Versión 2.1';
+  String get termsOfUseSubtitle => 'Términos del binario oficial · Versión 2.2';
 
   @override
   String get legalDocumentLoadFailed => 'No se pudo cargar el documento.';
+
+  @override
+  String get legalSourceNote =>
+      'Documento incluido en la app desde el repositorio oficial.';
+
+  @override
+  String get legalViewInRepository => 'Ver en el repositorio';
 
   @override
   String get acknowledgementsSection => 'RECONOCIMIENTOS';

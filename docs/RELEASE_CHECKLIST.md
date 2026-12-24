@@ -2,14 +2,14 @@
 
 Esta lista cubre la distribución actual: **repositorio público en GitHub y APK firmadas en la sección Releases**. No equivale a una certificación, pentest ni aprobación de terceros. Para revisar la apertura del repositorio usa la [checklist de publicación pública](PUBLIC_RELEASE_CHECKLIST.md).
 
-Los textos legales vigentes son la [Política de privacidad](PRIVACY_POLICY.md) ([EN](PRIVACY_POLICY_EN.md)), el [Aviso legal](LEGAL_NOTICE.md) y los [Términos de uso del binario oficial](EULA_BINARIOS.md), versión 2.1 (23 de diciembre de 2026), incluidos en la app y legibles desde **Ajustes → Acerca de → Legal**.
+Los textos legales vigentes son la [Política de privacidad](PRIVACY_POLICY.md) ([EN](PRIVACY_POLICY_EN.md)), el [Aviso legal](LEGAL_NOTICE.md) y los [Términos de uso del binario oficial](EULA_BINARIOS.md), versión 2.2 (24 de diciembre de 2026), incluidos en la app y legibles desde **Ajustes → Acerca de → Legal**.
 
 ## Decisiones y datos del titular
 
 - [x] Identidad de los textos: `Sergio Asensio Rodríguez`, persona física no empresaria; proyecto personal gratuito y sin ánimo de lucro. Los textos de privacidad solo incluyen su nombre y el correo de contacto.
 - [x] Correo público de soporte y privacidad: `sergiioar@protonmail.com`.
-- [x] Política de conservación del correo de soporte (máximo 12 meses), bases jurídicas y papel del titular respecto a los datos locales (Política de privacidad v2.1).
-- [x] Textos legales v2.1 aprobados por el titular, incluidos en la app y enlazados en **Ajustes → Acerca de → Legal**.
+- [x] Política de conservación del correo de soporte (máximo 12 meses), bases jurídicas y papel del titular respecto a los datos locales (Política de privacidad v2.2).
+- [x] Textos legales v2.2 aprobados por el titular, incluidos en la app y enlazados en **Ajustes → Acerca de → Legal**.
 - [x] Decisión de distribución: **solo APK directa desde GitHub Releases del repositorio oficial**.
 - [x] Política de privacidad publicada en el propio repositorio público: https://github.com/Sergiio12/SGI/blob/main/docs/PRIVACY_POLICY.md
 - [ ] Revisión recomendada por un abogado de privacidad, consumo y propiedad intelectual antes de difundir ampliamente las APK (no bloquea técnicamente).
@@ -28,7 +28,7 @@ Los textos legales vigentes son la [Política de privacidad](PRIVACY_POLICY.md) 
 - [x] Backups Android excluidos (`allowBackup="false"`), red solo HTTPS, manifiesto de privacidad iOS sin seguimiento.
 - [x] Licencia PolyForm Noncommercial 1.0.0, cabeceras SPDX, procedencia embebida (`SGI_BUILD_COMMIT`/`SGI_BUILD_VERSION`), SBOM CycloneDX y símbolos fuera de Git.
 - [x] Build directo: `scripts/build_release_apk.sh` genera APK firmadas y ofuscadas por ABI (arm64-v8a, armeabi-v7a, x86_64), SBOM y `build/SHA256SUMS`.
-- [x] Legal v2.1 y visor de licencias externas incluidos en la app; capturas de ayuda regeneradas con la UI actual.
+- [x] Legal v2.2 y visor de licencias externas incluidos en la app; capturas de ayuda regeneradas con la UI actual.
 - [x] Suite local: `flutter gen-l10n`, `flutter analyze --no-fatal-infos` (0 errores/warnings; 367 avisos informativos), `flutter test --no-pub` (1.670 tests en verde) y `bash scripts/checks/run_all.sh` completos.
 
 ## Bloqueantes antes de difundir una release
@@ -37,7 +37,7 @@ Los textos legales vigentes son la [Política de privacidad](PRIVACY_POLICY.md) 
 
 - [ ] Revocar la clave histórica de Google Custom Search en Google Cloud (historial de Git ya limpio; la limpieza no invalida la credencial).
 - [x] Sin secretos, keystores, `key.properties`, `.env`, símbolos ni binarios en el árbol versionado; `git status` limpio y `check_secrets.py` con 0 patrones en árbol e historial.
-- [x] Política de privacidad (ES/EN), aviso legal y términos del binario v2.1 publicados en el repositorio y enlazados en la app.
+- [x] Política de privacidad (ES/EN), aviso legal y términos del binario v2.2 publicados en el repositorio y enlazados en la app.
 - [ ] Revisar los riesgos de proveedores externos (Wikimedia, IMDb, OSM/Nominatim, TMDB) antes de promocionar la APK fuera del repositorio.
 - [ ] Revisión de marca «SGI» OEPM/EUIPO/TMview y decisión de nombre.
 

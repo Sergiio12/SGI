@@ -1,6 +1,6 @@
 # SGI · pruebas y calidad
 
-**Corte de revisión:** 23 de diciembre de 2026. Este documento describe cómo se prueba SGI, qué cubre la suite automática, qué controles son heurísticos y qué validaciones siguen requiriendo dispositivos o revisión humana.
+**Corte de revisión:** 24 de diciembre de 2026. Este documento describe cómo se prueba SGI, qué cubre la suite automática, qué controles son heurísticos y qué validaciones siguen requiriendo dispositivos o revisión humana.
 
 ## 1. Estrategia
 
@@ -62,11 +62,12 @@ En Windows sin `bash`, ejecuta los scripts individualmente con `python`/`node`; 
 
 ## 4. Qué cubre la suite crítica
 
-- **Seguridad y almacenamiento:** SGIENC01/02→03, AAD por ruta, manipulación de cabeceras, fallo cerrado sin clave, restauración atómica, límites ZIP, frases de paso y backups v1/v2/v3.
+- **Seguridad y almacenamiento:** SGIENC01/02→03, AAD por ruta, manipulación de cabeceras, fallo cerrado sin clave, restauración atómica, límites ZIP, frases de paso y backups v1/v2/v3; HTTPS obligatorio en `SgiHttp` y validación de URL HTTPS en la caché de imágenes; redacción de credenciales, rutas, coordenadas y términos de búsqueda en diagnósticos.
 - **Canal firmado y control remoto:** verificación Ed25519, seriales anti-replay, caches cifradas y caducidad de 72 h, caducidad de actualizaciones y gracia de 24 h, verificación de APK y atestaciones.
 - **Notificaciones:** cálculo de próxima ejecución diaria en zonas horarias y DST, modo de alarma exacta/inexacta, límites de slots iOS, payloads de navegación y recordatorio de copia portable a 30 días.
 - **Datos y exportaciones:** exportación legible (ZIP JSON sin adjuntos/ajustes/papelera/backups, límites, manifiesto, limpieza de staging), importación CSV/XLSX (cabeceras ES/EN, BOM, comillas, Latin-1, fechas, importes, filas omitidas, límites, rollback), importación/exportación XLSX de Finanzas, reutilización del presupuesto anterior.
 - **Ajustes:** carga/guardado, sanitización de valores, reset, migración de PIN, cifrado y no pérdida ante fallos de escritura.
+- **Textos legales:** carga de los assets `docs/` del repositorio, render Markdown sin marcas crudas (encabezados, listas, enlaces y tablas), mapeo ES/EN de cada documento a su URL exacta de GitHub y subtítulos localizados v2.2.
 - **UI/accesibilidad:** contraste WCAG AA, tooltips en iconos, áreas seguras, ausencia de overflow en viewports/temas/idiomas, textos localizados y ARB auditado.
 
 ## 5. Convenciones para nuevos tests
@@ -93,7 +94,11 @@ Los workflows fijan **Flutter 3.50.1**, **Node 26** y Python 3; `check_toolchain
 
 ### Verificación técnica del 23-12-2026
 
-Sobre la versión 8.0.2 (árbol limpio) se ejecutaron y pasaron: `flutter gen-l10n`; `flutter analyze --no-fatal-infos` (0 errores/warnings; 367 avisos informativos de deprecación de `package:flutter/material.dart`); `flutter test --no-pub` (1.670 tests en verde); y `bash scripts/checks/run_all.sh` con `scripts/checks/node_modules` instalado (npm ci, 14 paquetes; el entorno local usa Node 22 y CI fija Node 26): duplicación dentro del límite, `dartparse` 592/592 archivos y los tres checks tree-sitter sin fallos. También pasaron `check_secrets.py` (0 patrones en árbol e historial) y `check_dependency_vulnerabilities.py` (OSV: 184 paquetes Pub sin vulnerabilidades conocidas). No se ejecutaron builds nativas firmadas ni pruebas en dispositivo real. El detalle y las limitaciones aceptadas están en [SECURITY_MODEL.md](SECURITY_MODEL.md) y [PUBLIC_RELEASE_CHECKLIST.md](PUBLIC_RELEASE_CHECKLIST.md).
+Sobre la versión 8.0.2 (árbol limpio) se ejecutaron y pasaron: `flutter gen-l10n`; `flutter analyze --no-fatal-infos` (0 errores/warnings; 367 avisos informativos de deprecación de `package:flutter/material.dart`); `flutter test --no-pub` (1.670 tests en verde); y `bash scripts/checks/run_all.sh` con `scripts/checks/node_modules` instalado (npm ci, 14 paquetes; el entorno local usa Node 22 y CI fija Node 26): duplicación dentro del límite, `dartparse` 592/592 archivos y los tres checks tree-sitter sin fallos. También pasaron `check_secrets.py` (0 patrones en árbol e historial) y `check_dependency_vulnerabilities.py` (OSV: 184 paquetes Pub y 14 paquetes npm de `scripts/checks` sin vulnerabilidades conocidas; el chequeo cubre ambos lockfiles desde el 24-12-2026). No se ejecutaron builds nativas firmadas ni pruebas en dispositivo real. El detalle y las limitaciones aceptadas están en [SECURITY_MODEL.md](SECURITY_MODEL.md) y [PUBLIC_RELEASE_CHECKLIST.md](PUBLIC_RELEASE_CHECKLIST.md).
+
+### Verificación técnica del 24-12-2026
+
+Sobre el árbol con los endurecimientos de seguridad del 24-12-2026 (versión 8.0.3+1798138926) se ejecutaron con Flutter 3.50.1 y dependencias cacheadas (`--no-pub`): `flutter analyze --no-fatal-infos` (0 errores, 0 warnings, 367 avisos informativos de deprecación preexistentes), `flutter test --no-pub` (**1.676 tests en verde**, incluidos los nuevos de cabecera ZIP falsificada en XLSX, rechazo de URLs no HTTPS en `SgiHttp`/caché de imágenes, certificado de firma Android fijado en el manifiesto, redacción de consultas/coordenadas y visor legal Markdown ES/EN sin marcas crudas) y `python3 scripts/check_dependency_vulnerabilities.py` (OSV: 184 paquetes Pub y 14 paquetes npm de `scripts/checks`, 198 en total, sin vulnerabilidades conocidas). Se ejecutaron además los checks estáticos de Python aplicables sin red. No se ejecutaron builds nativas firmadas ni pruebas en dispositivo real; la CI completa (incluido el parser tree-sitter npm y builds de comprobación) sigue siendo el gate definitivo.
 
 ## 7. Cobertura y límites actuales
 
@@ -101,7 +106,7 @@ Sobre la versión 8.0.2 (árbol limpio) se ejecutaron y pasaron: `flutter gen-l1
 - **Validación de dispositivo pendiente:** permisos reales, notificaciones y alarmas exactas, backups de plataforma, restauración entre dispositivos, canal firmado contra GitHub/red real, descarga, verificación e instalación de APK y comprobar el manifiesto fusionado.
 - **Rendimiento:** no hay benchmark automatizado con datasets reales; existe `test/stress/` y conviene medir arranque, búsqueda, backups y memoria antes de optimizar.
 - Los checks estáticos son heurísticos: no sustituyen a `flutter analyze`, tests, revisión de seguridad ni builds firmados.
-- **Importación XLSX:** la suite cubre CSV/XLSX válidos, límites de tamaño comprimido/filas, errores de formato y un XLSX cuyo contenido expandido excede el límite (zip bomb); el preflight confía en los tamaños declarados en las cabeceras ZIP, riesgo residual documentado en [SECURITY_MODEL.md](SECURITY_MODEL.md).
+- **Importación XLSX:** la suite cubre CSV/XLSX válidos, límites de tamaño comprimido/filas, errores de formato, un XLSX cuyo contenido expandido excede el límite (zip bomb) y una cabecera central que declara un tamaño expandido falso; el inflado acotado rechaza ambos antes de decodificar la hoja. Ver [SECURITY_MODEL.md](SECURITY_MODEL.md).
 
 ## 8. Checklist de PR de calidad
 

@@ -3,7 +3,8 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:archive/archive.dart' show ZipDecoder;
+import 'package:archive/archive.dart'
+    show InputStreamBase, OutputStream, ZipDecoder;
 import 'package:excel/excel.dart';
 import 'package:path/path.dart' as p;
 
@@ -187,10 +188,31 @@ class FinanceImportParser {
       }
       var expandedBytes = 0;
       for (final entry in archive.files) {
+        if (entry.isSymbolicLink) {
+          throw const FinanceImportException(FinanceImportError.invalidFormat);
+        }
         if (!entry.isFile) continue;
         if (entry.size < 0 ||
             entry.size > maxXlsxExpandedBytes - expandedBytes) {
           throw const FinanceImportException(FinanceImportError.fileTooLarge);
+        }
+        // Do not trust the uncompressed size declared in the ZIP header: a
+        // forged header can claim a few bytes while the deflate stream expands
+        // far beyond it. Inflate each entry into a capped sink and require the
+        // real output to match the declared size before Excel decodes it.
+        final output = _BoundedArchiveOutputStream(entry.size);
+        try {
+          entry.clear();
+          entry.decompress(output);
+        } on _ArchiveOutputLimitException {
+          throw const FinanceImportException(FinanceImportError.fileTooLarge);
+        } on FinanceImportException {
+          rethrow;
+        } catch (_) {
+          throw const FinanceImportException(FinanceImportError.invalidFormat);
+        }
+        if (output.length != entry.size) {
+          throw const FinanceImportException(FinanceImportError.invalidFormat);
         }
         expandedBytes += entry.size;
       }
@@ -346,9 +368,8 @@ class FinanceImportParser {
         minute: dayFirst.group(5) == null ? 0 : int.parse(dayFirst.group(5)!),
       );
     }
-    final yearFirst = RegExp(
-      r'^(\d{4})/(\d{1,2})/(\d{1,2})$',
-    ).firstMatch(value);
+    final yearFirst = RegExp(r'^(\d{4})/(\d{1,2})/(\d{1,2})$')
+        .firstMatch(value);
     if (yearFirst != null) {
       return _buildDateTime(
         int.parse(yearFirst.group(1)!),
@@ -485,3 +506,43 @@ class FinanceImportParser {
 
   static String _pad4(int value) => value.toString().padLeft(4, '0');
 }
+
+/// An [OutputStream] that refuses to buffer more than its declared entry size.
+///
+/// Extends the concrete stream because the archive inflater needs the LZ77
+/// back-reference subset exposed by [OutputStream].
+class _BoundedArchiveOutputStream extends OutputStream {
+  _BoundedArchiveOutputStream(this._maximumBytes);
+
+  final int _maximumBytes;
+
+  @override
+  void writeByte(int value) {
+    _ensureCapacity(1);
+    super.writeByte(value);
+  }
+
+  @override
+  void writeBytes(List<int> bytes, [int? len]) {
+    final count = len ?? bytes.length;
+    if (count < 0 || count > bytes.length) {
+      throw const FinanceImportException(FinanceImportError.invalidFormat);
+    }
+    _ensureCapacity(count);
+    super.writeBytes(bytes, count);
+  }
+
+  @override
+  void writeInputStream(InputStreamBase stream) {
+    _ensureCapacity(stream.length);
+    super.writeInputStream(stream);
+  }
+
+  void _ensureCapacity(int nextBytes) {
+    if (nextBytes < 0 || length > _maximumBytes - nextBytes) {
+      throw _ArchiveOutputLimitException();
+    }
+  }
+}
+
+class _ArchiveOutputLimitException implements Exception {}

@@ -99,6 +99,29 @@ void main() {
     },
   );
 
+  test('rejects non-HTTPS URLs before touching the network', () async {
+    var called = false;
+    SgiHttp.setClientForTest(
+      MockClient((request) async {
+        called = true;
+        return http.Response('{}', 200);
+      }),
+    );
+
+    expect(
+      () => SgiHttp.getJson(Uri.parse('http://example.com/data')),
+      throwsArgumentError,
+    );
+    expect(
+      () => SgiHttp.postJson(
+        Uri.parse('http://example.com/data'),
+        body: const {'a': 1},
+      ),
+      throwsArgumentError,
+    );
+    expect(called, isFalse);
+  });
+
   test('uses a generic User-Agent without personal metadata', () async {
     http.Request? seen;
     SgiHttp.setClientForTest(

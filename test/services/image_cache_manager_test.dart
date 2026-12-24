@@ -26,6 +26,19 @@ void main() {
     );
   });
 
+  test('bounded image service rejects non-HTTPS image URLs', () async {
+    final service = BoundedHttpFileService(
+      client: MockClient(
+        (request) async => http.Response.bytes(const [1, 2, 3], 200),
+      ),
+    );
+
+    await expectLater(
+      service.get('http://example.com/cover.jpg'),
+      throwsArgumentError,
+    );
+  });
+
   test('bounded image service streams a response under the limit', () async {
     final service = BoundedHttpFileService(
       client: MockClient(

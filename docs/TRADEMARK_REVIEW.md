@@ -61,7 +61,7 @@ denominación, y el registro formal sigue siendo una decisión del titular.
 - [ ] Revisar GitHub y buscadores por proyectos, apps o iconos confundibles.
 - [ ] Decidir si se mantiene «SGI» o se cambia de nombre/icono antes de publicar el `applicationId` `es.sgi.system` (cambiarlo después de publicar afecta a actualizaciones y datos).
 - [ ] Si se registra marca, coordinar con la revisión legal de [LEGAL_ES.md](LEGAL_ES.md) y conservar el expediente fuera del repositorio.
-- [x] Mantener `NOTICE`/`LICENSING.md` sin cláusulas de cesión de marca y aclarar en README que no hay afiliación con Silicon Graphics (incluido en README.md, README.es.md, Aviso legal y Términos del binario v2.1).
+- [x] Mantener `NOTICE`/`LICENSING.md` sin cláusulas de cesión de marca y aclarar en README que no hay afiliación con Silicon Graphics (incluido en README.md, README.es.md, Aviso legal y Términos del binario v2.2).
 - [ ] Documentar la autoría y licencia del icono nuevo (cerebro + circuito) y conservar su archivo fuente; el icono procede de un diseño aportado por el titular.
 
 Última actualización: 2026-12-23 · pendiente de búsqueda oficial y decisión del titular.

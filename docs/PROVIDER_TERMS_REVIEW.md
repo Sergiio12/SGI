@@ -3,7 +3,7 @@
 > **Auditoría documental (actualizada 22-12-2026).** Cada ficha contrasta el uso real de
 > SGI con la condición verificada en fuente primaria en la fecha indicada. No es
 > una declaración aprobada por plataformas ni sustituye a la política de privacidad
-> (v2.1, aprobada y publicada en el repositorio). Los cambios de condiciones de terceros pueden
+> (v2.2, aprobada y publicada en el repositorio). Los cambios de condiciones de terceros pueden
 > invalidar cualquier punto: releer la fuente primaria y anotar fecha antes de
 > cada release (tarea en `RELEASE_CHECKLIST.md`). Si una fuente no se pudo
 > consultar, se indica como pendiente en vez de dar la obligación por confirmada.

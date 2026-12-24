@@ -2,7 +2,7 @@ name: second_brain
 description: SGI — Sistema de Gestión Integral
 
 publish_to: 'none'
-version: 8.0.2+1798059812
+version: 8.0.3+1798138926
 
 environment:
   sdk: '>=3.11.0 <4.0.0'

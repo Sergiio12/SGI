@@ -1,6 +1,6 @@
 # Autenticidad de la app, actualizaciones y firma
 
-**Estado:** controles de cliente y cadena de firma implementados en el repositorio. La distribución actual es **APK directa desde la sección Releases de este repositorio**. **Revisión:** 23 de diciembre de 2026. Para el modelo de amenazas completo, ver [SECURITY_MODEL.md](SECURITY_MODEL.md).
+**Estado:** controles de cliente y cadena de firma implementados en el repositorio. La distribución actual es **APK directa desde la sección Releases de este repositorio**. **Revisión:** 24 de diciembre de 2026. Para el modelo de amenazas completo, ver [SECURITY_MODEL.md](SECURITY_MODEL.md).
 
 ## 1. Qué prueba cada capa
 
@@ -28,7 +28,7 @@ La herramienta privada de firma **no forma parte de este repositorio**; el repos
 ## 3. Actualizaciones directas y verificación de APK
 
 - **Política:** `update-manifest.json` declara `latestBuild`, `latestVersion`, `minSupportedBuild`, `sizeBytes`, `sha256`, URL HTTPS de descarga, `signerSha256`, política y lista de versiones revocadas. Las políticas `optional`/`recommended` muestran un aviso descartable durante 24 h desde la primera detección y después bloquean; `mandatory`, build revocado, build por debajo del mínimo o vencimiento de `mandatoryFrom` bloquean de inmediato.
-- **Descarga y verificación:** la app descarga la APK, comprueba tamaño y SHA-256 en Dart y repite la verificación nativa en Kotlin (tamaño, SHA-256, paquete `es.sgi.system`, `versionCode` y certificado de firma) antes de abrir el instalador del sistema. En Android 8 o superior, si el sistema exige autorizar la instalación de apps desconocidas para SGI, la app abre ese ajuste y solo continúa tras concederlo.
+- **Descarga y verificación:** la app descarga la APK por HTTPS con límites de tamaño y de cuerpos de error, comprueba tamaño y SHA-256 en Dart, exige que el manifiesto firmado declare el certificado oficial de firma Android fijado en el binario (`UpdatePolicyService.officialSignerSha256`) y repite la verificación nativa en Kotlin (tamaño, SHA-256, paquete `es.sgi.system`, `versionCode` y certificado de firma) antes de abrir el instalador del sistema. En Android 8 o superior, si el sistema exige autorizar la instalación de apps desconocidas para SGI, la app abre ese ajuste y solo continúa tras concederlo.
 - **Sin instalación silenciosa:** la app nunca instala una APK por su cuenta ni borra datos locales durante la actualización; el usuario confirma siempre en el instalador del sistema.
 - **Alternativa manual:** las APK también pueden descargarse manualmente desde GitHub Releases; los enlaces estables y los `.sha256` están en el README.
 - **iOS y escritorio:** no aplican el manifiesto APK de Android; si se compilan, se actualizan por su propio canal de distribución.
@@ -36,7 +36,7 @@ La herramienta privada de firma **no forma parte de este repositorio**; el repos
 ## 4. Firma de la APK
 
 - Esquema: APK Signature Scheme v2 y v3, un único firmante, clave RSA 4096.
-- Certificado de firma del proyecto (SHA-256): `fd0e402e72acae31a1e7683a327107888865aee84b6c1670afd073e67f35deed`.
+- Certificado de firma del proyecto (SHA-256): `fd0e402e72acae31a1e7683a327107888865aee84b6c1670afd073e67f35deed`. El cliente Android fija esta huella en `lib/services/update_policy_service.dart` (`officialSignerSha256`) y rechaza cualquier manifiesto firmado que declare otra; cambiar de certificado exige publicar antes una app con la nueva huella.
 - Paquete `es.sgi.system`; todas las APK publicadas (cualquier ABI) usan la misma clave para que las actualizaciones se instalen sobre la versión anterior conservando los datos.
 - Verificación recomendada por el usuario antes de instalar: `apksigner verify --print-certs sgi-android-arm64-v8a.apk` y comprobar que coincide con la huella publicada en las notas de la release.
 
@@ -50,7 +50,7 @@ La herramienta privada de firma **no forma parte de este repositorio**; el repos
 ## 6. Verificación práctica antes de publicar
 
 1. **Build limpio:** ejecutar `bash scripts/build_release_apk.sh` sobre el commit etiquetado y comprobar `apksigner verify` y `aapt2 dump badging`/`permissions`.
-2. **Manifiesto fusionado:** permisos esperados, `allowBackup=false`, `usesCleartextTraffic=false`, `extractNativeLibs=false` y `REQUEST_INSTALL_PACKAGES` presente; sin claves de API ni secretos.
+2. **Manifiesto fusionado:** permisos esperados, `allowBackup=false`, `usesCleartextTraffic=false`, `extractNativeLibs=false` y `REQUEST_INSTALL_PACKAGES` presente; sin claves de API ni secretos. Comprobar que `officialSignerSha256` coincide con la huella real de la APK publicada.
 3. **Canal firmado:** los cuatro archivos de `channel/` validan firma, serial creciente y coherencia entre sí (cuando estén publicados).
 4. **Actualización directa:** descarga de una APK nueva, rechazo de una APK manipulada y flujo de autorización de apps desconocidas en Android 8+.
 5. **Procedencia y hashes:** guardar fingerprint, digests SHA-256 y SBOM en las notas de la release; no adjuntar símbolos privados.

@@ -68,7 +68,7 @@ En lugar de repartir tu vida entre una docena de apps en la nube que recopilan y
 
 - **Almacenamiento:** cifrado autenticado AES-256-GCM (`SGIENC03`) con la clave aleatoria de 256 bits en el almacén seguro del sistema.
 - **Objetivos principales:** Android e iOS, con runners de escritorio para macOS, Windows y Linux. Existe un shell web en el repositorio, pero Web **no es un objetivo soportado** porque el almacenamiento depende de `dart:io` y del almacén seguro de la plataforma.
-- **Versión actual:** `8.0.2+1798059812` en `pubspec.yaml`. Ver [Versionado y releases](docs/VERSIONADO.md).
+- **Versión actual:** `8.0.3+1798138926` en `pubspec.yaml`. Ver [Versionado y releases](docs/VERSIONADO.md).
 - **Idiomas:** español e inglés para la interfaz, el onboarding, la ayuda y los documentos legales.
 
 ## 📸 Capturas
@@ -243,7 +243,7 @@ El script inyecta `SGI_BUILD_COMMIT` y `SGI_BUILD_VERSION`, escribe las APK vers
 | [Arquitectura](docs/ARCHITECTURE.md) · [Mapa del código](docs/CODE_MAP.md) | Cómo está construida la app y dónde vive cada responsabilidad |
 | [Modelo de seguridad](docs/SECURITY_MODEL.md) · [Diseño de SGIENC03](docs/SGIENC03_DESIGN.md) | Modelo de amenazas, formatos criptográficos, claves, copias y riesgos residuales |
 | [Inventario técnico de privacidad](docs/PRIVACY_DATA_INVENTORY.md) | Cada archivo local, host, permiso y flujo de red |
-| [Política de privacidad](docs/PRIVACY_POLICY.md) / [EN](docs/PRIVACY_POLICY_EN.md) · [Aviso legal](docs/LEGAL_NOTICE.md) · [Términos del binario](docs/EULA_BINARIOS.md) | Textos legales incluidos en la app (v2.1, 23 de diciembre de 2026) |
+| [Política de privacidad](docs/PRIVACY_POLICY.md) / [EN](docs/PRIVACY_POLICY_EN.md) · [Aviso legal](docs/LEGAL_NOTICE.md) · [Términos del binario](docs/EULA_BINARIOS.md) | Textos legales incluidos en la app (v2.2, 24 de diciembre de 2026) |
 | [Licenciamiento](docs/LICENSING.md) · [Procedencia](docs/PROVENANCE.md) | PolyForm Noncommercial 1.0.0, avisos de terceros, huella de autoría |
 | [Revisión de proveedores](docs/PROVIDER_TERMS_REVIEW.md) · [Revisión de marca](docs/TRADEMARK_REVIEW.md) · [Revisión legal](docs/LEGAL_ES.md) | Obligaciones de servicios externos, riesgo del nombre y acciones de cumplimiento abiertas |
 | [Testing](docs/TESTING.md) · [Preguntas frecuentes](docs/TROUBLESHOOTING.md) | Estrategia de calidad, FAQ y recuperación |
@@ -252,7 +252,7 @@ El script inyecta `SGI_BUILD_COMMIT` y `SGI_BUILD_VERSION`, escribe las APK vers
 
 ## 🧭 Estado del proyecto y hoja de ruta
 
-SGI se desarrolla de forma activa como proyecto personal source-available. La línea actual es **8.0.2**; las APK firmadas de Android se publican como recursos en la sección GitHub Releases de este repositorio (ver [Descargar APK](#-descargar-apk)). Este repositorio es el único canal oficial de distribución y los textos legales v2.1 están incluidos en la app y en el repositorio.
+SGI se desarrolla de forma activa como proyecto personal source-available. La línea actual es **8.0.3**; las APK firmadas de Android se publican como recursos en la sección GitHub Releases de este repositorio (ver [Descargar APK](#-descargar-apk)). Este repositorio es el único canal oficial de distribución y los textos legales v2.2 están incluidos en la app y en el repositorio.
 
 Estas tareas siguen requiriendo acciones manuales fuera del árbol de código:
 

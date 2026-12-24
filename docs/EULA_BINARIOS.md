@@ -1,6 +1,6 @@
 # Términos de uso del binario oficial de SGI
 
-**Versión:** 2.1 · **Última actualización:** 23 de diciembre de 2026
+**Versión:** 2.2 · **Última actualización:** 24 de diciembre de 2026
 **Entrada en vigor:** desde la publicación de esta versión en el repositorio oficial de GitHub del proyecto.
 **Idioma auténtico:** español. Cualquier traducción es de cortesía.
 
@@ -45,12 +45,13 @@ La app guarda tus datos cifrados en tu dispositivo. No hay cuenta ni servidor pr
 - La importación CSV/XLSX se procesa localmente; revisa la vista previa y el formato antes de confirmar. SGI no detecta duplicados ni garantiza la exactitud de archivos de terceros.
 - Borrar la app o sus datos no elimina copias que hayas compartido con otras apps o servicios ni cachés de terceros.
 - El desarrollador no puede acceder a tus registros ni restaurarlos por ti.
+- Los diagnósticos locales se mantienen en memoria acotada; los builds de depuración pueden escribir un log local rotado y las releases distribuidas no. Solo se comparte un diagnóstico si tú lo copias o envías un correo de soporte desde tu app de correo; el borrador puede incluir datos técnicos del build y, si lo envías, se conserva como máximo 12 meses desde el último contacto salvo obligación legal o reclamación en curso.
 
 ## 6. Servicios de terceros, avisos y actualizaciones
 
 Algunas funciones contactan con servicios externos (mapas, festivos, catálogos, imágenes) y el canal oficial firmado se comprueba automáticamente (archivos públicos sin contenido de tus registros). Su disponibilidad, exactitud y condiciones dependen de sus proveedores. La app no controla esos servicios y no garantiza que estén siempre disponibles o sean exactos. Consulta la Política de privacidad para saber qué se envía en cada función.
 
-Las actualizaciones se publican como APK firmadas en la sección Releases del repositorio oficial. La app puede comprobar un manifiesto firmado y descargar la actualización, pero antes de abrir el instalador del sistema verifica tamaño, SHA-256, paquete, versión y certificado de firma. En Android 8 o superior, si el sistema exige autorizar la instalación de apps desconocidas para SGI, la app abre el ajuste correspondiente y solo continúa tras concederlo. Nunca instala en silencio ni borra datos locales. También puedes descargar la APK manualmente desde Releases.
+Las actualizaciones se publican como APK firmadas en la sección Releases del repositorio oficial. La app puede comprobar un manifiesto firmado y descargar la actualización, pero antes de abrir el instalador del sistema verifica tamaño, SHA-256, paquete, versión y certificado de firma, y exige que el certificado declarado coincida con el certificado oficial de firma de SGI fijado en la aplicación. En Android 8 o superior, si el sistema exige autorizar la instalación de apps desconocidas para SGI, la app abre el ajuste correspondiente y solo continúa tras concederlo. Nunca instala en silencio ni borra datos locales. También puedes descargar la APK manualmente desde Releases.
 
 Los recordatorios, alarmas y notificaciones dependen del sistema operativo, la batería, los permisos y los ajustes del dispositivo y pueden retrasarse o no mostrarse. **No utilices SGI para asuntos críticos, médicos o de emergencia.**
 

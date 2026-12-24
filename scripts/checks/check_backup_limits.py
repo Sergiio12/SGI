@@ -29,6 +29,12 @@ def main() -> int:
     data_screen = (root / "lib/screen/data/data_screen.dart").read_text()
     main_source = (root / "lib/main.dart").read_text()
     tests = (root / "test/storage/backup_manager_test.dart").read_text()
+    finance_parser = (
+        root / "lib/features/finance/data/finance_import_parser.dart"
+    ).read_text()
+    finance_tests = (
+        root / "test/features/finance/data/finance_import_parser_test.dart"
+    ).read_text()
 
     requirements = {
         "compressed archive limit is 128 MiB":
@@ -110,6 +116,12 @@ def main() -> int:
             and "A managed storage directory is not a regular directory." in source,
         "inventory generation rejects case-insensitive duplicate paths":
             "!seenPaths.add(relativePath.toLowerCase())" in source,
+        "Finance XLSX validates real inflated size with a capped sink":
+            "_BoundedArchiveOutputStream(entry.size)" in finance_parser
+            and "entry.decompress(output);" in finance_parser
+            and "output.length != entry.size" in finance_parser,
+        "Finance XLSX tests cover forged ZIP header sizes":
+            "lies about its expanded size" in finance_tests,
         "legacy v1/v2 backups remain readable while path-bound data cannot downgrade":
             "version < 1" in source
             and "version > _backupFormatVersion" in source
@@ -125,7 +137,7 @@ def main() -> int:
         return 1
 
     print(
-        f"Backup ZIP caps and bounded decompression checks passed "
+        f"Backup and import ZIP caps and bounded decompression checks passed "
         f"({len(requirements)} checks)."
     )
     return 0

@@ -45,7 +45,7 @@ Map<String, dynamic> _manifestPayload() => {
   'publishedAt': '2026-12-14T10:00:00Z',
   'apkAssetName': 'SGI-7.2.0.apk',
   'packageName': 'es.sgi.system',
-  'signerSha256': 'b' * 64,
+  'signerSha256': UpdatePolicyService.officialSignerSha256,
   'revokedVersionCodes': const <int>[],
 };
 
@@ -98,24 +98,27 @@ void main() {
     });
   });
 
-  test('malformed stored channel falls back to the repository channel', () async {
-    final storage = SettingsStorage(InMemoryStorageEngine());
-    await storage.load();
-    await storage.setString(
-      SettingsProvider.officialChannelBaseUrlKey,
-      'http://insecure.example/channel',
-    );
-    final provider = SettingsProvider(
-      storage: storage,
-      secureStore: MemorySecureValueStore(),
-    );
-    await provider.load();
-    expect(
-      provider.officialChannelBaseUrl,
-      OfficialChannel.defaultRepositoryBaseUrl,
-    );
-    provider.dispose();
-  });
+  test(
+    'malformed stored channel falls back to the repository channel',
+    () async {
+      final storage = SettingsStorage(InMemoryStorageEngine());
+      await storage.load();
+      await storage.setString(
+        SettingsProvider.officialChannelBaseUrlKey,
+        'http://insecure.example/channel',
+      );
+      final provider = SettingsProvider(
+        storage: storage,
+        secureStore: MemorySecureValueStore(),
+      );
+      await provider.load();
+      expect(
+        provider.officialChannelBaseUrl,
+        OfficialChannel.defaultRepositoryBaseUrl,
+      );
+      provider.dispose();
+    },
+  );
 
   test('self-hosted channel serves notices without touching GitHub', () async {
     final fixture = await SignedFeedFixture.create();

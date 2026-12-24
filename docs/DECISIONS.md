@@ -88,7 +88,7 @@ Registro de las decisiones que condicionan el código actual. Las decisiones his
 
 ## D-15 · Importación CSV/XLSX local, confirmada y atómica
 
-**Decisión:** Finanzas importa movimientos desde CSV/XLSX con cabeceras ES/EN, límites de 8 MiB comprimidos, 5.000 filas y preflight ZIP (64 MiB expandidos declarados, 4.096 entradas), vista previa de válidos/omitidos y parser Dart puro sin red. Las categorías desconocidas se crean automáticamente (respetando el tipo), y la transacción se guarda una sola vez con rollback de transacciones/categorías si falla. No hay detección de duplicados.
+**Decisión:** Finanzas importa movimientos desde CSV/XLSX con cabeceras ES/EN, límites de 8 MiB comprimidos, 5.000 filas y preflight ZIP (4.096 entradas, 64 MiB expandidos reales validados en un sink acotado), vista previa de válidos/omitidos y parser Dart puro sin red. Las categorías desconocidas se crean automáticamente (respetando el tipo), y la transacción se guarda una sola vez con rollback de transacciones/categorías si falla. No hay detección de duplicados.
 
 **Motivo:** permitir editar/exportar en hoja de cálculo y volver a importar de forma segura y predecible, sin añadir dependencias de red ni riesgo de escrituras parciales. La ausencia de deduplicación evita descartar movimientos legítimamente repetidos; la confirmación muestra el recuento. Ver [FINANCE_MODULE.md](FINANCE_MODULE.md).
 
@@ -106,12 +106,12 @@ Registro de las decisiones que condicionan el código actual. Las decisiones his
 
 ## D-18 · Documentación viva, enlazada y comprobada
 
-**Decisión:** la documentación pública se concentra en `docs/` con índice, guía funcional, arquitectura, mapa de código, modelo de seguridad, testing, troubleshooting y textos legales. Los enlaces relativos se validan con `check_doc_links.py` y cada documento nuevo se añade a `DEFAULT_TARGETS`; los textos legales vigentes son la versión 2.1 (23-12-2026) y cualquier cambio futuro debe reflejarse a la vez en la app y en la documentación.
+**Decisión:** la documentación pública se concentra en `docs/` con índice, guía funcional, arquitectura, mapa de código, modelo de seguridad, testing, troubleshooting y textos legales. Los enlaces relativos se validan con `check_doc_links.py` y cada documento nuevo se añade a `DEFAULT_TARGETS`; los textos legales vigentes son la versión 2.2 (24-12-2026) y cualquier cambio futuro debe reflejarse a la vez en la app y en la documentación.
 
 **Motivo:** que el repositorio sea auditable y que las afirmaciones de privacidad, seguridad y toolchain no se separen del código. Ver [docs/README.md](README.md) y [TESTING.md](TESTING.md).
 
-## D-19 · Textos legales v2.1 y visor de licencias dentro de la app
+## D-19 · Textos legales v2.2 y visor de licencias dentro de la app
 
-**Decisión:** la Política de privacidad (ES/EN), el Aviso legal y los Términos de uso del binario oficial se publican como versión 2.1 fechada el 23 de diciembre de 2026, se empaquetan como assets y se enlazan desde **Ajustes → Acerca de → Legal** para lectura sin conexión. Las licencias de terceros y de fuentes se muestran en un visor propio con buscador, agrupación y detalle, separado del visor de la licencia PolyForm de SGI.
+**Decisión:** la Política de privacidad (ES/EN), el Aviso legal y los Términos de uso del binario oficial se publican como versión 2.2 fechada el 24 de diciembre de 2026 (revisión documental y aclaraciones de diagnóstico, soporte, HTTPS/enlaces y certificado fijado), se empaquetan como assets y se enlazan desde **Ajustes → Acerca de → Legal** para lectura sin conexión. Las licencias de terceros y de fuentes se muestran en un visor propio con buscador, agrupación y detalle, separado del visor de la licencia PolyForm de SGI. El visor legal renderiza el Markdown de esos mismos archivos del repositorio (títulos, listas, énfasis, código y tablas legibles) y ofrece un enlace directo al archivo exacto en GitHub, de modo que no hay copias legales divergentes dentro de la app.
 
 **Motivo:** la app debe mostrar la política y las condiciones aplicables sin depender de que el repositorio o la red estén disponibles, y el cumplimiento de licencias de código abierto exige que el usuario pueda consultar cada paquete y fuente sin conexión. Ver [FUNCTIONAL_GUIDE.md](FUNCTIONAL_GUIDE.md) y [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
