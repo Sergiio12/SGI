@@ -624,7 +624,7 @@
         },
         {
           "title": "Textos legales v2.2 y visor legal renovado",
-          "details": "Política de privacidad (ES/EN), Aviso legal y Términos del binario oficial v2.2: más detalle sobre diagnóstico local, soporte por correo, HTTPS, enlaces externos y certificado fijado. El visor legal presenta Markdown formateado (títulos, listas, negritas, enlaces y tablas legibles), carga los mismos archivos docs/ del repositorio y ofrece un enlace directo a cada documento en GitHub.",
+          "details": "Política de privacidad, Aviso legal y Términos del binario oficial v2.2 (ES/EN): más detalle sobre diagnóstico local, soporte por correo, HTTPS, enlaces externos y certificado fijado. El visor legal presenta Markdown formateado (títulos, listas, negritas, enlaces y tablas legibles), carga los mismos archivos docs/ del repositorio y ofrece un enlace directo a cada documento en GitHub.",
           "category": "improvements"
         },
         {

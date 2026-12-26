@@ -28,9 +28,9 @@ class LegalDocumentScreen extends StatefulWidget {
       case LegalDocumentType.privacyPolicy:
         return english ? 'docs/PRIVACY_POLICY_EN.md' : 'docs/PRIVACY_POLICY.md';
       case LegalDocumentType.legalNotice:
-        return 'docs/LEGAL_NOTICE.md';
+        return english ? 'docs/LEGAL_NOTICE_EN.md' : 'docs/LEGAL_NOTICE.md';
       case LegalDocumentType.termsOfUse:
-        return 'docs/EULA_BINARIOS.md';
+        return english ? 'docs/EULA_BINARIOS_EN.md' : 'docs/EULA_BINARIOS.md';
     }
   }
 
@@ -44,9 +44,13 @@ class LegalDocumentScreen extends StatefulWidget {
             ? SgiProvenance.privacyPolicyUrlEn
             : SgiProvenance.privacyPolicyUrl;
       case LegalDocumentType.legalNotice:
-        return SgiProvenance.legalNoticeUrl;
+        return english
+            ? SgiProvenance.legalNoticeUrlEn
+            : SgiProvenance.legalNoticeUrl;
       case LegalDocumentType.termsOfUse:
-        return SgiProvenance.termsOfUseUrl;
+        return english
+            ? SgiProvenance.termsOfUseUrlEn
+            : SgiProvenance.termsOfUseUrl;
     }
   }
 

@@ -44,7 +44,7 @@
 > **Proyecto independiente.** SGI **no está afiliado a Silicon Graphics International (HPE)** ni a ninguna otra empresa, organización o aplicación que use el mismo acrónimo. «SGI» y «Sistema de Gestión Integral» se utilizan como nombres propios del proyecto; la licencia no concede derechos de marca.
 
 > [!WARNING]
-> **Software en fase beta — úsalo bajo tu responsabilidad.** SGI se encuentra todavía en **fase beta**. El desarrollador no se hace responsable de la pérdida de información ni de un uso indebido de la aplicación. Mantén tus propias copias de seguridad. Consulta el [Aviso legal](docs/LEGAL_NOTICE.md) y los [Términos de uso del binario oficial](docs/EULA_BINARIOS.md) para conocer las condiciones completas.
+> **Software en fase beta — úsalo bajo tu responsabilidad.** SGI se encuentra todavía en **fase beta**. El desarrollador no se hace responsable de la pérdida de información ni de un uso indebido de la aplicación. Mantén tus propias copias de seguridad. Consulta el [Aviso legal](docs/LEGAL_NOTICE.md) ([English](docs/LEGAL_NOTICE_EN.md)) y los [Términos de uso del binario oficial](docs/EULA_BINARIOS.md) ([English](docs/EULA_BINARIOS_EN.md)) para conocer las condiciones completas.
 
 ## ✨ ¿Qué es SGI?
 
@@ -178,7 +178,7 @@ Comprueba cualquier APK descargada con `apksigner verify --print-certs sgi-andro
 - **Diagnósticos y logs:** las builds release solo mantienen un buffer acotado de errores en memoria. Las builds de depuración (o con `SGI_INTERNAL_DIAGNOSTICS=true`) pueden escribir un log legible local y rotado; nunca en releases distribuidas. Ningún diagnóstico se envía automáticamente a un backend.
 - **Cadena de suministro:** las dependencias están bloqueadas en `pubspec.lock`, auditadas contra OSV (Pub y npm), documentadas con SBOM CycloneDX y el código propio lleva cabeceras SPDX. Las actions de CI están fijadas por SHA de commit y los checkouts no persisten credenciales.
 
-Lee la [Política de privacidad](docs/PRIVACY_POLICY.md) ([English](docs/PRIVACY_POLICY_EN.md)) completa, el [Inventario técnico de privacidad](docs/PRIVACY_DATA_INVENTORY.md) y el [Modelo de seguridad](docs/SECURITY_MODEL.md). Los documentos legales se incluyen en la app desde los archivos `docs/` del repositorio: **Ajustes → Acerca de → Legal** los presenta sin conexión con Markdown formateado y un enlace directo **Ver en el repositorio** al archivo exacto de GitHub.
+Lee la [Política de privacidad](docs/PRIVACY_POLICY.md) ([English](docs/PRIVACY_POLICY_EN.md)) completa, el [Inventario técnico de privacidad](docs/PRIVACY_DATA_INVENTORY.md) y el [Modelo de seguridad](docs/SECURITY_MODEL.md). Los documentos legales se incluyen en la app desde los archivos `docs/` del repositorio (originales en español con traducciones al inglés de cortesía): **Ajustes → Acerca de → Legal** los presenta sin conexión con Markdown formateado y un enlace directo **Ver en el repositorio** al archivo exacto de GitHub.
 
 ### Actualizaciones y canal firmado
 
@@ -271,7 +271,7 @@ El script inyecta `SGI_BUILD_COMMIT` y `SGI_BUILD_VERSION`, escribe APK versiona
 | [Arquitectura](docs/ARCHITECTURE.md) · [Mapa del código](docs/CODE_MAP.md) · [Decisiones](docs/DECISIONS.md) | Cómo está construida la app y dónde vive cada responsabilidad |
 | [Modelo de seguridad](docs/SECURITY_MODEL.md) · [Diseño SGIENC03](docs/SGIENC03_DESIGN.md) | Modelo de amenazas, formatos criptográficos, claves, copias y riesgos residuales |
 | [Inventario técnico de privacidad](docs/PRIVACY_DATA_INVENTORY.md) | Cada archivo local, host, permiso y flujo de red |
-| [Política de privacidad](docs/PRIVACY_POLICY.md) / [EN](docs/PRIVACY_POLICY_EN.md) · [Aviso legal](docs/LEGAL_NOTICE.md) · [Términos del binario](docs/EULA_BINARIOS.md) | Los textos legales incluidos en la app (v2.2, 24 de diciembre de 2026) |
+| [Política de privacidad](docs/PRIVACY_POLICY.md) / [EN](docs/PRIVACY_POLICY_EN.md) · [Aviso legal](docs/LEGAL_NOTICE.md) / [EN](docs/LEGAL_NOTICE_EN.md) · [Términos del binario](docs/EULA_BINARIOS.md) / [EN](docs/EULA_BINARIOS_EN.md) | Los textos legales incluidos en la app (originales en español; traducciones al inglés de cortesía; v2.2, 24 de diciembre de 2026) |
 | [Licencias](docs/LICENSING.md) · [Procedencia](docs/PROVENANCE.md) · [Changelog](CHANGELOG.md) | PolyForm Noncommercial 1.0.0, avisos de terceros, huella de autoría e historial de versiones |
 | [Revisión de proveedores](docs/PROVIDER_TERMS_REVIEW.md) · [Revisión de marca](docs/TRADEMARK_REVIEW.md) · [Revisión legal](docs/LEGAL_ES.md) | Obligaciones de servicios externos, riesgo de nombre y acciones de cumplimiento abiertas |
 | [Testing](docs/TESTING.md) · [Resolución de problemas](docs/TROUBLESHOOTING.md) | Estrategia de calidad, FAQ y recuperación |

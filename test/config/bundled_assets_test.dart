@@ -13,7 +13,9 @@ void main() {
       'docs/PRIVACY_POLICY.md',
       'docs/PRIVACY_POLICY_EN.md',
       'docs/LEGAL_NOTICE.md',
+      'docs/LEGAL_NOTICE_EN.md',
       'docs/EULA_BINARIOS.md',
+      'docs/EULA_BINARIOS_EN.md',
     ]) {
       final text = await rootBundle.loadString(asset);
       expect(text.trim(), isNotEmpty, reason: asset);

@@ -34,8 +34,10 @@ Este directorio reúne la documentación técnica, funcional, legal y operativa 
 
 - [Política de privacidad](PRIVACY_POLICY.md) — v2.2, texto auténtico en español (responsable, datos locales, permisos, proveedores externos, transferencias, conservación, derechos, seguridad y contacto).
 - [Privacy policy](PRIVACY_POLICY_EN.md) — traducción de cortesía al inglés.
-- [Aviso legal](LEGAL_NOTICE.md) — titularidad, licencia, uso de la app, privacidad, responsabilidad, jurisdicción y contacto.
-- [Términos de uso del binario oficial](EULA_BINARIOS.md) — condiciones para la APK oficial distribuida desde GitHub Releases; el código fuente se rige por PolyForm Noncommercial 1.0.0 (v2.2).
+- [Aviso legal](LEGAL_NOTICE.md) — v2.2, texto auténtico en español (titularidad, licencia, uso de la app, privacidad, responsabilidad, jurisdicción y contacto).
+- [Legal notice (English)](LEGAL_NOTICE_EN.md) — traducción de cortesía al inglés.
+- [Términos de uso del binario oficial](EULA_BINARIOS.md) — v2.2, texto auténtico en español (condiciones para la APK oficial distribuida desde GitHub Releases; el código fuente se rige por PolyForm Noncommercial 1.0.0).
+- [Official binary terms of use (English)](EULA_BINARIOS_EN.md) — traducción de cortesía al inglés.
 - [Revisión legal (UE)](LEGAL_ES.md) — análisis técnico-jurídico y acciones externas abiertas. **No es un dictamen ni sustituye a un abogado.**
 - [Licenciamiento](LICENSING.md) — PolyForm Noncommercial 1.0.0, source-available, no OSI open source.
 - [Inventario técnico de datos y privacidad](PRIVACY_DATA_INVENTORY.md) — datos locales, hosts, permisos, cachés, exportaciones y solicitudes externas.
@@ -69,5 +71,5 @@ Este directorio reúne la documentación técnica, funcional, legal y operativa 
 - Los documentos viven en `docs/` (salvo README raíz, licencia/avisos, contribución/conducta/seguridad/soporte y documentos de ayuda).
 - Los enlaces internos son relativos y se comprueban con `python3 scripts/checks/check_doc_links.py`; al añadir un documento, inclúyelo en `DEFAULT_TARGETS` de `scripts/checks/check_doc_links.py` y enlázalo desde este índice.
 - Las afirmaciones técnicas se contrastan con el código y los checks de `scripts/checks/`; las fechas de revisión indican el corte, no una certificación.
-- Los textos legales vigentes son los de `PRIVACY_POLICY.md`, `PRIVACY_POLICY_EN.md`, `LEGAL_NOTICE.md` y `EULA_BINARIOS.md`; cualquier cambio futuro debe reflejarse también en la app y en `assets/changelog.json`/docs relacionados.
+- Los textos legales vigentes son los de `PRIVACY_POLICY.md`, `LEGAL_NOTICE.md` y `EULA_BINARIOS.md` (originales en español, auténticos) y sus traducciones de cortesía `PRIVACY_POLICY_EN.md`, `LEGAL_NOTICE_EN.md` y `EULA_BINARIOS_EN.md`; cualquier cambio futuro debe reflejarse también en la app, en ambos idiomas y en `assets/changelog.json`/docs relacionados.
 - El material local no versionado (por ejemplo `.aiagents/`, sesiones de agentes o auditorías en bruto) no forma parte de la documentación pública. Los informes históricos retirados quedan fuera de este repositorio (archivo privado del mantenedor) y el [CHANGELOG](../CHANGELOG.md) resume las versiones.

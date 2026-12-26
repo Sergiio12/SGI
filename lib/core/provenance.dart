@@ -34,8 +34,12 @@ abstract final class SgiProvenance {
       '$repository/blob/HEAD/docs/PRIVACY_POLICY_EN.md';
   static const String legalNoticeUrl =
       '$repository/blob/HEAD/docs/LEGAL_NOTICE.md';
+  static const String legalNoticeUrlEn =
+      '$repository/blob/HEAD/docs/LEGAL_NOTICE_EN.md';
   static const String termsOfUseUrl =
       '$repository/blob/HEAD/docs/EULA_BINARIOS.md';
+  static const String termsOfUseUrlEn =
+      '$repository/blob/HEAD/docs/EULA_BINARIOS_EN.md';
   static const String copyrightYear = '2026';
   static const String spdxCopyright =
       'SPDX-FileCopyrightText: 2026 Sergio Asensio Rodriguez';

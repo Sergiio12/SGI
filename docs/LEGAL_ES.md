@@ -1,7 +1,7 @@
 # SGI · revisión legal para publicación pública (UE)
 
 **Fecha:** 1 de diciembre de 2026 · **Última revisión:** 24 de diciembre de 2026
-**Alcance:** revisión técnica y documental del repositorio y de la app antes de distribuir la APK directamente desde GitHub Releases. **No es un dictamen jurídico ni sustituye a un abogado.** Los textos legales publicados en `docs/` están en versión 2.2 (24-12-2026): [Política de privacidad](PRIVACY_POLICY.md) ([EN](PRIVACY_POLICY_EN.md)), [Aviso legal](LEGAL_NOTICE.md) y [Términos del binario](EULA_BINARIOS.md).
+**Alcance:** revisión técnica y documental del repositorio y de la app antes de distribuir la APK directamente desde GitHub Releases. **No es un dictamen jurídico ni sustituye a un abogado.** Los textos legales publicados en `docs/` están en versión 2.2 (24-12-2026): [Política de privacidad](PRIVACY_POLICY.md) ([EN](PRIVACY_POLICY_EN.md)), [Aviso legal](LEGAL_NOTICE.md) ([EN](LEGAL_NOTICE_EN.md)) y [Términos del binario](EULA_BINARIOS.md) ([EN](EULA_BINARIOS_EN.md)); las versiones en inglés son traducciones de cortesía y prevalece el texto español.
 
 ## 1. Conclusión ejecutiva
 

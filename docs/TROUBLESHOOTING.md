@@ -112,6 +112,6 @@ El menú de exportación de Finanzas genera PDF individual o XLSX del mes, filtr
 - **¿SGI puede recuperar mis datos?** No: no hay servidor ni acceso a tus registros. Soporte no pide contenido personal ni frases de paso.
 - **¿Cómo reporto una vulnerabilidad?** Usa el canal privado de [SECURITY.md](../SECURITY.md), no un issue público.
 - **¿Puedo usar claves de API propias?** Sí, se guardan cifradas en `settings.json` y se envían solo al proveedor correspondiente cuando usas esa función. No son secretos de servidor.
-- **¿Dónde están las condiciones legales?** En la app, **Ajustes → Acerca de → Legal** (sin conexión), y en el repositorio: [PRIVACY_POLICY.md](PRIVACY_POLICY.md), [LEGAL_NOTICE.md](LEGAL_NOTICE.md), [EULA_BINARIOS.md](EULA_BINARIOS.md) y [LICENSING.md](LICENSING.md).
+- **¿Dónde están las condiciones legales?** En la app, **Ajustes → Acerca de → Legal** (sin conexión), y en el repositorio: [PRIVACY_POLICY.md](PRIVACY_POLICY.md) ([EN](PRIVACY_POLICY_EN.md)), [LEGAL_NOTICE.md](LEGAL_NOTICE.md) ([EN](LEGAL_NOTICE_EN.md)), [EULA_BINARIOS.md](EULA_BINARIOS.md) ([EN](EULA_BINARIOS_EN.md)) y [LICENSING.md](LICENSING.md).
 
 Más detalle técnico: [FUNCTIONAL_GUIDE.md](FUNCTIONAL_GUIDE.md), [ARCHITECTURE.md](ARCHITECTURE.md), [PRIVACY_DATA_INVENTORY.md](PRIVACY_DATA_INVENTORY.md), [SECURITY_MODEL.md](SECURITY_MODEL.md) y [SUPPORT.md](../SUPPORT.md).

@@ -33,10 +33,21 @@ void main() {
     );
     expect(
       LegalDocumentScreen.assetFor(
+        LegalDocumentType.legalNotice,
+        english: true,
+      ),
+      'docs/LEGAL_NOTICE_EN.md',
+    );
+    expect(
+      LegalDocumentScreen.assetFor(
         LegalDocumentType.termsOfUse,
         english: false,
       ),
       'docs/EULA_BINARIOS.md',
+    );
+    expect(
+      LegalDocumentScreen.assetFor(LegalDocumentType.termsOfUse, english: true),
+      'docs/EULA_BINARIOS_EN.md',
     );
     expect(
       LegalDocumentScreen.repositoryUrlFor(
@@ -61,10 +72,24 @@ void main() {
     );
     expect(
       LegalDocumentScreen.repositoryUrlFor(
+        LegalDocumentType.legalNotice,
+        english: true,
+      ),
+      SgiProvenance.legalNoticeUrlEn,
+    );
+    expect(
+      LegalDocumentScreen.repositoryUrlFor(
         LegalDocumentType.termsOfUse,
         english: false,
       ),
       SgiProvenance.termsOfUseUrl,
+    );
+    expect(
+      LegalDocumentScreen.repositoryUrlFor(
+        LegalDocumentType.termsOfUse,
+        english: true,
+      ),
+      SgiProvenance.termsOfUseUrlEn,
     );
   });
 
@@ -96,25 +121,39 @@ void main() {
     expect(find.byTooltip('Ver en el repositorio'), findsOneWidget);
   });
 
-  testWidgets('serves the English privacy policy asset in English locale', (
+  testWidgets('serves the English legal assets in English locale', (
     tester,
   ) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        locale: Locale('en'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: LegalDocumentScreen(type: LegalDocumentType.privacyPolicy),
-      ),
-    );
-    await tester.pumpAndSettle();
+    Future<void> pumpDocument(LegalDocumentType type) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: LegalDocumentScreen(key: ValueKey(type), type: type),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
 
-    final plain = tester
+    String plainText() => tester
         .widgetList<RichText>(find.byType(RichText))
         .map((widget) => widget.text.toPlainText())
         .join('\n');
-    expect(plain, contains('SGI Privacy Policy'));
-    expect(plain, contains('Version: 2.2'));
+
+    await pumpDocument(LegalDocumentType.privacyPolicy);
+    expect(plainText(), contains('SGI Privacy Policy'));
+    expect(plainText(), contains('Version: 2.2'));
+    expect(find.text('View in repository'), findsWidgets);
+
+    await pumpDocument(LegalDocumentType.legalNotice);
+    expect(plainText(), contains('SGI Legal Notice'));
+    expect(plainText(), contains('Version: 2.2'));
+    expect(find.text('View in repository'), findsWidgets);
+
+    await pumpDocument(LegalDocumentType.termsOfUse);
+    expect(plainText(), contains('SGI Official Binary Terms of Use'));
+    expect(plainText(), contains('Version: 2.2'));
     expect(find.text('View in repository'), findsWidgets);
   });
 }

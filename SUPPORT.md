@@ -72,7 +72,7 @@ Use the private channel in [SECURITY.md](SECURITY.md) — not public issues.
 - [Functional guide](docs/FUNCTIONAL_GUIDE.md) — what each module does.
 - [Architecture](docs/ARCHITECTURE.md) and [Code map](docs/CODE_MAP.md) — how storage, search, startup and code are organised.
 - [Security model](docs/SECURITY_MODEL.md) and [Testing](docs/TESTING.md) — protections, limits and quality gates.
-- [Privacy Policy](docs/PRIVACY_POLICY.md) and [Legal Notice](docs/LEGAL_NOTICE.md).
+- [Privacy Policy](docs/PRIVACY_POLICY.md) / [EN](docs/PRIVACY_POLICY_EN.md) and [Legal Notice](docs/LEGAL_NOTICE.md) / [EN](docs/LEGAL_NOTICE_EN.md).
 - [Privacy data inventory](docs/PRIVACY_DATA_INVENTORY.md) — what leaves the
   device, and to which provider, per optional feature.
 

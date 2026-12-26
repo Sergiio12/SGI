@@ -2,7 +2,7 @@
 
 Esta lista cubre la distribución actual: **repositorio público en GitHub y APK firmadas en la sección Releases**. No equivale a una certificación, pentest ni aprobación de terceros. Para revisar la apertura del repositorio usa la [checklist de publicación pública](PUBLIC_RELEASE_CHECKLIST.md).
 
-Los textos legales vigentes son la [Política de privacidad](PRIVACY_POLICY.md) ([EN](PRIVACY_POLICY_EN.md)), el [Aviso legal](LEGAL_NOTICE.md) y los [Términos de uso del binario oficial](EULA_BINARIOS.md), versión 2.2 (24 de diciembre de 2026), incluidos en la app y legibles desde **Ajustes → Acerca de → Legal**.
+Los textos legales vigentes son la [Política de privacidad](PRIVACY_POLICY.md) ([EN](PRIVACY_POLICY_EN.md)), el [Aviso legal](LEGAL_NOTICE.md) ([EN](LEGAL_NOTICE_EN.md)) y los [Términos de uso del binario oficial](EULA_BINARIOS.md) ([EN](EULA_BINARIOS_EN.md)), versión 2.2 (24 de diciembre de 2026), incluidos en la app y legibles desde **Ajustes → Acerca de → Legal** (español auténtico y traducciones al inglés de cortesía).
 
 ## Decisiones y datos del titular
 

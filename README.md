@@ -44,7 +44,7 @@
 > **Independent project.** SGI is **not affiliated with Silicon Graphics International (HPE)** or any other company, organisation or app using the same acronym. «SGI» and «Sistema de Gestión Integral» are used as the project's own names; the licence grants no trademark rights.
 
 > [!WARNING]
-> **Beta software — use at your own risk.** SGI is still in **beta**. The developer is not liable for any loss of information or data, or for any improper use of the app. Keep your own backups. See the [Legal notice](docs/LEGAL_NOTICE.md) and the [Binary terms](docs/EULA_BINARIOS.md) (in Spanish) for the full terms.
+> **Beta software — use at your own risk.** SGI is still in **beta**. The developer is not liable for any loss of information or data, or for any improper use of the app. Keep your own backups. See the [Legal notice](docs/LEGAL_NOTICE.md) ([English](docs/LEGAL_NOTICE_EN.md)) and the [Binary terms](docs/EULA_BINARIOS.md) ([English](docs/EULA_BINARIOS_EN.md)) for the full terms.
 
 ## ✨ What is SGI?
 
@@ -178,7 +178,7 @@ Check any downloaded APK with `apksigner verify --print-certs sgi-android-arm64-
 - **Diagnostics and logs:** release builds keep a bounded in-memory error buffer only. Debug builds (or builds with `SGI_INTERNAL_DIAGNOSTICS=true`) may write a local rotated readable log; never in distributed releases. No diagnostics are sent automatically to any backend.
 - **Supply chain:** dependencies are locked in `pubspec.lock`, scanned against OSV (Pub and npm), tracked with a CycloneDX SBOM, and source files carry SPDX headers. CI actions are pinned by commit SHA and checkouts do not persist credentials.
 
-Read the full [Privacy Policy](docs/PRIVACY_POLICY.md) ([English](docs/PRIVACY_POLICY_EN.md)), the technical [Privacy Data Inventory](docs/PRIVACY_DATA_INVENTORY.md) and the [Security Model](docs/SECURITY_MODEL.md). The legal documents are bundled in the app from the repository's `docs/` files: **Settings → About → Legal** renders them offline with formatted Markdown and a direct **View in repository** link to the exact GitHub file.
+Read the full [Privacy Policy](docs/PRIVACY_POLICY.md) ([English](docs/PRIVACY_POLICY_EN.md)), the technical [Privacy Data Inventory](docs/PRIVACY_DATA_INVENTORY.md) and the [Security Model](docs/SECURITY_MODEL.md). The legal documents are bundled in the app from the repository's `docs/` files (Spanish originals with courtesy English translations): **Settings → About → Legal** renders them offline with formatted Markdown and a direct **View in repository** link to the exact GitHub file.
 
 ### Updates and the signed channel
 
@@ -271,7 +271,7 @@ The script injects `SGI_BUILD_COMMIT` and `SGI_BUILD_VERSION`, writes versioned 
 | [Architecture](docs/ARCHITECTURE.md) · [Code map](docs/CODE_MAP.md) · [Decisions](docs/DECISIONS.md) | How the app is built and where each responsibility lives |
 | [Security model](docs/SECURITY_MODEL.md) · [SGIENC03 design](docs/SGIENC03_DESIGN.md) | Threat model, crypto formats, keys, backups and residual risks |
 | [Privacy data inventory](docs/PRIVACY_DATA_INVENTORY.md) | Every local file, host, permission and network flow |
-| [Privacy Policy](docs/PRIVACY_POLICY.md) / [EN](docs/PRIVACY_POLICY_EN.md) · [Legal Notice](docs/LEGAL_NOTICE.md) · [Binary terms](docs/EULA_BINARIOS.md) | The legal texts bundled in the app (v2.2, 24 December 2026) |
+| [Privacy Policy](docs/PRIVACY_POLICY.md) / [EN](docs/PRIVACY_POLICY_EN.md) · [Legal Notice](docs/LEGAL_NOTICE.md) / [EN](docs/LEGAL_NOTICE_EN.md) · [Binary terms](docs/EULA_BINARIOS.md) / [EN](docs/EULA_BINARIOS_EN.md) | The legal texts bundled in the app (Spanish originals; English courtesy translations; v2.2, 24 December 2026) |
 | [Licensing](docs/LICENSING.md) · [Provenance](docs/PROVENANCE.md) · [Changelog](CHANGELOG.md) | PolyForm Noncommercial 1.0.0, third-party notices, authorship fingerprint and release history |
 | [Provider terms review](docs/PROVIDER_TERMS_REVIEW.md) · [Trademark review](docs/TRADEMARK_REVIEW.md) · [Legal review](docs/LEGAL_ES.md) | External-service obligations, name risk and open compliance actions |
 | [Testing](docs/TESTING.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) | Quality strategy, FAQ and recovery |
