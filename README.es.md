@@ -43,6 +43,9 @@
 > [!NOTE]
 > **Proyecto independiente.** SGI **no está afiliado a Silicon Graphics International (HPE)** ni a ninguna otra empresa, organización o aplicación que use el mismo acrónimo. «SGI» y «Sistema de Gestión Integral» se utilizan como nombres propios del proyecto; la licencia no concede derechos de marca.
 
+> [!WARNING]
+> **Software en fase beta — úsalo bajo tu responsabilidad.** SGI se encuentra todavía en **fase beta**. El desarrollador no se hace responsable de la pérdida de información ni de un uso indebido de la aplicación. Mantén tus propias copias de seguridad. Consulta el [Aviso legal](docs/LEGAL_NOTICE.md) y los [Términos de uso del binario oficial](docs/EULA_BINARIOS.md) para conocer las condiciones completas.
+
 ## ✨ ¿Qué es SGI?
 
 **SGI (Sistema de Gestión Integral)** es una aplicación Flutter construida alrededor de una idea: **tus datos personales deben seguir siendo tuyos — en tu dispositivo, cifrados en reposo y utilizables sin conexión a internet**.
@@ -277,7 +280,7 @@ El script inyecta `SGI_BUILD_COMMIT` y `SGI_BUILD_VERSION`, escribe APK versiona
 
 ## 🧭 Estado del proyecto y hoja de ruta
 
-SGI se desarrolla de forma activa como proyecto personal source-available. La línea actual es **8.0.3**; las APK firmadas de Android se publican como recursos en la sección GitHub Releases de este repositorio (ver [Descargar APK](#-descargar-apk)). Este repositorio es el único canal oficial de distribución y los textos legales v2.2 están incluidos en la app y en el repositorio.
+SGI se encuentra en **fase beta** y se desarrolla de forma activa como proyecto personal source-available. La línea actual es **8.0.3**; las APK firmadas de Android se publican como recursos en la sección GitHub Releases de este repositorio (ver [Descargar APK](#-descargar-apk)). Este repositorio es el único canal oficial de distribución y los textos legales v2.2 están incluidos en la app y en el repositorio.
 
 **Fuera de alcance por ahora:** cuentas de usuario, backend propio, sincronización en la nube, API REST, funciones de IA, mapas offline, widgets nativos de pantalla de inicio (la pantalla Widgets de Ajustes es una vista previa) y una build Web soportada. La app es local-first por decisión de diseño.
 

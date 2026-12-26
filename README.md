@@ -43,6 +43,9 @@
 > [!NOTE]
 > **Independent project.** SGI is **not affiliated with Silicon Graphics International (HPE)** or any other company, organisation or app using the same acronym. «SGI» and «Sistema de Gestión Integral» are used as the project's own names; the licence grants no trademark rights.
 
+> [!WARNING]
+> **Beta software — use at your own risk.** SGI is still in **beta**. The developer is not liable for any loss of information or data, or for any improper use of the app. Keep your own backups. See the [Legal notice](docs/LEGAL_NOTICE.md) and the [Binary terms](docs/EULA_BINARIOS.md) (in Spanish) for the full terms.
+
 ## ✨ What is SGI?
 
 **SGI (Sistema de Gestión Integral)** is a Flutter application built around one idea: **your personal data should stay yours — on your device, encrypted at rest and usable without an internet connection**.
@@ -277,7 +280,7 @@ The script injects `SGI_BUILD_COMMIT` and `SGI_BUILD_VERSION`, writes versioned 
 
 ## 🧭 Project status and roadmap
 
-SGI is actively developed as a source-available personal project. The current release line is **8.0.3**; signed Android APKs are published as assets in this repository's GitHub Releases (see [Download APK](#-download-apk)). This repository is the only official distribution channel, and the legal texts v2.2 are bundled in the app and repository.
+SGI is in **beta** and actively developed as a source-available personal project. The current release line is **8.0.3**; signed Android APKs are published as assets in this repository's GitHub Releases (see [Download APK](#-download-apk)). This repository is the only official distribution channel, and the legal texts v2.2 are bundled in the app and repository.
 
 **Not in scope right now:** user accounts, a first-party backend, cloud sync, a REST API, AI features, offline maps, native home-screen widgets (the Widgets settings page is a preview) and a supported Web build. The app is intentionally local-first instead.
 
