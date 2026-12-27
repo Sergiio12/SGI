@@ -1,0 +1,8 @@
+{
+  "schema": 2,
+  "keyId": "sgi-8a260e407e4b996a",
+  "issuedAt": "2026-12-27T22:50:48Z",
+  "serial": 1,
+  "payload": "{\n  \"version\": 1,\n  \"notifications\": []\n}",
+  "signature": "DexShEIHr0SFdMRCrnxZAktohUWjX/XI7BFW8d9sbgUrehpcJXqHyHD3khg//kH86/FwTDqKKwtu1KP+nqbTBw=="
+}
