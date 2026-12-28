@@ -7,25 +7,7 @@ import 'package:flutter/material.dart';
 import '../config/design/app_colors.dart';
 import '../config/design/tokens.dart';
 import '../l10n/app_localizations.dart';
-import '../services/app_control_service.dart';
 import '../utils/haptic_helper.dart';
-
-const Map<String, String> _captureModuleIds = <String, String>{
-  'task': 'tasks',
-  'note': 'notes',
-  'project': 'projects',
-  'goal': 'goals',
-  'diary': 'diary',
-  'finance': 'finance',
-  'trip': 'trips',
-};
-
-/// Whether the signed app-control feed currently allows creating [type].
-bool isQuickCaptureEnabled(String type) {
-  final moduleId = _captureModuleIds[type];
-  return moduleId == null ||
-      AppControlService.current.value.isModuleEnabled(moduleId);
-}
 
 /// Floating action button that opens the capture menu.
 ///
@@ -109,7 +91,6 @@ class _QuickCaptureMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = BrainColors.of(context);
     final l10n = AppLocalizations.of(context);
-    final showTask = isQuickCaptureEnabled('task');
     final destinations = <_CaptureDestination>[
       _CaptureDestination(
         type: 'note',
@@ -147,7 +128,7 @@ class _QuickCaptureMenu extends StatelessWidget {
         label: l10n.trip,
         color: colors.cyan,
       ),
-    ].where((destination) => isQuickCaptureEnabled(destination.type)).toList();
+    ];
     return SafeArea(
       top: false,
       child: SingleChildScrollView(
@@ -207,9 +188,8 @@ class _QuickCaptureMenu extends StatelessWidget {
               ],
             ),
             const SizedBox(height: BrainSpacing.md),
-            if (showTask)
-              _PrimaryCaptureTile(onTap: () => _select(context, 'task')),
-            if (showTask) const SizedBox(height: BrainSpacing.lg),
+            _PrimaryCaptureTile(onTap: () => _select(context, 'task')),
+            const SizedBox(height: BrainSpacing.lg),
             if (destinations.isNotEmpty)
               LayoutBuilder(
                 builder: (context, constraints) {

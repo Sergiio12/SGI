@@ -13728,36 +13728,6 @@ abstract class AppLocalizations {
   /// **'The 24-hour update window has ended. The app will stay locked until you install the new version.'**
   String get updatePolicyGraceExpired;
 
-  /// No description provided for @appMaintenanceTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Maintenance in progress'**
-  String get appMaintenanceTitle;
-
-  /// No description provided for @appMaintenanceMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'The app is temporarily under maintenance. Please try again in a few minutes.'**
-  String get appMaintenanceMessage;
-
-  /// No description provided for @appMaintenanceRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Check again'**
-  String get appMaintenanceRetry;
-
-  /// No description provided for @moduleDisabledTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Module disabled'**
-  String get moduleDisabledTitle;
-
-  /// No description provided for @moduleDisabledMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'The administrator has temporarily disabled {module}.'**
-  String moduleDisabledMessage(String module);
-
   /// No description provided for @detailPlanning.
   ///
   /// In en, this message translates to:

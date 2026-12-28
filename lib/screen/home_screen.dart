@@ -20,7 +20,6 @@ import '../providers/notes_provider.dart';
 import '../providers/goals_provider.dart';
 import '../providers/trips_provider.dart';
 import '../providers/settings_provider.dart';
-import '../services/app_control_service.dart';
 import '../providers/diary_provider.dart';
 import '../providers/finance_provider.dart';
 import '../services/changelog_service.dart';
@@ -149,7 +148,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // before the first header is built.
     collectionHeaderCollapsed.value = settings.collectionHeadersCollapsed;
     collectionHeaderCollapsed.addListener(_onCollectionHeaderCollapsedChanged);
-    AppControlService.current.addListener(_onAppControlChanged);
     unawaited(_loadCachedOfficialNotifications());
     WidgetsBinding.instance.addPostFrameCallback((_) {
       NotificationService.openPendingNotificationRoute();
@@ -173,7 +171,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     collectionHeaderCollapsed.removeListener(
       _onCollectionHeaderCollapsedChanged,
     );
-    AppControlService.current.removeListener(_onAppControlChanged);
     WidgetsBinding.instance.removeObserver(this);
     AppNavigation.activeTabId.removeListener(_onExternalTabRequest);
     super.dispose();
@@ -193,11 +190,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         collectionHeaderCollapsed.value,
       ),
     );
-  }
-
-  void _onAppControlChanged() {
-    if (!mounted) return;
-    setState(() {});
   }
 
   @override
@@ -288,9 +280,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       // Do not eagerly mount every module. Some screens request permissions or
       // load external collections in initState; they should stay lazy until the
       // user visits them for the first time.
-      screen: AppControlService.current.value.isModuleEnabled(tab.id)
-          ? (_screenCache[tab.id] ?? const SizedBox.shrink())
-          : _ModuleDisabledScreen(moduleId: tab.id),
+      screen: _screenCache[tab.id] ?? const SizedBox.shrink(),
     );
   }
 
@@ -322,7 +312,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   void _handleQuickCapture(String type) {
-    if (!isQuickCaptureEnabled(type)) return;
     switch (type) {
       case 'task':
         unawaited(_showQuickTaskDialog());
@@ -488,8 +477,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         final isFinance = currentTab.id == 'finance';
         // Calendar already has its own day creation action and tap-to-create
         // slots; a second floating button would cover it at the fold.
-        final ownsCreationAction =
-            isFinance || currentTab.id == 'calendar';
+        final ownsCreationAction = isFinance || currentTab.id == 'calendar';
         // Read it from the LayoutBuilder's own context: Provider only allows
         // select during the build of that widget, not from the State's context
         // while the builder runs during layout.
@@ -593,7 +581,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       'finance',
       'trip',
     ];
-    if (!captureTypes.any(isQuickCaptureEnabled)) {
+    if (captureTypes.isEmpty) {
       return const SizedBox.shrink();
     }
     final animate = !MediaQuery.of(context).disableAnimations;
@@ -995,66 +983,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// Safe placeholder shown when the remote control disables a module.
-class _ModuleDisabledScreen extends StatelessWidget {
-  final String moduleId;
-
-  const _ModuleDisabledScreen({required this.moduleId});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final colors = BrainColors.of(context);
-    final label = AppNavTabs.byId(moduleId).label(l10n);
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(32),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 420),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 72,
-                height: 72,
-                decoration: BoxDecoration(
-                  color: colors.orange.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(22),
-                ),
-                child: Icon(
-                  Icons.lock_outline_rounded,
-                  size: 34,
-                  color: colors.orange,
-                ),
-              ),
-              const SizedBox(height: 18),
-              Text(
-                l10n.moduleDisabledTitle,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  color: colors.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                l10n.moduleDisabledMessage(label),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 13.5,
-                  height: 1.45,
-                  color: colors.textSecondary,
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

@@ -3417,18 +3417,6 @@
   },
   "updatePolicyGraceNote": "Tienes un máximo de 24 horas para actualizar. Si el plazo termina sin actualizar, la aplicación se bloqueará por completo.",
   "updatePolicyGraceExpired": "El plazo de 24 horas para actualizar ha terminado. La aplicación permanecerá bloqueada hasta que instales la nueva versión.",
-  "appMaintenanceTitle": "Mantenimiento en curso",
-  "appMaintenanceMessage": "La aplicación está temporalmente en mantenimiento. Vuelve a intentarlo en unos minutos.",
-  "appMaintenanceRetry": "Comprobar de nuevo",
-  "moduleDisabledTitle": "Módulo desactivado",
-  "moduleDisabledMessage": "El administrador ha desactivado «{module}» temporalmente.",
-  "@moduleDisabledMessage": {
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
-  },
   "detailPlanning": "Planificación",
   "detailPace": "Ritmo y proyección",
   "detailRemaining": "Restante",

@@ -234,19 +234,11 @@ void main() {
         fetchedAt: DateTime.utc(2026, 12, 14),
       );
       await provider.markUpdateManifestSerial(9);
-      await provider.cacheAppControl(
-        '{"old":true}',
-        serial: 4,
-        checkedAt: DateTime.utc(2026, 12, 14),
-      );
       await provider.setOfficialChannelBaseUrl(_base);
       expect(provider.officialChannelBaseUrl, _base);
       expect(provider.officialNotificationsCache, isEmpty);
       expect(provider.updateManifestCache, isEmpty);
       expect(provider.lastUpdateManifestSerial, 0);
-      expect(provider.appControlCache, isEmpty);
-      expect(provider.lastAppControlSerial, 0);
-      expect(provider.appControlCachedAt, isNull);
       provider.dispose();
     },
   );

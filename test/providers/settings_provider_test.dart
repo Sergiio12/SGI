@@ -10,7 +10,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:second_brain/config/design/typography.dart';
 import 'package:second_brain/config/theme.dart';
 import 'package:second_brain/providers/settings_provider.dart';
-import 'package:second_brain/services/app_control_service.dart';
 import 'package:second_brain/services/data_source_settings.dart';
 import 'package:second_brain/services/notification_service.dart';
 import 'package:second_brain/services/storage/settings_storage.dart';
@@ -98,32 +97,35 @@ void main() {
       expect(DataSources.current.media, MediaApiSource.builtIn);
     });
 
-    test('secure screen is opt-in and legacy defaults migrate to off', () async {
-      final engine = InMemoryStorageEngine();
-      const settingsPath =
-          '${StorageConfig.metadataDir}/${StorageConfig.settingsFile}';
-      await engine.writeString(
-        settingsPath,
-        jsonEncode({'secure_screen': true, 'theme_mode': 'dark'}),
-      );
-      final legacy = _createTestProvider(engine: engine);
-      addTearDown(legacy.dispose);
-      await legacy.load();
-      expect(legacy.secureScreen, isFalse);
-      await legacy.flush();
+    test(
+      'secure screen is opt-in and legacy defaults migrate to off',
+      () async {
+        final engine = InMemoryStorageEngine();
+        const settingsPath =
+            '${StorageConfig.metadataDir}/${StorageConfig.settingsFile}';
+        await engine.writeString(
+          settingsPath,
+          jsonEncode({'secure_screen': true, 'theme_mode': 'dark'}),
+        );
+        final legacy = _createTestProvider(engine: engine);
+        addTearDown(legacy.dispose);
+        await legacy.load();
+        expect(legacy.secureScreen, isFalse);
+        await legacy.flush();
 
-      final reloaded = _createTestProvider(engine: engine);
-      addTearDown(reloaded.dispose);
-      await reloaded.load();
-      expect(reloaded.secureScreen, isFalse);
+        final reloaded = _createTestProvider(engine: engine);
+        addTearDown(reloaded.dispose);
+        await reloaded.load();
+        expect(reloaded.secureScreen, isFalse);
 
-      await reloaded.setSecureScreen(true);
-      await reloaded.flush();
-      final optedIn = _createTestProvider(engine: engine);
-      addTearDown(optedIn.dispose);
-      await optedIn.load();
-      expect(optedIn.secureScreen, isTrue);
-    });
+        await reloaded.setSecureScreen(true);
+        await reloaded.flush();
+        final optedIn = _createTestProvider(engine: engine);
+        addTearDown(optedIn.dispose);
+        await optedIn.load();
+        expect(optedIn.secureScreen, isTrue);
+      },
+    );
 
     test('does not clear settings when persisted JSON is malformed', () async {
       final engine = InMemoryStorageEngine();
@@ -917,32 +919,11 @@ void main() {
       expect(provider.compactMode, false);
     });
 
-    test(
-      'resetToDefaults clears remote control and changelog caches',
-      () async {
-        await provider.cacheAppControl(
-          '{"cached":true}',
-          serial: 9,
-          checkedAt: DateTime.utc(2026, 12, 18, 10),
-        );
-        await provider.markAppControlChecked(DateTime.utc(2026, 12, 18, 11));
-        await provider.markChangelogSeen(42);
-        AppControlService.current.value = const RemoteAppControl(
-          maintenance: true,
-          maintenanceMessage: 'Maintenance',
-          serial: 9,
-        );
-
-        await provider.resetToDefaults();
-
-        expect(provider.appControlCache, isEmpty);
-        expect(provider.lastAppControlSerial, 0);
-        expect(provider.lastAppControlCheckAt, isNull);
-        expect(provider.lastSeenChangelogBuild, 0);
-        expect(AppControlService.current.value.maintenance, isFalse);
-        expect(AppControlService.current.value.disabledModules, isEmpty);
-      },
-    );
+    test('resetToDefaults clears changelog cache', () async {
+      await provider.markChangelogSeen(42);
+      await provider.resetToDefaults();
+      expect(provider.lastSeenChangelogBuild, 0);
+    });
 
     test('remote update announcement state survives a reload', () async {
       final engine = InMemoryStorageEngine();

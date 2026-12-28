@@ -7602,24 +7602,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The 24-hour update window has ended. The app will stay locked until you install the new version.';
 
   @override
-  String get appMaintenanceTitle => 'Maintenance in progress';
-
-  @override
-  String get appMaintenanceMessage =>
-      'The app is temporarily under maintenance. Please try again in a few minutes.';
-
-  @override
-  String get appMaintenanceRetry => 'Check again';
-
-  @override
-  String get moduleDisabledTitle => 'Module disabled';
-
-  @override
-  String moduleDisabledMessage(String module) {
-    return 'The administrator has temporarily disabled $module.';
-  }
-
-  @override
   String get detailPlanning => 'Planning';
 
   @override

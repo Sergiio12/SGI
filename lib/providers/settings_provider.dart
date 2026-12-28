@@ -13,7 +13,6 @@ import '../config/navigation_tabs.dart';
 import '../config/design/typography.dart';
 import '../config/theme.dart';
 import '../services/data_source_settings.dart';
-import '../services/app_control_service.dart';
 import '../services/changelog_service.dart';
 import '../services/notification_service.dart';
 import '../services/official_channel.dart';
@@ -699,10 +698,6 @@ class SettingsProvider extends ChangeNotifier
     'section_tips_seen',
     'recent_searches',
     'official_channel_base_url',
-    'app_control_cache',
-    'app_control_cached_at_ms',
-    'app_control_last_check_ms',
-    'app_control_last_serial',
     'changelog_last_seen_build',
     'last_portable_backup_at_ms',
     'media_source',
@@ -1178,13 +1173,8 @@ class SettingsProvider extends ChangeNotifier
     _pendingWrites['update_manifest_fetched_at_ms'] = 0;
     _pendingWrites['update_manifest_last_check_ms'] = 0;
     _pendingWrites['update_manifest_last_serial'] = 0;
-    _pendingWrites['app_control_cache'] = '';
-    _pendingWrites['app_control_cached_at_ms'] = 0;
-    _pendingWrites['app_control_last_check_ms'] = 0;
-    _pendingWrites['app_control_last_serial'] = 0;
     _pendingWrites['app_update_last_check_ms'] = 0;
     _pendingWrites['app_update_last_serial'] = 0;
-    AppControlService.resetToAllowAll();
     notifyListeners();
     _scheduleFlush();
   }
@@ -1212,55 +1202,6 @@ class SettingsProvider extends ChangeNotifier
   Future<void> markUpdateManifestSerial(int serial) async {
     if (serial < 1 || serial <= lastUpdateManifestSerial) return;
     _set('update_manifest_last_serial', serial);
-  }
-
-  /// Raw signed app-control envelope cached from the last valid check.
-  String get appControlCache =>
-      _pendingWrites['app_control_cache'] as String? ??
-      _settings.getString('app_control_cache') ??
-      '';
-
-  /// Highest signed serial accepted from the app-control channel.
-  int get lastAppControlSerial =>
-      _pendingWrites['app_control_last_serial'] as int? ??
-      _settings.getInt('app_control_last_serial');
-
-  DateTime? get lastAppControlCheckAt => _dateFromMs(
-    _pendingWrites['app_control_last_check_ms'] as int? ??
-        _settings.getInt('app_control_last_check_ms'),
-  );
-
-  /// Time the current signed app-control cache was last refreshed. Kept
-  /// separate from the request throttle so failed refreshes cannot extend the
-  /// cache's useful lifetime.
-  DateTime? get appControlCachedAt => _dateFromMs(
-    _pendingWrites['app_control_cached_at_ms'] as int? ??
-        _settings.getInt('app_control_cached_at_ms'),
-  );
-
-  Future<void> cacheAppControl(
-    String raw, {
-    required int serial,
-    required DateTime checkedAt,
-  }) async {
-    _set('app_control_cache', raw);
-    if (serial >= 1 && serial > lastAppControlSerial) {
-      _set('app_control_last_serial', serial);
-    }
-    _set('app_control_last_check_ms', checkedAt.toUtc().millisecondsSinceEpoch);
-    _set(
-      'app_control_cached_at_ms',
-      checkedAt.toUtc().millisecondsSinceEpoch,
-    );
-  }
-
-  Future<void> markAppControlChecked(DateTime at) async {
-    final millis = at.toUtc().millisecondsSinceEpoch;
-    if (millis <= 0 ||
-        millis == lastAppControlCheckAt?.millisecondsSinceEpoch) {
-      return;
-    }
-    _set('app_control_last_check_ms', millis);
   }
 
   /// Build of the pending update whose 24-hour grace period is being counted.
@@ -3165,7 +3106,6 @@ class SettingsProvider extends ChangeNotifier
     // PIN and fail closed on the next launch.
     await _settings.removeAll(_settingsKeys);
     await _secureStore.delete(_pinHashStoreKey);
-    AppControlService.resetToAllowAll();
 
     _appearance = AppearanceSettings();
     _notifications = NotificationSettings(

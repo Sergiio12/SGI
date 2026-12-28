@@ -61,7 +61,7 @@ Instead of combining a dozen cloud apps that each collect and sync your life, SG
 
 **At a glance**
 
-- **Current version:** the current declaration is `8.0.3+1798138926` in `pubspec.yaml`. See [Versioning and releases](docs/VERSIONADO.md) and [CHANGELOG.md](CHANGELOG.md).
+- **Current version:** the current declaration is `8.0.5+1798472347` in `pubspec.yaml`. See [Versioning and releases](docs/VERSIONADO.md) and [CHANGELOG.md](CHANGELOG.md).
 - **Primary targets:** Android and iOS, with desktop runners for macOS, Windows and Linux. A web shell exists in the repository, but Web is **not a supported target** while storage depends on `dart:io` and platform key storage.
 - **Storage:** one encrypted JSON document per record, encrypted attachments, index, settings and daily plans under the app's private `brain/` directory. Every persisted file uses **AES-256-GCM** (`SGIENC03`) with a random 256-bit key kept in the platform secure store.
 - **No accounts, no cloud, no telemetry:** no registration, no first-party backend, no analytics, no crash reporting, no advertising SDKs, no tracking and no cross-device sync. **No video player** is bundled either.

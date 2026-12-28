@@ -61,7 +61,7 @@ En lugar de combinar una docena de apps en la nube que recopilan y sincronizan t
 
 **En resumen**
 
-- **Versión actual:** la declaración actual es `8.0.3+1798138926` en `pubspec.yaml`. Consulta [Versionado y releases](docs/VERSIONADO.md) y [CHANGELOG.md](CHANGELOG.md).
+- **Versión actual:** la declaración actual es `8.0.5+1798472347` en `pubspec.yaml`. Consulta [Versionado y releases](docs/VERSIONADO.md) y [CHANGELOG.md](CHANGELOG.md).
 - **Objetivos principales:** Android e iOS, con runners de escritorio para macOS, Windows y Linux. Existe un shell web en el repositorio, pero Web **no es un objetivo soportado** mientras el almacenamiento dependa de `dart:io` y del almacén seguro de la plataforma.
 - **Almacenamiento:** un documento JSON cifrado por registro, adjuntos cifrados, índice, ajustes y planes diarios bajo el directorio privado `brain/` de la app. Todos los archivos persistidos usan **AES-256-GCM** (`SGIENC03`) con una clave aleatoria de 256 bits guardada en el almacén seguro de la plataforma.
 - **Sin cuentas, sin nube y sin telemetría:** sin registro, sin backend propio, sin analítica, sin reporte de fallos, sin SDK de publicidad, sin rastreo y sin sincronización entre dispositivos. Tampoco se incluye **reproductor de vídeo**.

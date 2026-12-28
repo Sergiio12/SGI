@@ -3417,18 +3417,6 @@
   },
   "updatePolicyGraceNote": "You have a maximum of 24 hours to update. If the deadline passes without updating, the app will be completely locked.",
   "updatePolicyGraceExpired": "The 24-hour update window has ended. The app will stay locked until you install the new version.",
-  "appMaintenanceTitle": "Maintenance in progress",
-  "appMaintenanceMessage": "The app is temporarily under maintenance. Please try again in a few minutes.",
-  "appMaintenanceRetry": "Check again",
-  "moduleDisabledTitle": "Module disabled",
-  "moduleDisabledMessage": "The administrator has temporarily disabled {module}.",
-  "@moduleDisabledMessage": {
-    "placeholders": {
-      "module": {
-        "type": "String"
-      }
-    }
-  },
   "detailPlanning": "Planning",
   "detailPace": "Pace and projection",
   "detailRemaining": "Remaining",

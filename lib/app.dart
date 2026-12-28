@@ -31,7 +31,6 @@ import 'services/media/image_cache_manager.dart';
 import 'services/notification_service.dart';
 import 'services/security/secure_screen_service.dart';
 import 'utils/notification_service_v2.dart';
-import 'widgets/app_control_gate.dart';
 import 'widgets/update_policy_gate.dart';
 
 /// Solid surface shown instead of the app while it is in the background and
@@ -320,10 +319,8 @@ class _SecondBrainAppState extends State<SecondBrainApp>
                               onUnlocked: () =>
                                   context.read<LockService>().unlock(),
                             )
-                          : AppControlGate(
-                              child: UpdatePolicyGate(
-                                child: child ?? const SizedBox.shrink(),
-                              ),
+                          : UpdatePolicyGate(
+                              child: child ?? const SizedBox.shrink(),
                             ),
                     ),
                   ),

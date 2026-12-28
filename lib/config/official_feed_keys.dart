@@ -15,6 +15,8 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 const Map<String, String> officialFeedPublicKeys = <String, String>{
   // Identidad Ed25519 existente del canal oficial (fingerprint verificado).
   'sgi-39ec97eb35823b21': 'g/xJmGhXjPBsaf8LkNzkUBnFn4yzM7c/I2K/X8vip4k=',
+  // Identidad activa del panel SGI Management Center (fingerprint verificado).
+  'sgi-8a260e407e4b996a': 'LHxvJwcbhlA8Gty7ZZ+dXMi6DxE1Ts1zgoy138QxwEo=',
 };
 
 /// Escape hatch explícito para builds de desarrollo o una migración puntual.

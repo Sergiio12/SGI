@@ -7657,24 +7657,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'El plazo de 24 horas para actualizar ha terminado. La aplicación permanecerá bloqueada hasta que instales la nueva versión.';
 
   @override
-  String get appMaintenanceTitle => 'Mantenimiento en curso';
-
-  @override
-  String get appMaintenanceMessage =>
-      'La aplicación está temporalmente en mantenimiento. Vuelve a intentarlo en unos minutos.';
-
-  @override
-  String get appMaintenanceRetry => 'Comprobar de nuevo';
-
-  @override
-  String get moduleDisabledTitle => 'Módulo desactivado';
-
-  @override
-  String moduleDisabledMessage(String module) {
-    return 'El administrador ha desactivado «$module» temporalmente.';
-  }
-
-  @override
   String get detailPlanning => 'Planificación';
 
   @override
