@@ -1,8 +1,8 @@
 {
   "schema": 2,
   "keyId": "sgi-8a260e407e4b996a",
-  "issuedAt": "2026-12-27T22:50:48Z",
-  "serial": 1,
-  "payload": "{\n  \"version\": 1,\n  \"notifications\": []\n}",
-  "signature": "DexShEIHr0SFdMRCrnxZAktohUWjX/XI7BFW8d9sbgUrehpcJXqHyHD3khg//kH86/FwTDqKKwtu1KP+nqbTBw=="
+  "issuedAt": "2026-12-28T21:32:51Z",
+  "serial": 2,
+  "payload": "{\n  \"version\": 1,\n  \"notifications\": [\n    {\n      \"id\": \"2026-12-28-213218-382\",\n      \"title\": \"Ejemplo\",\n      \"body\": \"Esto es una prueba de aviso!\",\n      \"publishedAt\": \"2026-12-28T21:32:42Z\",\n      \"type\": \"info\"\n    }\n  ]\n}",
+  "signature": "LXuQ1v95BTOF/Jj3anreLKGGRtCe+W7sPsadyvIKcBbZ27TSNLk4TbpJArQiF/Ery/c56T74JuRWiO0nvY4ABQ=="
 }
