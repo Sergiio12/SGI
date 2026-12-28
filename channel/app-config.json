@@ -1,0 +1,8 @@
+{
+  "schema": 2,
+  "keyId": "sgi-8a260e407e4b996a",
+  "issuedAt": "2026-12-28T12:03:03Z",
+  "serial": 1,
+  "payload": "{\"schema\":1,\"maintenance\":true,\"maintenanceMessage\":\"Estamos realizando tareas de mantenimiento. Vuelve a intentarlo en unos minutos.\",\"disabledModules\":[],\"updatedAt\":\"2026-12-28T12:03:03Z\"}",
+  "signature": "187K3wtVVM9sdw68p977a/SCWs9HtoQLmC2g5Uq2P3Pe7TPbcTpOLe6sp2UDUi89YJLyfPrZFF4SqHkcN8QwAw=="
+}
