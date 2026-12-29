@@ -45,9 +45,7 @@ void main() {
     await settings.load(verifySecureStore: false);
     await settings.setShowHolidays(false);
     await settings.markSectionTipSeen('calendar');
-    final holidays = HolidayProvider(
-      fetch: (year, country) async => const [],
-    );
+    final holidays = HolidayProvider(fetch: (year, country) async => const []);
 
     await tester.pumpWidget(
       MultiProvider(
@@ -56,7 +54,9 @@ void main() {
           ChangeNotifierProvider<ProjectsProvider>.value(value: projects),
           ChangeNotifierProvider<TagsProvider>.value(value: tags),
           ChangeNotifierProvider<EventsProvider>.value(value: events),
-          ChangeNotifierProvider<EventTypeConfigsProvider>.value(value: configs),
+          ChangeNotifierProvider<EventTypeConfigsProvider>.value(
+            value: configs,
+          ),
           ChangeNotifierProvider<HolidayProvider>.value(value: holidays),
           ChangeNotifierProvider<SettingsProvider>.value(value: settings),
         ],
@@ -71,14 +71,18 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final newButton = find.text('Nuevo');
-    await tester.ensureVisible(newButton);
+    final now = DateTime.now();
+    await tester.tap(find.text('${now.day}'));
     await tester.pumpAndSettle();
-    await tester.tap(newButton);
+
+    final addButton = find.text('Añadir');
+    await tester.ensureVisible(addButton);
+    await tester.pumpAndSettle();
+    await tester.tap(addButton);
     await tester.pumpAndSettle();
     expect(find.text('Nueva tarea'), findsWidgets);
     expect(find.text('Nuevo objetivo'), findsNothing);
-    expect(find.text('Nuevo proyecto'), findsNothing);
+    expect(find.text('Nuevo proyecto'), findsOneWidget);
     await tester.tap(find.text('Nuevo evento').last);
     await tester.pumpAndSettle();
 
@@ -94,11 +98,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(events.events.any((event) => event.title == 'Dentista'), isTrue);
-    expect(find.byKey(const ValueKey('calendar-quick-create-title')), findsNothing);
+    expect(
+      find.byKey(const ValueKey('calendar-quick-create-title')),
+      findsNothing,
+    );
 
-    // The same day can also create a task, but never a goal or a project.
+    // The same day can also create a task or a project, but never a goal.
     final today = DateTime.now();
-    await tester.tap(find.text('Nuevo'));
+    await tester.tap(find.text('Añadir'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Nueva tarea').last);
     await tester.pumpAndSettle();
@@ -117,11 +124,52 @@ void main() {
     final createdTask = tasks.tasks.singleWhere(
       (task) => task.title == 'Comprar pan',
     );
-    expect(createdTask.dueDate, isNotNull);
-    expect(createdTask.dueDate!.year, today.year);
-    expect(createdTask.dueDate!.month, today.month);
-    expect(createdTask.dueDate!.day, today.day);
-    expect(createdTask.isDateOnlyDue, isTrue);
+    expect(
+      createdTask.dueDate,
+      DateTime(today.year, today.month, today.day, 23, 59),
+    );
+    expect(createdTask.isDateOnlyDue, isFalse);
+
+    // An explicit time in the text is respected (not forced to 23:59).
+    await tester.tap(find.text('Añadir'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Nueva tarea').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.descendant(
+        of: find.byType(QuickCaptureSheet),
+        matching: find.byType(TextField),
+      ),
+      'Dentista 10:00',
+    );
+    await tester.pump();
+    await tester.tap(find.text('Guardar'));
+    await tester.pumpAndSettle();
+    final timedTask = tasks.tasks.singleWhere(
+      (task) => task.title == 'Dentista',
+    );
+    expect(timedTask.dueDate!.hour, 10);
+    expect(timedTask.dueDate!.minute, 0);
+
+    // Creating a project from the day preselects its deadline at 23:59:00.
+    await tester.tap(find.text('Añadir'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Nuevo proyecto').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextField).last,
+      'Proyecto desde calendario',
+    );
+    await tester.tap(find.text('Nuevo proyecto').last);
+    await tester.pumpAndSettle();
+
+    final createdProject = projects.projects.singleWhere(
+      (project) => project.title == 'Proyecto desde calendario',
+    );
+    expect(
+      createdProject.deadline,
+      DateTime(today.year, today.month, today.day, 23, 59, 0),
+    );
 
     await tester.pumpWidget(const SizedBox.shrink());
     await events.flush();

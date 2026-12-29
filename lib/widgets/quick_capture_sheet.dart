@@ -53,10 +53,14 @@ class QuickCaptureSheet extends StatefulWidget {
   /// Calendar entry points pass the selected day here.
   final DateTime? initialDueDate;
 
+  /// When true, a date without an explicit time expires at 23:59 of that day.
+  final bool endOfDayDefault;
+
   const QuickCaptureSheet({
     super.key,
     this.initialText = '',
     this.initialDueDate,
+    this.endOfDayDefault = false,
   });
 
   /// Opens the sheet and returns the confirmed draft, or null when cancelled.
@@ -64,6 +68,7 @@ class QuickCaptureSheet extends StatefulWidget {
     BuildContext context, {
     String initialText = '',
     DateTime? initialDueDate,
+    bool endOfDayDefault = false,
   }) {
     return showModalBottomSheet<QuickCaptureResult>(
       context: context,
@@ -74,6 +79,7 @@ class QuickCaptureSheet extends StatefulWidget {
       builder: (_) => QuickCaptureSheet(
         initialText: initialText,
         initialDueDate: initialDueDate,
+        endOfDayDefault: endOfDayDefault,
       ),
     );
   }
@@ -179,13 +185,19 @@ class _QuickCaptureSheetState extends State<QuickCaptureSheet> {
 
   DateTime? get _effectiveDueDate {
     if (_dateOverridden) return _dueDateOverride;
-    return _parsed.dueDate ?? widget.initialDueDate;
+    final parsed = _parsed.dueDate;
+    if (parsed != null && _parsed.hasExplicitTime) return parsed;
+    final due = parsed ?? widget.initialDueDate;
+    if (due == null || !widget.endOfDayDefault) return due;
+    return DateTime(due.year, due.month, due.day, 23, 59);
   }
 
   bool get _effectiveHasTime {
     if (_dateOverridden) return _dateHasExplicitTime;
-    if (_parsed.dueDate != null) return _parsed.hasExplicitTime;
-    return false;
+    if (_parsed.dueDate != null) {
+      return _parsed.hasExplicitTime || widget.endOfDayDefault;
+    }
+    return widget.endOfDayDefault && widget.initialDueDate != null;
   }
 
   String? get _effectiveProjectId {
