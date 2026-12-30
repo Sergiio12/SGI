@@ -920,7 +920,7 @@ class SearchProvider extends ChangeNotifier {
         id: event.id,
         title: event.title,
         subtitle: event.location.isEmpty ? l10n.events : event.location,
-        emoji: event.eventType.icon,
+        emoji: '◎',
         fields: [
           event.title,
           event.description,

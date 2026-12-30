@@ -431,8 +431,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         ? text
         : 'https://$text';
     final uri = Uri.tryParse(normalized);
-    final launched =
-        uri != null && await launchExternalUri(uri);
+    final launched = uri != null && await launchExternalUri(uri);
     if (!launched && mounted) {
       showErrorDialog(AppLocalizations.of(context).aboutLinkFailed);
     }
@@ -528,152 +527,149 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
   Widget _buildDetailView(Event event) {
     final colors = BrainColors.of(context);
-    final dateFormat = DateFormat.yMMMd(
-      AppLocalizations.of(context).localeName,
-    );
+    final l10n = AppLocalizations.of(context);
+    final locale = l10n.localeName;
+    final dateFormat = DateFormat('EEEE, d MMM yyyy', locale);
+    final shortDateFormat = DateFormat('d MMM yyyy', locale);
     final timeFormat = DateFormat(FormatPrefs.timePattern);
     final typeConfig = context
         .watch<EventTypeConfigsProvider>()
         .getConfigForEventType(event.eventType);
     final configColor = typeConfig.color;
+    final iconColor = colors.readableText(configColor);
+    final startLabel = event.allDay
+        ? l10n.allDay
+        : timeFormat.format(event.startDate);
+    final end = event.endDate;
+    final duration =
+        !event.allDay && end != null && end.isAfter(event.startDate)
+            ? end.difference(event.startDate)
+            : null;
+    final durationText = duration == null
+        ? ''
+        : duration.inMinutes >= 60
+        ? ' (${duration.inHours} h)'
+        : ' (${duration.inMinutes} min)';
 
     return Scaffold(
       backgroundColor: colors.scaffoldBackground,
-      body: SafeArea(
-        top: false,
-        child: CustomScrollView(
-          slivers: [
-            SliverAppBar(
-              expandedHeight: 180,
-              floating: false,
-              pinned: true,
-              backgroundColor: colors.scaffoldBackground,
-              leading: IconButton(
-                icon: Icon(Icons.arrow_back_rounded, color: colors.textPrimary),
-                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                onPressed: () => Navigator.pop(context),
-              ),
-              actions: [
-                // The calendar can filter by favourites (`favoritesOnly`), and
-                // until this button existed nothing in the app ever set the flag:
-                // the filter could only ever show an empty list.
-                IconButton(
-                  icon: Icon(
-                    event.isFavorite ? Icons.favorite : Icons.favorite_outline,
-                    color: event.isFavorite ? colors.red : colors.textPrimary,
-                  ),
-                  tooltip: event.isFavorite
-                      ? AppLocalizations.of(context).favorite
-                      : AppLocalizations.of(context).addToFavorites,
-                  onPressed: () =>
-                      context.read<EventsProvider>().toggleFavorite(event.id),
-                ),
-                IconButton(
-                  icon: Icon(Icons.edit_outlined, color: colors.textPrimary),
-                  tooltip: AppLocalizations.of(context).edit,
-                  onPressed: () => setState(() => _showForm = true),
-                ),
-                IconButton(
-                  icon: Icon(Icons.copy_rounded, color: colors.textPrimary),
-                  tooltip: AppLocalizations.of(context).duplicate,
-                  onPressed: () => _duplicateEvent(event),
-                ),
-                IconButton(
-                  icon: Icon(Icons.delete_outline, color: colors.red),
-                  tooltip: AppLocalizations.of(context).delete,
-                  onPressed: () => _deleteEvent(event),
-                ),
-              ],
-              flexibleSpace: FlexibleSpaceBar(
-                background: Container(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        configColor.withValues(alpha: 0.28),
-                        configColor.withValues(alpha: 0.08),
-                        colors.scaffoldBackground,
-                      ],
-                      stops: const [0.0, 0.55, 1.0],
+      body: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color.alphaBlend(
+                      configColor.withValues(alpha: 0.24),
+                      colors.scaffoldBackground,
                     ),
-                  ),
-                  child: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
+                    Color.alphaBlend(
+                      configColor.withValues(alpha: 0.08),
+                      colors.scaffoldBackground,
+                    ),
+                    colors.scaffoldBackground,
+                  ],
+                  stops: const [0.0, 0.7, 1.0],
+                ),
+              ),
+              child: SafeArea(
+                bottom: false,
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Row(
+                      children: [
+                        IconButton(
+                          icon: Icon(
+                            Icons.arrow_back_rounded,
+                            color: colors.textPrimary,
+                          ),
+                          tooltip: MaterialLocalizations.of(
+                            context,
+                          ).backButtonTooltip,
+                          onPressed: () => Navigator.pop(context),
+                        ),
+                        const Spacer(),
+                        IconButton(
+                          icon: Icon(
+                            event.isFavorite
+                                ? Icons.favorite_rounded
+                                : Icons.favorite_outline_rounded,
+                            color: event.isFavorite
+                                ? colors.red
+                                : colors.textPrimary,
+                          ),
+                          tooltip: event.isFavorite
+                              ? l10n.favorite
+                              : l10n.addToFavorites,
+                          onPressed: () => context
+                              .read<EventsProvider>()
+                              .toggleFavorite(event.id),
+                        ),
+                        IconButton(
+                          icon: Icon(
+                            Icons.edit_outlined,
+                            color: colors.textPrimary,
+                          ),
+                          tooltip: l10n.edit,
+                          onPressed: () => setState(() => _showForm = true),
+                        ),
+                        IconButton(
+                          icon: Icon(
+                            Icons.copy_rounded,
+                            color: colors.textPrimary,
+                          ),
+                          tooltip: l10n.duplicate,
+                          onPressed: () => _duplicateEvent(event),
+                        ),
+                        IconButton(
+                          icon: Icon(Icons.delete_outline, color: colors.red),
+                          tooltip: l10n.delete,
+                          onPressed: () => _deleteEvent(event),
+                        ),
+                      ],
+                    ),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                      padding: const EdgeInsets.fromLTRB(20, 14, 20, 26),
                       child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Container(
-                            width: 56,
-                            height: 56,
+                            width: 64,
+                            height: 64,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              gradient: LinearGradient(
-                                colors: [
-                                  configColor,
-                                  Color.lerp(configColor, Colors.black, 0.22)!,
-                                ],
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: configColor.withValues(alpha: 0.35),
-                                  blurRadius: 20,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
+                              color: configColor.withValues(alpha: 0.14),
+                              border: Border.all(color: configColor, width: 2),
                             ),
                             child: Center(
-                              child: typeConfig.useIcon
-                                  ? Icon(
-                                      typeConfig.resolvedIcon,
-                                      size: 28,
-                                      color: BrainColors.readableOn(configColor),
-                                    )
-                                  : Text(
-                                      typeConfig.icon,
-                                      style: const TextStyle(fontSize: 28),
-                                    ),
+                              child: Icon(
+                                typeConfig.resolvedIcon,
+                                size: 30,
+                                color: iconColor,
+                              ),
                             ),
                           ),
-                          const SizedBox(width: 14),
+                          const SizedBox(width: 16),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 4,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: configColor.withValues(alpha: 0.15),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Text(
-                                    eventTypeDisplayName(
-                                      AppLocalizations.of(context),
-                                      typeConfig,
-                                    ),
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w600,
-                                      color: colors.readableText(configColor),
-                                    ),
-                                  ),
+                                _buildDetailChip(
+                                  label: eventTypeDisplayName(l10n, typeConfig),
+                                  color: configColor,
                                 ),
-                                const SizedBox(height: 6),
+                                const SizedBox(height: 8),
                                 Text(
                                   event.title,
-                                  maxLines: 2,
+                                  maxLines: 3,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontSize: 22,
+                                    fontSize: 21,
                                     fontWeight: FontWeight.w800,
                                     letterSpacing: -0.4,
                                     color: colors.textPrimary,
@@ -688,158 +684,281 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                     ),
                   ],
                 ),
-                ),
               ),
             ),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 100),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 100),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildInfoCard(
+                    children: [
+                      _buildInfoRow(
+                        icon: Icons.schedule_rounded,
+                        label: _capitalize(dateFormat.format(event.startDate)),
+                        subtitle: event.allDay
+                            ? startLabel
+                            : '$startLabel – ${timeFormat.format(end ?? event.startDate)}$durationText',
+                        color: configColor,
+                        trailing: _isEventInProgress(event)
+                            ? _buildDetailChip(
+                                label: l10n.tripStatusInProgress,
+                                color: const Color(0xFFF59E0B),
+                              )
+                            : null,
+                      ),
+                      if (end != null && end != event.startDate) ...[
+                        const SizedBox(height: 14),
+                        Divider(
+                          height: 1,
+                          color: colors.border.withValues(alpha: 0.6),
+                        ),
+                        const SizedBox(height: 12),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 48),
+                          child: Text(
+                            '${l10n.endsLabel}: ${shortDateFormat.format(end)}${event.allDay ? '' : ' ${timeFormat.format(end)}'}',
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: colors.textSecondary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  if (event.recurrence != null) ...[
+                    const SizedBox(height: 14),
                     _buildInfoCard(
                       children: [
                         _buildInfoRow(
-                          icon: Icons.schedule_rounded,
-                          label: event.allDay
-                              ? AppLocalizations.of(context).allDay
-                              : timeFormat.format(event.startDate),
-                          subtitle: dateFormat.format(event.startDate),
+                          icon: Icons.repeat_rounded,
+                          label: l10n.repetitionLabel,
+                          subtitle: _recurrenceLabel(event.recurrence!),
                           color: configColor,
-                        ),
-                        if (event.endDate != null &&
-                            event.endDate != event.startDate) ...[
-                          const SizedBox(height: 14),
-                          _buildInfoRow(
-                            icon: Icons.flag_rounded,
-                            label: AppLocalizations.of(context).endsLabel,
-                            subtitle:
-                                '${dateFormat.format(event.endDate!)}${!event.allDay ? ' ${timeFormat.format(event.endDate!)}' : ''}',
+                          trailing: _buildDetailChip(
+                            label: _recurrenceSummary(event.recurrence!),
                             color: configColor,
+                          ),
+                        ),
+                        if (event.reminderMinutesBefore != null) ...[
+                          const SizedBox(height: 12),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 48),
+                            child: Text(
+                              '${l10n.reminderLabel}: ${_formatReminder(event.reminderMinutesBefore!)}',
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                color: colors.textSecondary,
+                              ),
+                            ),
                           ),
                         ],
                       ],
                     ),
-                    if (event.location.isNotEmpty) ...[
-                      const SizedBox(height: 14),
-                      _buildInfoCard(
-                        children: [
-                          _buildInfoRow(
-                            icon: Icons.location_on_rounded,
-                            label: AppLocalizations.of(context).locationLabel,
-                            subtitle: event.location,
-                            color: configColor,
-                          ),
-                          if (event.latitude != null &&
-                              event.longitude != null) ...[
-                            const SizedBox(height: 12),
-                            GestureDetector(
-                              onTap: () => _openInMaps(event),
-                              child: Container(
-                                width: double.infinity,
-                                height: 120,
-                                decoration: BoxDecoration(
-                                  color: colors.surface,
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(color: colors.border),
+                  ],
+                  if (event.location.isNotEmpty) ...[
+                    const SizedBox(height: 14),
+                    _buildInfoCard(
+                      children: [
+                        _buildInfoRow(
+                          icon: Icons.location_on_outlined,
+                          label: l10n.locationLabel,
+                          subtitle: event.location,
+                          color: configColor,
+                        ),
+                        if (event.latitude != null &&
+                            event.longitude != null) ...[
+                          const SizedBox(height: 12),
+                          GestureDetector(
+                            onTap: () => _openInMaps(event),
+                            child: Container(
+                              width: double.infinity,
+                              height: 132,
+                              decoration: BoxDecoration(
+                                color: Color.alphaBlend(
+                                  configColor.withValues(alpha: 0.08),
+                                  colors.surface,
                                 ),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(
-                                      Icons.map_outlined,
-                                      size: 32,
-                                      color: configColor.withValues(alpha: 0.7),
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: colors.border.withValues(alpha: 0.7),
+                                ),
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.location_on_rounded,
+                                    size: 34,
+                                    color: configColor,
+                                  ),
+                                  const SizedBox(height: 10),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 14,
+                                      vertical: 8,
                                     ),
-                                    const SizedBox(height: 6),
-                                    Text(
-                                      AppLocalizations.of(
-                                        context,
-                                      ).tripOpenInMaps,
-                                      style: TextStyle(
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.w600,
-                                        color: configColor,
+                                    decoration: BoxDecoration(
+                                      color: colors.card,
+                                      borderRadius: BorderRadius.circular(10),
+                                      border: Border.all(
+                                        color: configColor.withValues(
+                                          alpha: 0.4,
+                                        ),
                                       ),
                                     ),
-                                  ],
-                                ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(
+                                          Icons.map_outlined,
+                                          size: 16,
+                                          color: configColor,
+                                        ),
+                                        const SizedBox(width: 8),
+                                        Text(
+                                          l10n.tripOpenInMaps,
+                                          style: TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w700,
+                                            color: colors.readableText(
+                                              configColor,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ],
+                  if (event.url.isNotEmpty) ...[
+                    const SizedBox(height: 14),
+                    _buildInfoCard(
+                      onTap: () => _openEventUrl(event.url),
+                      children: [
+                        _buildInfoRow(
+                          icon: Icons.link_rounded,
+                          label: l10n.linkLabel,
+                          subtitle: event.url,
+                          color: configColor,
+                          trailing: Icon(
+                            Icons.open_in_new_rounded,
+                            size: 16,
+                            color: configColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                  if (event.recurrence == null &&
+                      event.reminderMinutesBefore != null) ...[
+                    const SizedBox(height: 14),
+                    _buildInfoCard(
+                      children: [
+                        _buildInfoRow(
+                          icon: Icons.notifications_none_rounded,
+                          label: l10n.reminderLabel,
+                          subtitle: _formatReminder(
+                            event.reminderMinutesBefore!,
+                          ),
+                          color: configColor,
+                        ),
+                      ],
+                    ),
+                  ],
+                  if (event.description.isNotEmpty) ...[
+                    const SizedBox(height: 14),
+                    _buildInfoCard(
+                      children: [
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.notes_outlined,
+                              size: 18,
+                              color: configColor,
+                            ),
+                            const SizedBox(width: 10),
+                            Text(
+                              '${l10n.notes} / ${l10n.description}',
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: colors.textPrimary,
                               ),
                             ),
                           ],
-                        ],
-                      ),
-                    ],
-                    if (event.url.isNotEmpty) ...[
-                      const SizedBox(height: 14),
-                      _buildInfoCard(
-                        onTap: () => _openEventUrl(event.url),
-                        children: [
-                          _buildInfoRow(
-                            icon: Icons.link_rounded,
-                            label: AppLocalizations.of(context).linkLabel,
-                            subtitle: event.url,
-                            color: configColor,
-                            trailing: Tooltip(
-                              message: AppLocalizations.of(context).openLink,
-                              child: Icon(
-                                Icons.open_in_new_rounded,
-                                size: 16,
-                                color: configColor,
-                              ),
-                            ),
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          event.description,
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: colors.textSecondary,
+                            height: 1.6,
                           ),
-                        ],
-                      ),
-                    ],
-                    if (event.reminderMinutesBefore != null) ...[
-                      const SizedBox(height: 14),
-                      _buildInfoCard(
-                        children: [
-                          _buildInfoRow(
-                            icon: Icons.notifications_active_rounded,
-                            label: AppLocalizations.of(context).reminderLabel,
-                            subtitle: _formatReminder(
-                              event.reminderMinutesBefore!,
-                            ),
-                            color: configColor,
-                          ),
-                        ],
-                      ),
-                    ],
-                    if (event.recurrence != null) ...[
-                      const SizedBox(height: 14),
-                      _buildInfoCard(
-                        children: [
-                          _buildInfoRow(
-                            icon: Icons.repeat_rounded,
-                            label: AppLocalizations.of(context).repetitionLabel,
-                            subtitle: _recurrenceLabel(event.recurrence!),
-                            color: configColor,
-                          ),
-                        ],
-                      ),
-                    ],
-                    if (event.description.isNotEmpty) ...[
-                      const SizedBox(height: 14),
-                      _buildInfoCard(
-                        children: [
-                          Text(
-                            event.description,
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: colors.textSecondary,
-                              height: 1.6,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+                        ),
+                      ],
+                    ),
                   ],
-                ),
+                ],
               ),
             ),
-          ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _capitalize(String value) =>
+      value.isEmpty ? value : value[0].toUpperCase() + value.substring(1);
+
+  bool _isEventInProgress(Event event) {
+    final now = DateTime.now();
+    final start = event.startDate;
+    final end = event.endDate ?? start.add(const Duration(hours: 1));
+    return !now.isBefore(start) && !now.isAfter(end);
+  }
+
+  String _recurrenceSummary(RecurrenceRule rule) {
+    final l10n = AppLocalizations.of(context);
+    return switch (rule.frequency) {
+      RecurrenceFrequency.daily => l10n.everyDay,
+      RecurrenceFrequency.weekly => l10n.everyWeek,
+      RecurrenceFrequency.monthly => l10n.everyMonth,
+      RecurrenceFrequency.yearly => l10n.everyYear,
+    };
+  }
+
+  Widget _buildDetailChip({required String label, required Color color}) {
+    final colors = BrainColors.of(context);
+    final background = Color.alphaBlend(
+      color.withValues(alpha: 0.16),
+      colors.scaffoldBackground,
+    );
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: color.withValues(alpha: 0.35)),
+      ),
+      child: Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          fontSize: 11.5,
+          fontWeight: FontWeight.w700,
+          color: BrainColors.readableOn(background),
         ),
       ),
     );
@@ -959,6 +1078,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
   Widget _buildFormView(Event? event) {
     final colors = BrainColors.of(context);
+    final l10n = AppLocalizations.of(context);
     return PopScope(
       canPop: !_hasUnsavedChanges,
       onPopInvokedWithResult: (didPop, _) async {
@@ -971,10 +1091,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
       child: Scaffold(
         backgroundColor: colors.scaffoldBackground,
         appBar: AppBar(
+          backgroundColor: colors.scaffoldBackground,
+          elevation: 0,
           title: Text(
-            _isEditing
-                ? AppLocalizations.of(context).editEvent
-                : AppLocalizations.of(context).newEvent,
+            _isEditing ? l10n.editEvent : l10n.newEvent,
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w700,
@@ -985,15 +1105,15 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             if (_isEditing)
               IconButton(
                 icon: Icon(Icons.delete_outline, color: colors.red),
-                tooltip: AppLocalizations.of(context).delete,
+                tooltip: l10n.delete,
                 onPressed: () => event != null ? _deleteEvent(event) : null,
               ),
-            Container(
-              margin: const EdgeInsets.only(right: 4),
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
               child: TextButton(
                 onPressed: _save,
                 child: Text(
-                  AppLocalizations.of(context).save,
+                  l10n.save,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -1008,7 +1128,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
           top: false,
           child: KeyboardAwarePadding(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 48),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 48),
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1022,7 +1142,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             selectAllOnFocus: false,
                             controller: _titleController,
                             style: TextStyle(
-                              fontSize: 28,
+                              fontSize: 21,
                               fontWeight: FontWeight.w800,
                               color: colors.textPrimary,
                               height: 1.3,
@@ -1030,17 +1150,25 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             decoration: validationErrorDecoration(
                               context,
                               InputDecoration(
-                                hintText: AppLocalizations.of(
-                                  context,
-                                ).eventTitleHint,
+                                hintText: l10n.eventTitleHint,
                                 hintStyle: TextStyle(
-                                  fontSize: 28,
+                                  fontSize: 21,
+                                  fontWeight: FontWeight.w700,
                                   color: colors.textTertiary,
                                 ),
-                                border: InputBorder.none,
-                                filled: false,
-                                contentPadding: const EdgeInsets.only(
-                                  bottom: 4,
+                                filled: true,
+                                fillColor: colors.surface,
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 14,
+                                ),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: BorderSide(color: colors.border),
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: BorderSide(color: colors.border),
                                 ),
                               ),
                               _titleError,
@@ -1054,37 +1182,63 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             textInputAction: TextInputAction.next,
                           ),
                         ),
-                        Divider(height: 24, color: colors.border),
-                        TextField(
-                          selectAllOnFocus: false,
-                          controller: _descController,
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: colors.textSecondary,
-                            height: 1.6,
-                          ),
-                          decoration: InputDecoration(
-                            hintText: AppLocalizations.of(
-                              context,
-                            ).eventDescriptionHint,
-                            hintStyle: TextStyle(
-                              fontSize: 16,
-                              color: colors.textTertiary,
+                        const SizedBox(height: 12),
+                        Stack(
+                          children: [
+                            TextField(
+                              selectAllOnFocus: false,
+                              controller: _descController,
+                              style: TextStyle(
+                                fontSize: 15,
+                                color: colors.textSecondary,
+                                height: 1.5,
+                              ),
+                              decoration: InputDecoration(
+                                hintText: l10n.eventDescriptionHint,
+                                hintStyle: TextStyle(
+                                  fontSize: 15,
+                                  color: colors.textTertiary,
+                                ),
+                                filled: true,
+                                fillColor: colors.surface,
+                                contentPadding: const EdgeInsets.fromLTRB(
+                                  14,
+                                  14,
+                                  40,
+                                  36,
+                                ),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: BorderSide(color: colors.border),
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: BorderSide(color: colors.border),
+                                ),
+                              ),
+                              maxLines: null,
+                              minLines: 3,
+                              textInputAction: TextInputAction.next,
                             ),
-                            border: InputBorder.none,
-                            filled: false,
-                            contentPadding: EdgeInsets.zero,
-                          ),
-                          maxLines: null,
-                          minLines: 3,
-                          textInputAction: TextInputAction.next,
+                            Positioned(
+                              right: 12,
+                              bottom: 10,
+                              child: IgnorePointer(
+                                child: Icon(
+                                  Icons.notes_outlined,
+                                  size: 16,
+                                  color: colors.textTertiary,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
                   _FormSection(
-                    title: AppLocalizations.of(context).eventTypeLabel,
+                    title: l10n.eventTypeLabel,
                     icon: Icons.category_outlined,
                     children: [
                       _buildEventTypeSelector(),
@@ -1095,37 +1249,37 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           onTap: () => EventTypeManager.show(context),
                           child: Container(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 10,
+                              horizontal: 12,
+                              vertical: 9,
                             ),
-                          decoration: BoxDecoration(
-                            color: colors.surface,
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: colors.border),
-                          ),
+                            decoration: BoxDecoration(
+                              color: colors.surface,
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(color: colors.border),
+                            ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Icon(
-                                  Icons.tune,
-                                  size: 14,
+                                  Icons.tune_rounded,
+                                  size: 15,
                                   color: colors.textTertiary,
                                 ),
-                                const SizedBox(width: 6),
+                                const SizedBox(width: 8),
                                 Flexible(
                                   child: Text(
-                                    AppLocalizations.of(context).manageTypes,
+                                    l10n.manageTypes,
                                     style: TextStyle(
-                                      fontSize: 12,
+                                      fontSize: 12.5,
                                       fontWeight: FontWeight.w500,
-                                      color: colors.textTertiary,
+                                      color: colors.textSecondary,
                                     ),
                                   ),
                                 ),
                                 const SizedBox(width: 4),
                                 Icon(
                                   Icons.chevron_right_rounded,
-                                  size: 14,
+                                  size: 15,
                                   color: colors.textTertiary,
                                 ),
                               ],
@@ -1135,137 +1289,73 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
                   _FormSection(
-                    title: AppLocalizations.of(context).dateAndTime,
-                    icon: Icons.schedule,
+                    title: l10n.dateAndTime,
+                    icon: Icons.schedule_outlined,
                     children: [
                       _buildAllDayToggle(),
-                      const SizedBox(height: 14),
+                      Divider(
+                        height: 1,
+                        color: colors.border.withValues(alpha: 0.6),
+                      ),
                       KeyedSubtree(
                         key: _dateFieldKey,
                         child: _buildDateFields(),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  _FormSection(
-                    title: AppLocalizations.of(context).locationLabel,
-                    icon: Icons.location_on_outlined,
-                    children: [
-                      GestureDetector(
-                        onTap: () async {
-                          final result = await MapLocationPicker.show(
-                            context,
-                            initial: _locationController.text,
-                            lat: _latitude,
-                            lng: _longitude,
-                          );
-                          if (result != null && result.displayName.isNotEmpty) {
-                            setState(() {
-                              _locationController.text = result.displayName;
-                              _latitude = result.latitude;
-                              _longitude = result.longitude;
-                            });
-                          }
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 14,
-                          ),
-                          decoration: BoxDecoration(
-                            color: colors.surface,
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: colors.border),
-                          ),
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.search,
-                                size: 18,
-                                color: colors.textSecondary,
-                              ),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: Text(
-                                  _locationController.text.isNotEmpty
-                                      ? _locationController.text
-                                      : AppLocalizations.of(
-                                          context,
-                                        ).searchLocationHint,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: _locationController.text.isNotEmpty
-                                        ? colors.textPrimary
-                                        : colors.textTertiary,
-                                  ),
-                                ),
-                              ),
-                              if (_locationController.text.isNotEmpty)
-                                Semantics(
-                                  button: true,
-                                  label: AppLocalizations.of(context).clear,
-                                  child: GestureDetector(
-                                    onTap: () => setState(() {
-                                      _locationController.text = '';
-                                      _latitude = null;
-                                      _longitude = null;
-                                    }),
-                                    child: Container(
-                                      padding: const EdgeInsets.all(8),
-                                      child: Icon(
-                                        Icons.close,
-                                        size: 16,
-                                        color: colors.textTertiary,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              Icon(
-                                Icons.chevron_right_rounded,
-                                size: 18,
-                                color: colors.textTertiary,
-                              ),
-                            ],
-                          ),
-                        ),
+                      Divider(
+                        height: 1,
+                        color: colors.border.withValues(alpha: 0.6),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  _FormSection(
-                    title: 'URL',
-                    icon: Icons.link,
-                    children: [
+                      _buildSettingRow(
+                        icon: Icons.repeat_outlined,
+                        label: l10n.repetitionLabel,
+                        value: _formRecurrenceSummary(),
+                      ),
+                      const SizedBox(height: 12),
+                      KeyedSubtree(
+                        key: _recurrenceFieldKey,
+                        child: _buildRecurrenceSelector(),
+                      ),
+                      const SizedBox(height: 14),
+                      Divider(
+                        height: 1,
+                        color: colors.border.withValues(alpha: 0.6),
+                      ),
+                      _buildReminderRow(),
+                      const SizedBox(height: 14),
+                      Divider(
+                        height: 1,
+                        color: colors.border.withValues(alpha: 0.6),
+                      ),
+                      _buildLocationRow(),
+                      const SizedBox(height: 14),
+                      Divider(
+                        height: 1,
+                        color: colors.border.withValues(alpha: 0.6),
+                      ),
                       TextField(
                         selectAllOnFocus: false,
                         controller: _urlController,
                         style: TextStyle(
-                          fontSize: 15,
+                          fontSize: 14,
                           color: colors.textPrimary,
                         ),
                         decoration: InputDecoration(
-                          hintText: AppLocalizations.of(context).addLinkHint,
+                          hintText: l10n.addLinkHint,
                           hintStyle: TextStyle(
-                            fontSize: 15,
+                            fontSize: 14,
                             color: colors.textTertiary,
                           ),
-                          filled: true,
-                          fillColor: colors.surface,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide(color: colors.border),
+                          prefixIcon: Icon(
+                            Icons.link_rounded,
+                            size: 18,
+                            color: colors.textTertiary,
                           ),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide(color: colors.border),
-                          ),
+                          border: InputBorder.none,
+                          isDense: true,
                           contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 14,
+                            vertical: 10,
                           ),
                         ),
                         keyboardType: TextInputType.url,
@@ -1273,24 +1363,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16),
-                  _FormSection(
-                    title: AppLocalizations.of(context).reminderLabel,
-                    icon: Icons.notifications_outlined,
-                    children: [_buildReminderSelector()],
-                  ),
-                  const SizedBox(height: 16),
-                  _FormSection(
-                    title: AppLocalizations.of(context).repeatLabel,
-                    icon: Icons.repeat,
-                    children: [
-                      KeyedSubtree(
-                        key: _recurrenceFieldKey,
-                        child: _buildRecurrenceSelector(),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 64),
                 ],
               ),
             ),
@@ -1298,6 +1370,152 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         ),
       ),
     );
+  }
+
+  Widget _buildSettingRow({
+    required IconData icon,
+    required String label,
+    String? value,
+    Widget? child,
+    VoidCallback? onTap,
+  }) {
+    final colors = BrainColors.of(context);
+    final row = Row(
+      children: [
+        Icon(icon, size: 18, color: colors.textTertiary),
+        const SizedBox(width: 10),
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: colors.textSecondary,
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        if (child != null)
+          Expanded(child: child)
+        else
+          Expanded(
+            child: Text(
+              value ?? '',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.right,
+              style: TextStyle(
+                fontSize: 13.5,
+                fontWeight: FontWeight.w600,
+                color: colors.textPrimary,
+              ),
+            ),
+          ),
+        if (onTap != null) ...[
+          const SizedBox(width: 4),
+          Icon(
+            Icons.chevron_right_rounded,
+            size: 16,
+            color: colors.textTertiary,
+          ),
+        ],
+      ],
+    );
+    if (onTap == null) return row;
+    return Semantics(
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(10),
+        child: row,
+      ),
+    );
+  }
+
+  Widget _buildLocationRow() {
+    final colors = BrainColors.of(context);
+    final l10n = AppLocalizations.of(context);
+    return GestureDetector(
+      onTap: () async {
+        final result = await MapLocationPicker.show(
+          context,
+          initial: _locationController.text,
+          lat: _latitude,
+          lng: _longitude,
+        );
+        if (result != null && result.displayName.isNotEmpty) {
+          setState(() {
+            _locationController.text = result.displayName;
+            _latitude = result.latitude;
+            _longitude = result.longitude;
+          });
+        }
+      },
+      child: Row(
+        children: [
+          Icon(
+            Icons.location_on_outlined,
+            size: 18,
+            color: colors.textTertiary,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              _locationController.text.isNotEmpty
+                  ? _locationController.text
+                  : l10n.searchLocationHint,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: _locationController.text.isNotEmpty
+                    ? colors.textPrimary
+                    : colors.textTertiary,
+              ),
+            ),
+          ),
+          if (_locationController.text.isNotEmpty)
+            Semantics(
+              button: true,
+              label: l10n.clear,
+              child: GestureDetector(
+                onTap: () => setState(() {
+                  _locationController.text = '';
+                  _latitude = null;
+                  _longitude = null;
+                }),
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Icon(
+                    Icons.close,
+                    size: 16,
+                    color: colors.textTertiary,
+                  ),
+                ),
+              ),
+            ),
+          Icon(
+            Icons.chevron_right_rounded,
+            size: 16,
+            color: colors.textTertiary,
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _formRecurrenceSummary() {
+    final l10n = AppLocalizations.of(context);
+    return switch (_recurrenceFrequency) {
+      null => l10n.noRepeat,
+      RecurrenceFrequency.daily => l10n.everyDay,
+      RecurrenceFrequency.weekly => l10n.everyWeek,
+      RecurrenceFrequency.monthly => l10n.everyMonth,
+      RecurrenceFrequency.yearly => l10n.everyYear,
+    };
   }
 
   Widget _buildEventTypeSelector() {
@@ -1312,7 +1530,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     }
     return Wrap(
       spacing: 8,
-      runSpacing: 10,
+      runSpacing: 8,
       children: availableTypes.map((type) {
         final config = configsProv.getConfigForEventType(type);
         final displayLabel = eventTypeDisplayName(
@@ -1320,39 +1538,37 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
           config,
         );
         final isSelected = type == _eventType;
-        final configColor = config.color;
         return Semantics(
           button: true,
           selected: isSelected,
           child: GestureDetector(
             onTap: () => setState(() => _eventType = type),
             child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            decoration: BoxDecoration(
-              color: isSelected
-                  ? configColor.withValues(alpha: 0.12)
-                  : colors.surface,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
+              duration: const Duration(milliseconds: 200),
+              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
+              decoration: BoxDecoration(
                 color: isSelected
-                    ? configColor.withValues(alpha: 0.5)
-                    : colors.border,
-                width: isSelected ? 1.5 : 1,
+                    ? colors.accent.withValues(alpha: 0.16)
+                    : colors.surface,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: isSelected
+                      ? colors.accent.withValues(alpha: 0.55)
+                      : colors.border,
+                  width: isSelected ? 1.4 : 1,
+                ),
               ),
-            ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (config.useIcon)
-                    Icon(
-                      config.resolvedIcon,
-                      size: 16,
-                      color: isSelected ? configColor : colors.textSecondary,
-                    )
-                  else
-                    Text(config.icon, style: const TextStyle(fontSize: 16)),
-                  const SizedBox(width: 8),
+                  Icon(
+                    config.resolvedIcon,
+                    size: 16,
+                    color: isSelected
+                        ? colors.accentText
+                        : colors.textSecondary,
+                  ),
+                  const SizedBox(width: 7),
                   Flexible(
                     child: Text(
                       displayLabel,
@@ -1378,13 +1594,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
   Widget _buildAllDayToggle() {
     final colors = BrainColors.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: colors.border),
-      ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
           Icon(Icons.wb_sunny_outlined, size: 18, color: colors.textTertiary),
@@ -1392,18 +1603,21 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
           Flexible(
             child: Text(
               AppLocalizations.of(context).allDay,
-              style: TextStyle(fontSize: 14, color: colors.textSecondary),
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: colors.textSecondary,
+              ),
             ),
           ),
-          const Spacer(),
           Switch(
             value: _allDay,
             onChanged: (v) => setState(() {
               _allDay = v;
               _dateError = null;
             }),
-            activeTrackColor: colors.textPrimary.withValues(alpha: 0.4),
-            activeThumbColor: colors.textPrimary,
+            activeTrackColor: colors.accent.withValues(alpha: 0.4),
+            activeThumbColor: colors.accent,
           ),
         ],
       ),
@@ -1411,11 +1625,12 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   Widget _buildDateFields() {
+    final colors = BrainColors.of(context);
+    final l10n = AppLocalizations.of(context);
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildDateField(
-          label: AppLocalizations.of(context).startTime,
+        _buildDateRow(
+          label: l10n.startTime,
           date: _startDate,
           time: _allDay ? null : _startTime,
           hasError: _dateError != null,
@@ -1428,17 +1643,15 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             _dateError = null;
           }),
         ),
-        const SizedBox(height: 10),
-        _buildDateField(
-          label: AppLocalizations.of(context).endTime,
+        Divider(height: 1, color: colors.border.withValues(alpha: 0.6)),
+        _buildDateRow(
+          label: l10n.endTime,
           date: _endDate,
           time: _allDay ? null : _endTime,
           hasError: _dateError != null,
           onDatePicked: (d) => setState(() {
             _endDate = d;
             _dateError = null;
-            // An end date without a time used to be dropped on save: give it
-            // the usual one hour after the start.
             if (!_allDay && _endTime == null) {
               _endTime = _defaultEndTime();
             }
@@ -1459,6 +1672,128 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
           fieldErrorText(context, _dateError)!,
         ],
       ],
+    );
+  }
+
+  Widget _buildDateRow({
+    required String label,
+    required DateTime? date,
+    required TimeOfDay? time,
+    required ValueChanged<DateTime> onDatePicked,
+    ValueChanged<TimeOfDay>? onTimePicked,
+    bool showClear = false,
+    VoidCallback? onClear,
+    bool hasError = false,
+  }) {
+    final colors = BrainColors.of(context);
+    final l10n = AppLocalizations.of(context);
+    final locale = l10n.localeName;
+    final dateText = date == null
+        ? l10n.noDueDate
+        : _capitalize(DateFormat('EEEE, d MMM yyyy', locale).format(date));
+    final valueColor = hasError
+        ? BrainColors.validationError
+        : colors.textPrimary;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: Row(
+        children: [
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: colors.textSecondary,
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Semantics(
+                      button: true,
+                      child: GestureDetector(
+                        onTap: () async {
+                          final picked = await _pickDate(date);
+                          if (picked != null) onDatePicked(picked);
+                        },
+                        child: Text(
+                          dateText,
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w600,
+                            color: valueColor,
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (time != null && onTimePicked != null) ...[
+                      Text(
+                        ' — ',
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          color: colors.textTertiary,
+                        ),
+                      ),
+                      Semantics(
+                        button: true,
+                        child: GestureDetector(
+                          onTap: () async {
+                            final picked = await showAppTimePicker(
+                              context: context,
+                              initialTime: time,
+                            );
+                            if (picked != null) onTimePicked(picked);
+                          },
+                          child: Text(
+                            time.format(context),
+                            style: TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w600,
+                              color: valueColor,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                    const SizedBox(width: 4),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      size: 16,
+                      color: colors.textTertiary,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          SizedBox(
+            width: 28,
+            child: showClear && onClear != null
+                ? Semantics(
+                    button: true,
+                    label: l10n.clear,
+                    child: GestureDetector(
+                      onTap: onClear,
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: Icon(
+                          Icons.close,
+                          size: 16,
+                          color: colors.textTertiary,
+                        ),
+                      ),
+                    ),
+                  )
+                : null,
+          ),
+        ],
+      ),
     );
   }
 
@@ -1491,9 +1826,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     final timeValue = time;
     final onTimePickedValue = onTimePicked;
     final hasTime = timeValue != null && onTimePickedValue != null;
-    final borderColor = hasError
-        ? BrainColors.validationError
-        : colors.border;
+    final borderColor = hasError ? BrainColors.validationError : colors.border;
 
     // Label above the controls and flexible widths: on a 320 dp phone with
     // large text the old 40 px label column plus a fixed time chip pushed the
@@ -1647,17 +1980,15 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     return l10n.reminderHoursBefore(hours);
   }
 
-  Widget _buildReminderSelector() {
+  Widget _buildReminderRow() {
     final colors = BrainColors.of(context);
+    final l10n = AppLocalizations.of(context);
     const presets = [null, kEventNoReminder, 0, 5, 10, 15, 30, 60, 120, 1440];
     final stored = _reminderMinutesBefore;
     final options = <int?>[
       ...presets,
-      // An imported event can carry a reminder outside the preset list, and
-      // the dropdown throws when its value has no item: include it.
       if (stored != null && !presets.contains(stored)) stored,
     ];
-    final l10n = AppLocalizations.of(context);
     final labels = <int?, String>{
       null: l10n.defaultReminder,
       kEventNoReminder: l10n.noReminder,
@@ -1672,48 +2003,38 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
       if (stored != null && !presets.contains(stored))
         stored: _reminderLabelFor(stored, l10n),
     };
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: colors.border),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            Icons.notifications_outlined,
-            size: 18,
-            color: colors.textTertiary,
+    return _buildSettingRow(
+      icon: Icons.notifications_none_rounded,
+      label: l10n.reminderLabel,
+      value: labels[stored] ?? '',
+      onTap: () async {
+        final picked = await showModalBottomSheet<int>(
+          context: context,
+          backgroundColor: colors.card,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
           ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: DropdownButton<int?>(
-              value: _reminderMinutesBefore,
-              dropdownColor: colors.card,
-              underline: const SizedBox.shrink(),
-              isExpanded: true,
-              items: options
-                  .map(
-                    (opt) => DropdownMenuItem(
-                      value: opt,
-                      child: Text(
-                        labels[opt]!,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          color: colors.textPrimary,
-                        ),
-                      ),
+          builder: (ctx) => SafeArea(
+            child: ListView(
+              shrinkWrap: true,
+              children: [
+                for (var i = 0; i < options.length; i++)
+                  ListTile(
+                    title: Text(
+                      labels[options[i]]!,
+                      style: TextStyle(fontSize: 14, color: colors.textPrimary),
                     ),
-                  )
-                  .toList(),
-              onChanged: (value) =>
-                  setState(() => _reminderMinutesBefore = value),
+                    selected: options[i] == stored,
+                    onTap: () => Navigator.pop(ctx, i),
+                  ),
+              ],
             ),
           ),
-        ],
-      ),
+        );
+        if (picked != null) {
+          setState(() => _reminderMinutesBefore = options[picked]);
+        }
+      },
     );
   }
 
@@ -1747,23 +2068,23 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                   if (chip.freq == null) _recurrenceEndCondition = 0;
                 }),
                 child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 10,
-                ),
-                decoration: BoxDecoration(
-                  color: isSelected
-                      ? colors.textPrimary.withValues(alpha: 0.12)
-                      : colors.surface,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: isSelected
-                        ? colors.textPrimary.withValues(alpha: 0.5)
-                        : colors.border,
-                    width: isSelected ? 1.5 : 1,
+                  duration: const Duration(milliseconds: 200),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
                   ),
-                ),
+                  decoration: BoxDecoration(
+                    color: isSelected
+                        ? colors.textPrimary.withValues(alpha: 0.12)
+                        : colors.surface,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: isSelected
+                          ? colors.textPrimary.withValues(alpha: 0.5)
+                          : colors.border,
+                      width: isSelected ? 1.5 : 1,
+                    ),
+                  ),
                   child: Text(
                     chip.label,
                     style: TextStyle(

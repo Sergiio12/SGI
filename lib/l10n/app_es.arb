@@ -281,9 +281,7 @@
   "greetingMorning": "Buenos días",
   "greetingAfternoon": "Buenas tardes",
   "greetingEvening": "Buenas noches",
-  "dailyIntention": "Intención del día",
   "dailyPlanSaveFailed": "No se pudo guardar este día. Tus cambios siguen aquí; inténtalo de nuevo.",
-  "weeklyCalendar": "Calendario Semanal",
   "estimatedHours": "Horas estimadas",
   "actualHours": "Horas reales",
   "reminderMinutes": "Recordatorio (min)",
@@ -583,9 +581,6 @@
   "favoritesOnly": "Solo favoritos",
   "eventSearchHint": "Buscar eventos...",
   "filterEvents": "Filtrar eventos",
-  "agendaList": "Agenda",
-  "upcomingEvents": "Próximos eventos",
-  "noUpcomingEvents": "No hay eventos próximos",
   "eventDuplicated": "Evento duplicado",
   "openLink": "Abrir enlace",
   "calendarChangeView": "Cambiar vista",
@@ -655,8 +650,6 @@
   "metricsNotesSubtitle": "Resumen rápido de tus notas y cuadernos",
   "untitled": "Sin título",
   "clearDay": "Día despejado",
-  "noTasksForDate": "No tienes tareas programadas para esta fecha.",
-  "dueThisDay": "Vencen este día",
   "reflection": "Reflexión",
   "navMedia": "TV y Cine",
   "navGames": "Videojuegos",
@@ -682,7 +675,6 @@
   "appearanceReduceTransparency": "Reducir transparencias",
   "appearanceReduceTransparencySubtitle": "Sustituye las superficies difusas por colores sólidos",
   "clearSearch": "Limpiar búsqueda",
-  "intentionHint": "¿Qué es lo más importante que quieres lograr hoy?",
   "cancelledTasks": "Anuladas",
   "startTime": "Inicio",
   "endTime": "Fin",
@@ -711,6 +703,27 @@
   "addMediaItem": "Añadir película o serie",
   "addGameItem": "Añadir videojuego",
   "addBookItem": "Añadir libro",
+  "calendarChipEvents": "{count} Ev",
+  "calendarChipTasks": "{count} Tar",
+  "calendarChipGoals": "{count} Obj",
+  "@calendarChipEvents": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "@calendarChipTasks": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "@calendarChipGoals": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "calendarProgress": "Progreso {percent}%",
+  "calendarEstimated": "Est. {time}",
+  "@calendarProgress": {
+    "placeholders": { "percent": { "type": "int" } }
+  },
+  "@calendarEstimated": {
+    "placeholders": { "time": { "type": "String" } }
+  },
+  "calendarSearchHint": "Buscar eventos, tareas, proyectos...",
   "labelWithCount": "{label} ({count})",
   "@labelWithCount": {
     "placeholders": {
@@ -873,14 +886,6 @@
   },
   "previousDay": "Día anterior",
   "nextDay": "Día siguiente",
-  "agendaForDate": "Agenda para {date}",
-  "@agendaForDate": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "totalCount": "{count} total",
   "@totalCount": {
     "placeholders": {
@@ -1892,6 +1897,7 @@
   "eventTypeResetWarning": "Se perderán los tipos personalizados y los cambios en predefinidos.",
   "eventTypeEditTitle": "Editar tipo",
   "eventTypeNameHint": "Nombre del tipo",
+  "eventTypeNameDuplicate": "Ya existe un tipo con ese nombre",
   "eventTypeDescriptionHint": "Descripción (opcional)",
   "eventTypeMonochromeIcon": "Icono monocromático",
   "eventTypeNotificationsEnabled": "Notificaciones activadas",
@@ -2445,17 +2451,6 @@
       }
     }
   },
-  "preferencesDashboardSection": "Secciones del panel",
-  "preferencesDashboardVisibilityHint": "Muestra u oculta esta sección en el panel.",
-  "dashboardCalendar": "Calendario semanal",
-  "dashboardTimeline": "Agenda del día",
-  "dashboardStats": "Tarjetas de estadísticas",
-  "dashboardSparkline": "Tendencia de productividad",
-  "dashboardHeatmap": "Mapa de actividad",
-  "dashboardTaskStatus": "Gráfico del estado de tareas",
-  "dashboardWeeklyActivity": "Gráfico de actividad semanal",
-  "dashboardOverdue": "Tareas vencidas",
-  "dashboardRecentNotes": "Notas recientes",
   "dashboardModuleOverview": "Resumen de módulos",
   "dashboardModuleOverviewSubtitle": "El estado de SGI de un vistazo.",
   "dashboardModuleLoading": "Cargando…",
@@ -2621,8 +2616,6 @@
   "settingsHapticIntensitySubtitle": "Ajusta la intensidad de la vibración de la app",
   "settingsLanguageSelectSubtitle": "Elige el idioma que se utiliza en toda la app",
   "settingsCurrencySelectSubtitle": "Símbolo monetario utilizado en los movimientos financieros",
-  "preferencesDashboardOrderTitle": "Reordenar secciones del panel",
-  "preferencesDashboardOrderSubtitle": "Arrastra el asa para establecer el orden que prefieras",
   "onboardingRegionTitle": "Configura tu región",
   "onboardingRegionDesc": "Elige tu país y divisa. SGI los usa para los festivos locales y las cantidades de Finanzas; podrás cambiarlos más adelante en Ajustes.",
   "taskSavedButReminderFailed": "La tarea se guardó, pero no se pudieron programar sus recordatorios.",
@@ -3388,20 +3381,14 @@
   "weeklyReviewProjects": "Proyectos activos",
   "weeklyReviewGoals": "Metas en curso",
   "weeklyReviewEvents": "Eventos de la semana",
-  "weeklyReviewFinance": "Finanzas del mes",
-  "weeklyReviewNotes": "Notas recientes",
   "weeklyReviewNoOverdue": "No tienes tareas vencidas.",
   "weeklyReviewNoDueThisWeek": "No hay tareas pendientes que venzan esta semana.",
   "weeklyReviewNoProjects": "No hay proyectos activos.",
   "weeklyReviewNoGoals": "No hay metas en curso.",
   "weeklyReviewNoEvents": "No hay eventos esta semana.",
-  "weeklyReviewNoNotes": "No hay notas recientes.",
-  "weeklyReviewOpenTasks": "Ver tareas",
   "weeklyReviewOpenProjects": "Ver proyectos",
   "weeklyReviewOpenGoals": "Ver metas",
-  "weeklyReviewOpenFinance": "Ver finanzas",
   "weeklyReviewOpenEvents": "Ver calendario",
-  "weeklyReviewOpenNotes": "Ver notas",
   "weeklyReviewSummaryOverdue": "Vencidas",
   "weeklyReviewSummaryDue": "Esta semana",
   "weeklyReviewSummaryProjects": "Proyectos",
@@ -3409,6 +3396,43 @@
   "weeklyReviewProjectNoDeadline": "Sin fecha límite",
   "weeklyReviewProjectsWithoutNext": "{count} proyecto(s) activo(s) no tienen tareas pendientes. Añade un siguiente paso.",
   "@weeklyReviewProjectsWithoutNext": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklyReviewSortNewestFirst": "Ordenar: mas recientes primero",
+  "weeklyReviewSortOldestFirst": "Ordenar: mas antiguos primero",
+  "weeklyReviewTakeAction": "Tomar acción",
+  "weeklyReviewManage": "Gestionar",
+  "weeklyReviewSelectionActionMessage": "Se aplicará a {count} elemento(s) seleccionado(s).",
+  "@weeklyReviewSelectionActionMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklyReviewActionMessage": "Se aplicará a las {count} tareas de esta sección.",
+  "@weeklyReviewActionMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklyReviewActionPostpone": "Aplazar 1 semana",
+  "weeklyReviewActionComplete": "Completar ahora",
+  "weeklyReviewActionTomorrow": "Reprogramar para mañana",
+  "weeklyReviewActionClose": "Cancelar / cerrar",
+  "weeklyReviewOverdueOn": "Venció el {date}",
+  "@weeklyReviewOverdueOn": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "weeklyReviewOverdueYesterday": "Venció ayer",
+  "weeklyReviewOverdueDays": "Venció hace {count} días",
+  "@weeklyReviewOverdueDays": {
     "placeholders": {
       "count": {
         "type": "int"

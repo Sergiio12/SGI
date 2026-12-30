@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:second_brain/config/design/app_colors.dart';
 import 'package:second_brain/config/theme.dart';
 import 'package:second_brain/l10n/app_localizations.dart';
 import 'package:second_brain/models/event.dart';
@@ -31,9 +32,10 @@ Future<void> _pumpGrid(
   required List<DateTime> days,
   required DateTime selectedDate,
   required Map<DateTime, List<Event>> eventsByDay,
-  Map<DateTime, List<CalendarAllDayEntry>> extrasByDay = const {},
+  Map<DateTime, List<CalendarAllDayChip>> chipsByDay = const {},
   ValueChanged<DateTime>? onCreateEventAt,
   void Function(DateTime start, DateTime end)? onCreateEventRange,
+  ValueChanged<DateTime>? onOpenDay,
   ValueChanged<DateTime>? onCreateAllDayEvent,
   ValueChanged<DateTime>? onSelectDate,
   ValueChanged<Event>? onOpenEvent,
@@ -56,12 +58,12 @@ Future<void> _pumpGrid(
           days: days,
           selectedDate: selectedDate,
           eventsByDay: eventsByDay,
-          allDayExtrasByDay: extrasByDay,
-          colorForEvent: (_) => const Color(0xFF7C3AED),
+          allDayChipsByDay: chipsByDay,
           onOpenEvent: onOpenEvent ?? (_) {},
           onCreateEventAt: onCreateEventAt ?? (_) {},
           onCreateEventRange: onCreateEventRange,
-          onCreateAllDayEvent: onCreateAllDayEvent ?? (_) {},
+          onOpenDay: onOpenDay ?? (_) {},
+          onCreateAllDayEvent: onCreateAllDayEvent,
           onSelectDate: onSelectDate ?? (_) {},
         ),
       ),
@@ -107,16 +109,27 @@ void main() {
         eventsByDay: {
           day: [allDay, timed],
         },
-        extrasByDay: {
+        chipsByDay: {
           day: const [
-            CalendarAllDayEntry(label: 'Due task', color: Colors.blue),
+            CalendarAllDayChip(
+              icon: Icons.calendar_today_outlined,
+              color: Colors.grey,
+              count: 2,
+            ),
+            CalendarAllDayChip(
+              icon: Icons.check_rounded,
+              color: Colors.blue,
+              count: 1,
+            ),
           ],
         },
         onOpenEvent: (event) => opened = event,
       );
 
-      expect(find.text('All day event'), findsOneWidget);
-      expect(find.text('Due task'), findsOneWidget);
+      // All-day items collapse into icon + count chips instead of pills.
+      expect(find.text('All day event'), findsNothing);
+      expect(find.text('2'), findsOneWidget);
+      expect(find.text('1'), findsOneWidget);
       expect(find.text('Timed event'), findsOneWidget);
       expect(find.text('10:00 – 11:00'), findsOneWidget);
 
@@ -150,9 +163,10 @@ void main() {
 
     final grid = find.byKey(const ValueKey('calendar-time-grid-tap'));
     expect(grid, findsOneWidget);
-    // Third column (dayWidth = 104 on a 400px screen) at 10:22 snaps to 10:30.
+    // Third column (exact-fit 7-day width) at 10:22 snaps to 10:30.
+    final dayWidth = tester.getSize(grid).width / 7;
     await tester.tapAt(
-      tester.getTopLeft(grid) + const Offset(2 * 104 + 20, 10.4 * 56),
+      tester.getTopLeft(grid) + Offset(2 * dayWidth + 20, 10.4 * 56),
     );
     await tester.pumpAndSettle();
 
@@ -195,18 +209,19 @@ void main() {
 
     final grid = find.byKey(const ValueKey('calendar-time-grid-tap'));
     final origin = tester.getTopLeft(grid);
+    final dayWidth = tester.getSize(grid).width / 7;
     // Third column at 09:00, drag down to 10:30.
     final gesture = await tester.startGesture(
-      origin + const Offset(2 * 104 + 20, 9 * 56),
+      origin + Offset(2 * dayWidth + 20, 9 * 56),
     );
     await tester.pump(const Duration(milliseconds: 600));
-    await gesture.moveTo(origin + const Offset(2 * 104 + 20, 10.5 * 56));
+    await gesture.moveTo(origin + Offset(2 * dayWidth + 20, 10.5 * 56));
     await tester.pump();
     expect(find.byKey(const ValueKey('calendar-drag-preview')), findsOneWidget);
     expect(find.text('09:00 – 10:30'), findsOneWidget);
 
     // The preview follows the finger while dragging upward.
-    await gesture.moveTo(origin + const Offset(2 * 104 + 20, 8.25 * 56));
+    await gesture.moveTo(origin + Offset(2 * dayWidth + 20, 8.25 * 56));
     await tester.pump();
     expect(find.text('08:15 – 09:00'), findsOneWidget);
 
@@ -221,7 +236,7 @@ void main() {
   });
 
   testWidgets(
-    'day headers select a day and empty all-day cells create all-day events',
+    'day headers select a day and all-day cells open the day details',
     (tester) async {
       tester.view.physicalSize = const Size(400, 900);
       tester.view.devicePixelRatio = 1;
@@ -232,6 +247,7 @@ void main() {
         (index) => DateTime(2030, 5, 6 + index),
       );
       DateTime? selected;
+      DateTime? openDay;
       DateTime? allDayCreated;
       await _pumpGrid(
         tester,
@@ -239,6 +255,7 @@ void main() {
         selectedDate: day,
         eventsByDay: const {},
         onSelectDate: (date) => selected = date,
+        onOpenDay: (date) => openDay = date,
         onCreateAllDayEvent: (date) => allDayCreated = date,
       );
 
@@ -250,6 +267,14 @@ void main() {
 
       await tester.tap(
         find.byKey(const ValueKey('calendar-allday-2030-05-08')),
+        warnIfMissed: false,
+      );
+      await tester.pumpAndSettle();
+      expect(openDay, DateTime(2030, 5, 8));
+
+      await tester.longPress(
+        find.byKey(const ValueKey('calendar-allday-2030-05-08')),
+        warnIfMissed: false,
       );
       await tester.pumpAndSettle();
       expect(allDayCreated, DateTime(2030, 5, 8));
@@ -258,10 +283,10 @@ void main() {
     },
   );
 
-  testWidgets('overlapping timed events split the column into lanes', (
+  testWidgets('overlapping timed events split wide columns into lanes', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(400, 900);
+    tester.view.physicalSize = const Size(900, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final day = DateTime(2030, 5, 6);
@@ -298,7 +323,52 @@ void main() {
     final aRect = tester.getRect(a);
     final bRect = tester.getRect(b);
     expect(aRect.left, lessThan(bRect.left));
-    expect(aRect.width, lessThan(52));
+    expect(aRect.width, lessThan(62));
+
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('narrow week columns cascade overlapping events vertically', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final day = DateTime(2030, 5, 6);
+    final days = List<DateTime>.generate(
+      7,
+      (index) => DateTime(2030, 5, 6 + index),
+    );
+    await _pumpGrid(
+      tester,
+      days: days,
+      selectedDate: day,
+      eventsByDay: {
+        day: [
+          _event(
+            id: 'a',
+            title: 'Overlap A',
+            start: DateTime(2030, 5, 6, 9),
+            end: DateTime(2030, 5, 6, 11),
+          ),
+          _event(
+            id: 'b',
+            title: 'Overlap B',
+            start: DateTime(2030, 5, 6, 10),
+            end: DateTime(2030, 5, 6, 12),
+          ),
+        ],
+      },
+    );
+    final aRect = tester.getRect(
+      find.byKey(const ValueKey('calendar-event-a-2030-05-06')),
+    );
+    final bRect = tester.getRect(
+      find.byKey(const ValueKey('calendar-event-b-2030-05-06')),
+    );
+    expect(aRect.left, bRect.left);
+    expect(aRect.width, greaterThan(40));
+    expect(bRect.top, greaterThan(aRect.top));
 
     await tester.pumpWidget(const SizedBox.shrink());
   });
@@ -340,6 +410,99 @@ void main() {
       find.text('A very long timed event title that must ellipsize'),
       findsOneWidget,
     );
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+  testWidgets('grid uses category colors for events, tasks and projects', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final day = DateTime(2030, 5, 6);
+    final nextDay = DateTime(2030, 5, 7);
+    final days = List<DateTime>.generate(
+      7,
+      (index) => DateTime(2030, 5, 6 + index),
+    );
+    final palette = BrainColors.dark();
+    await _pumpGrid(
+      tester,
+      days: days,
+      selectedDate: day,
+      eventsByDay: {
+        day: [
+          _event(
+            id: 'ad',
+            title: 'All day event',
+            start: day,
+            end: day,
+            allDay: true,
+          ),
+        ],
+      },
+      chipsByDay: {
+        day: [
+          CalendarAllDayChip(
+            icon: Icons.calendar_today_outlined,
+            color: palette.textSecondary,
+            count: 1,
+          ),
+          CalendarAllDayChip(
+            icon: Icons.check_rounded,
+            color: palette.blue,
+            count: 3,
+          ),
+        ],
+        nextDay: [
+          CalendarAllDayChip(
+            icon: Icons.folder_rounded,
+            color: palette.purple,
+            count: 2,
+          ),
+        ],
+      },
+    );
+    // Month-style chips keep gray / blue / purple category tints.
+    for (final entry in [
+      (icon: Icons.calendar_today_outlined, color: palette.textSecondary),
+      (icon: Icons.check_rounded, color: palette.blue),
+      (icon: Icons.folder_rounded, color: palette.purple),
+    ]) {
+      final chip =
+          find
+                  .ancestor(
+                    of: find.byIcon(entry.icon),
+                    matching: find.byType(Container),
+                  )
+                  .evaluate()
+                  .first
+                  .widget
+              as Container;
+      expect(
+        (chip.decoration! as BoxDecoration).color,
+        entry.color.withValues(alpha: 0.24),
+      );
+    }
+  });
+
+  testWidgets('day header strip fits at large text scale', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final day = DateTime(2030, 5, 6);
+    final days = List<DateTime>.generate(
+      7,
+      (index) => DateTime(2030, 5, 6 + index),
+    );
+    await _pumpGrid(
+      tester,
+      days: days,
+      selectedDate: day,
+      eventsByDay: const {},
+      textScale: 2.0,
+    );
+    expect(tester.takeException(), isNull);
+
     await tester.pumpWidget(const SizedBox.shrink());
   });
 }

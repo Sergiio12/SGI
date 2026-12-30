@@ -7,26 +7,25 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../config/design/app_colors.dart';
+import '../../config/design/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/event.dart';
-import '../../utils/device_timezone.dart';
 import '../../utils/format_prefs.dart';
 import '../../utils/haptic_helper.dart';
+import 'calendar_count_chip.dart';
 
-/// Extra all-day row item (a date-only task or a project deadline) shown next
-/// to all-day/multi-day events in the week/day grid.
-class CalendarAllDayEntry {
-  const CalendarAllDayEntry({
-    required this.label,
+/// One category count shown in a week/day all-day cell (events, tasks or
+/// projects), mirroring the month grid's icon + number chips.
+class CalendarAllDayChip {
+  const CalendarAllDayChip({
+    required this.icon,
     required this.color,
-    this.icon,
-    this.onTap,
+    required this.count,
   });
 
-  final String label;
+  final IconData icon;
   final Color color;
-  final IconData? icon;
-  final VoidCallback? onTap;
+  final int count;
 }
 
 /// Google Calendar-style week/day time grid for SGI events.
@@ -40,34 +39,34 @@ class CalendarTimeGridView extends StatefulWidget {
     required this.days,
     required this.selectedDate,
     required this.eventsByDay,
-    required this.allDayExtrasByDay,
-    required this.colorForEvent,
+    required this.allDayChipsByDay,
     required this.onOpenEvent,
     required this.onCreateEventAt,
     this.onCreateEventRange,
-    required this.onCreateAllDayEvent,
+    required this.onOpenDay,
+    this.onCreateAllDayEvent,
     required this.onSelectDate,
-    this.holidayNamesByDay = const <DateTime, String>{},
-    this.holidayColor,
     this.focusTodaySignal = 0,
+    this.headerDays,
   });
 
   final List<DateTime> days;
   final DateTime selectedDate;
   final Map<DateTime, List<Event>> eventsByDay;
-  final Map<DateTime, List<CalendarAllDayEntry>> allDayExtrasByDay;
-  final Color Function(Event event) colorForEvent;
+  final Map<DateTime, List<CalendarAllDayChip>> allDayChipsByDay;
   final ValueChanged<Event> onOpenEvent;
   final ValueChanged<DateTime> onCreateEventAt;
 
   /// Fired when a long-press drag paints a time range in the grid. When null,
   /// the drag falls back to [onCreateEventAt].
   final void Function(DateTime start, DateTime end)? onCreateEventRange;
-  final ValueChanged<DateTime> onCreateAllDayEvent;
+  final ValueChanged<DateTime> onOpenDay;
+  final ValueChanged<DateTime>? onCreateAllDayEvent;
   final ValueChanged<DateTime> onSelectDate;
-  final Map<DateTime, String> holidayNamesByDay;
-  final Color? holidayColor;
   final int focusTodaySignal;
+
+  /// Optional 7-day header strip centred on [selectedDate] (used in day view).
+  final List<DateTime>? headerDays;
 
   @override
   State<CalendarTimeGridView> createState() => _CalendarTimeGridViewState();
@@ -75,17 +74,12 @@ class CalendarTimeGridView extends StatefulWidget {
 
 class _CalendarTimeGridViewState extends State<CalendarTimeGridView> {
   static const double _hourHeight = 56;
-  static const double _gutterWidth = 52;
-  static const double _minDayWidth = 104;
-  static const double _dayHeaderHeight = 50;
-  static const double _allDayRowHeight = 50;
+  static const double _gutterWidth = 48;
+  static const double _dayHeaderHeight = 58;
+  static const double _allDayRowHeight = 56;
 
   final _verticalController = ScrollController();
-  final _headerHorizontalController = ScrollController();
-  final _bodyHorizontalController = ScrollController();
   Timer? _nowTimer;
-  double _dayWidth = _minDayWidth;
-  bool _syncingHorizontal = false;
   int? _dragDayIndex;
   int? _dragAnchorMinutes;
   int? _dragStartMinutes;
@@ -94,8 +88,6 @@ class _CalendarTimeGridViewState extends State<CalendarTimeGridView> {
   @override
   void initState() {
     super.initState();
-    _headerHorizontalController.addListener(_syncFromHeader);
-    _bodyHorizontalController.addListener(_syncFromBody);
     _scheduleScrollToNow();
     _nowTimer = Timer.periodic(const Duration(seconds: 30), (_) {
       if (!mounted) return;
@@ -122,8 +114,6 @@ class _CalendarTimeGridViewState extends State<CalendarTimeGridView> {
   void dispose() {
     _nowTimer?.cancel();
     _verticalController.dispose();
-    _headerHorizontalController.dispose();
-    _bodyHorizontalController.dispose();
     super.dispose();
   }
 
@@ -135,78 +125,37 @@ class _CalendarTimeGridViewState extends State<CalendarTimeGridView> {
     return true;
   }
 
-  void _syncFromHeader() =>
-      _syncHorizontal(_headerHorizontalController, _bodyHorizontalController);
-
-  void _syncFromBody() =>
-      _syncHorizontal(_bodyHorizontalController, _headerHorizontalController);
-
-  void _syncHorizontal(ScrollController source, ScrollController target) {
-    if (_syncingHorizontal || !source.hasClients || !target.hasClients) return;
-    _syncingHorizontal = true;
-    final offset = source.offset.clamp(
-      target.position.minScrollExtent,
-      target.position.maxScrollExtent,
-    );
-    if ((target.offset - offset).abs() > 0.5) target.jumpTo(offset);
-    _syncingHorizontal = false;
-  }
-
   void _scheduleScrollToNow() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_verticalController.hasClients) return;
       final now = DateTime.now();
-      final todayIndex = widget.days.indexWhere((day) => _isSameDay(day, now));
-      if (todayIndex < 0) {
-        // Looking at another week/day: start at a useful morning hour instead
-        // of midnight.
-        final fallback = (8 * _hourHeight).clamp(
-          0.0,
-          _verticalController.position.maxScrollExtent,
-        );
-        _verticalController.jumpTo(fallback);
-        return;
-      }
-      final vertical = ((now.hour + now.minute / 60) * _hourHeight - 120).clamp(
-        0.0,
-        _verticalController.position.maxScrollExtent,
+      final hasToday = widget.days.any((day) => _isSameDay(day, now));
+      final vertical = hasToday
+          ? ((now.hour + now.minute / 60) * _hourHeight - 120)
+          : (8 * _hourHeight);
+      _verticalController.jumpTo(
+        vertical.clamp(0.0, _verticalController.position.maxScrollExtent),
       );
-      _verticalController.jumpTo(vertical);
-      if (_bodyHorizontalController.hasClients) {
-        final target = (todayIndex * _dayWidth - _dayWidth * 0.35).clamp(
-          0.0,
-          _bodyHorizontalController.position.maxScrollExtent,
-        );
-        _bodyHorizontalController.jumpTo(target);
-      }
     });
   }
 
   @override
   Widget build(BuildContext context) {
     final days = widget.days;
-    final allDayEvents = <DateTime, List<Event>>{};
     final timedEvents = <DateTime, List<Event>>{};
     for (final day in days) {
       final key = _dayKey(day);
-      final events = widget.eventsByDay[key] ?? const <Event>[];
-      final allDay = <Event>[];
-      final timed = <Event>[];
-      for (final event in events) {
-        if (event.allDay || event.isMultiDay) {
-          allDay.add(event);
-        } else {
-          timed.add(event);
-        }
-      }
-      if (allDay.isNotEmpty) allDayEvents[key] = allDay;
+      final timed = (widget.eventsByDay[key] ?? const <Event>[])
+          .where((event) => !event.allDay && !event.isMultiDay)
+          .toList();
       if (timed.isNotEmpty) timedEvents[key] = timed;
     }
     return LayoutBuilder(
       builder: (context, constraints) {
         final available = max(0.0, constraints.maxWidth - _gutterWidth);
-        final dayWidth = max(_minDayWidth, available / days.length);
-        _dayWidth = dayWidth;
+        final dayWidth = available / days.length;
+        final headerDays = widget.headerDays ?? days;
+        final headerWidth = available / headerDays.length;
         return Column(
           children: [
             Row(
@@ -222,15 +171,11 @@ class _CalendarTimeGridViewState extends State<CalendarTimeGridView> {
                   ),
                 ),
                 Expanded(
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    controller: _headerHorizontalController,
-                    child: Column(
-                      children: [
-                        _buildDayHeaders(context, days, dayWidth),
-                        _buildAllDayRow(context, days, allDayEvents, dayWidth),
-                      ],
-                    ),
+                  child: Column(
+                    children: [
+                      _buildDayHeaders(context, headerDays, headerWidth),
+                      _buildAllDayRow(context, headerDays, headerWidth),
+                    ],
                   ),
                 ),
               ],
@@ -247,16 +192,7 @@ class _CalendarTimeGridViewState extends State<CalendarTimeGridView> {
                     children: [
                       _buildTimeGutter(context, days),
                       Expanded(
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          controller: _bodyHorizontalController,
-                          child: _buildGrid(
-                            context,
-                            days,
-                            timedEvents,
-                            dayWidth,
-                          ),
-                        ),
+                        child: _buildGrid(context, days, timedEvents, dayWidth),
                       ),
                     ],
                   ),
@@ -274,18 +210,11 @@ class _CalendarTimeGridViewState extends State<CalendarTimeGridView> {
     return Container(
       width: _gutterWidth,
       height: _dayHeaderHeight,
-      alignment: Alignment.center,
       decoration: BoxDecoration(
         border: Border(
           right: BorderSide(color: colors.border.withValues(alpha: 0.5)),
           bottom: BorderSide(color: colors.border.withValues(alpha: 0.6)),
         ),
-      ),
-      child: Text(
-        localTimezoneLabel(),
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(fontSize: 9, color: colors.textTertiary),
       ),
     );
   }
@@ -295,19 +224,11 @@ class _CalendarTimeGridViewState extends State<CalendarTimeGridView> {
     return Container(
       width: _gutterWidth,
       height: _allDayRowHeight,
-      alignment: Alignment.centerRight,
-      padding: const EdgeInsets.only(right: 6),
       decoration: BoxDecoration(
         border: Border(
           right: BorderSide(color: colors.border.withValues(alpha: 0.5)),
           bottom: BorderSide(color: colors.border.withValues(alpha: 0.6)),
         ),
-      ),
-      child: Text(
-        AppLocalizations.of(context).allDay,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(fontSize: 9, color: colors.textTertiary),
       ),
     );
   }
@@ -343,8 +264,6 @@ class _CalendarTimeGridViewState extends State<CalendarTimeGridView> {
                 weekday: _capitalize(DateFormat.E(locale).format(day)),
                 isToday: _isSameDay(day, today),
                 isSelected: _isSameDay(day, widget.selectedDate),
-                holidayName: widget.holidayNamesByDay[_dayKey(day)],
-                holidayColor: widget.holidayColor,
                 onTap: () => widget.onSelectDate(_dayKey(day)),
               ),
             ),
@@ -356,7 +275,6 @@ class _CalendarTimeGridViewState extends State<CalendarTimeGridView> {
   Widget _buildAllDayRow(
     BuildContext context,
     List<DateTime> days,
-    Map<DateTime, List<Event>> allDayEvents,
     double dayWidth,
   ) {
     final colors = BrainColors.of(context);
@@ -374,129 +292,67 @@ class _CalendarTimeGridViewState extends State<CalendarTimeGridView> {
             SizedBox(
               width: dayWidth,
               height: _allDayRowHeight,
-              child: _buildAllDayCell(
-                context,
-                day,
-                allDayEvents[_dayKey(day)] ?? const <Event>[],
-              ),
+              child: _buildAllDayCell(context, day),
             ),
         ],
       ),
     );
   }
 
-  Widget _buildAllDayCell(
-    BuildContext context,
-    DateTime day,
-    List<Event> events,
-  ) {
-    final colors = BrainColors.of(context);
-    final extras =
-        widget.allDayExtrasByDay[_dayKey(day)] ?? const <CalendarAllDayEntry>[];
-    final total = events.length + extras.length;
-    const maxVisible = 2;
-    final visibleEvents = events.take(maxVisible).toList();
-    final remainingSlots = maxVisible - visibleEvents.length;
-    final visibleExtras = extras.take(max(0, remainingSlots)).toList();
-    final overflow = total - visibleEvents.length - visibleExtras.length;
-
+  /// All-day cell shows icon + count chips like the month grid; a tap opens
+  /// the day's detail sheet, a long press still creates an all-day event.
+  Widget _buildAllDayCell(BuildContext context, DateTime day) {
+    final chips =
+        widget.allDayChipsByDay[_dayKey(day)] ?? const <CalendarAllDayChip>[];
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: () => widget.onCreateAllDayEvent(_dayKey(day)),
+        onTap: () => widget.onOpenDay(_dayKey(day)),
+        onLongPress: widget.onCreateAllDayEvent == null
+            ? null
+            : () => widget.onCreateAllDayEvent!(_dayKey(day)),
         child: Container(
           key: ValueKey(
             'calendar-allday-${_dayKey(day).toIso8601String().substring(0, 10)}',
           ),
-          margin: const EdgeInsets.all(1.5),
-          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
-          decoration: BoxDecoration(
-            color: colors.card.withValues(alpha: 0.5),
-            borderRadius: BorderRadius.circular(5),
-            border: Border.all(color: colors.border.withValues(alpha: 0.35)),
+          width: double.infinity,
+          height: double.infinity,
+          padding: const EdgeInsets.symmetric(
+            horizontal: BrainSpacing.xxs + 1,
+            vertical: BrainSpacing.xs - 1,
           ),
-          child: MediaQuery.withClampedTextScaling(
-            maxScaleFactor: 1.0,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (final event in visibleEvents)
-                  _buildAllDayPill(
-                    context,
-                    label: event.title,
-                    color: widget.colorForEvent(event),
-                    onTap: () => widget.onOpenEvent(event),
-                  ),
-                for (final extra in visibleExtras)
-                  _buildAllDayPill(
-                    context,
-                    label: extra.label,
-                    color: extra.color,
-                    icon: extra.icon,
-                    onTap: extra.onTap,
-                  ),
-                if (overflow > 0)
-                  Text(
-                    '+$overflow',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 8,
-                      fontWeight: FontWeight.w600,
-                      color: colors.textTertiary,
+          child: chips.isEmpty
+              ? null
+              : MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: 1.0,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (final chip in chips)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 2),
+                            child: _buildChip(context, chip),
+                          ),
+                      ],
                     ),
                   ),
-              ],
-            ),
-          ),
+                ),
         ),
       ),
     );
   }
 
-  Widget _buildAllDayPill(
-    BuildContext context, {
-    required String label,
-    required Color color,
-    IconData? icon,
-    VoidCallback? onTap,
-  }) {
-    final pill = Container(
-      margin: const EdgeInsets.only(bottom: 1),
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1.5),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.85),
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Row(
-        children: [
-          if (icon != null) ...[
-            Icon(icon, size: 9, color: BrainColors.readableOn(color)),
-            const SizedBox(width: 2),
-          ],
-          Expanded(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 9,
-                height: 1.15,
-                fontWeight: FontWeight.w600,
-                color: BrainColors.readableOn(color),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-    if (onTap == null) return pill;
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: pill,
+  Widget _buildChip(BuildContext context, CalendarAllDayChip chip) {
+    final foreground = BrainColors.of(context).readableText(chip.color);
+    return CalendarCountChip(
+      icon: chip.icon,
+      count: chip.count,
+      tint: chip.color.withValues(alpha: 0.24),
+      foreground: foreground,
     );
   }
 
@@ -521,29 +377,29 @@ class _CalendarTimeGridViewState extends State<CalendarTimeGridView> {
             for (var hour = 0; hour < 24; hour++)
               Positioned(
                 top: hour == 0 ? 2 : hour * _hourHeight - 7,
-                right: 6,
+                right: BrainSpacing.xs,
                 child: Text(
                   FormatPrefs.formatTime(DateTime(2000, 1, 1, hour)),
-                  style: TextStyle(fontSize: 9, color: colors.textTertiary),
+                  style: TextStyle(fontSize: 9.5, color: colors.textSecondary),
                 ),
               ),
             if (hasToday)
               Positioned(
-                top: nowTop - 7,
-                right: 2,
+                top: nowTop - 9,
+                right: -1,
                 child: Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 3,
-                    vertical: 1,
+                    horizontal: 4,
+                    vertical: 2,
                   ),
                   decoration: BoxDecoration(
                     color: colors.red,
-                    borderRadius: BorderRadius.circular(3),
+                    borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
                     FormatPrefs.formatTime(now),
                     style: TextStyle(
-                      fontSize: 8,
+                      fontSize: 9,
                       fontWeight: FontWeight.w700,
                       color: BrainColors.readableOn(colors.red),
                     ),
@@ -598,15 +454,6 @@ class _CalendarTimeGridViewState extends State<CalendarTimeGridView> {
               child: Container(
                 height: 1,
                 color: colors.border.withValues(alpha: 0.35),
-              ),
-            ),
-            Positioned(
-              top: hour * _hourHeight + _hourHeight / 2,
-              left: 0,
-              right: 0,
-              child: Container(
-                height: 1,
-                color: colors.border.withValues(alpha: 0.12),
               ),
             ),
           ],
@@ -837,17 +684,24 @@ class _CalendarTimeGridViewState extends State<CalendarTimeGridView> {
     double dayWidth,
   ) {
     if (events.isEmpty) return const [];
+    // On narrow phone columns, overlapping events cascade vertically inside
+    // the full column instead of being squeezed into unreadable slivers.
+    final stacked = dayWidth < 110;
     final widgets = <Widget>[];
     for (final block in _layoutDay(events)) {
-      final blockWidth = (dayWidth - 4) / block.laneCount;
+      final laneCount = stacked ? 1 : block.laneCount;
+      final blockWidth = (dayWidth - 4) / laneCount;
       final height = max(
         26.0,
         (block.endMinutes - block.startMinutes) / 60 * _hourHeight,
       );
       widgets.add(
         Positioned(
-          top: block.startMinutes / 60 * _hourHeight,
-          left: dayIndex * dayWidth + block.lane * blockWidth + 2,
+          top:
+              block.startMinutes / 60 * _hourHeight +
+              (stacked ? block.lane * BrainSpacing.xl + BrainSpacing.xs : 0),
+          left:
+              dayIndex * dayWidth + (stacked ? 0 : block.lane * blockWidth) + 2,
           width: blockWidth - 2,
           height: height,
           child: _EventBlock(
@@ -855,8 +709,9 @@ class _CalendarTimeGridViewState extends State<CalendarTimeGridView> {
               'calendar-event-${block.event.id}-${day.toIso8601String().substring(0, 10)}',
             ),
             event: block.event,
-            color: widget.colorForEvent(block.event),
+            color: BrainColors.of(context).textSecondary,
             compact: height < 42,
+            narrow: blockWidth < 88,
             onTap: () => widget.onOpenEvent(block.event),
           ),
         ),
@@ -972,8 +827,6 @@ class _CalendarDayHeader extends StatelessWidget {
     required this.weekday,
     required this.isToday,
     required this.isSelected,
-    required this.holidayName,
-    required this.holidayColor,
     required this.onTap,
   });
 
@@ -981,72 +834,63 @@ class _CalendarDayHeader extends StatelessWidget {
   final String weekday;
   final bool isToday;
   final bool isSelected;
-  final String? holidayName;
-  final Color? holidayColor;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final colors = BrainColors.of(context);
-    final holidayTint = holidayName != null && holidayName!.isNotEmpty
-        ? holidayColor
-        : null;
     return Semantics(
       button: true,
       selected: isSelected,
-      label: [
-        weekday,
-        '${day.day}',
-        if (holidayName != null && holidayName!.isNotEmpty) holidayName!,
-      ].join(', '),
+      label: [weekday, '${day.day}'].join(', '),
       excludeSemantics: true,
-      child: Tooltip(
-        message: holidayName ?? '',
-        child: InkWell(
-          onTap: onTap,
-          child: MediaQuery.withClampedTextScaling(
-            maxScaleFactor: 1.15,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  weekday,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.3,
-                    color: holidayTint ?? colors.textTertiary,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Container(
-                  width: 26,
-                  height: 26,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: isToday ? colors.accent : Colors.transparent,
-                    shape: BoxShape.circle,
-                    border: isSelected && !isToday
-                        ? Border.all(color: colors.accent, width: 1.5)
-                        : null,
-                  ),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      '${day.day}',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: isToday
-                            ? colors.onAccent
-                            : holidayTint ?? colors.textPrimary,
-                      ),
+      child: InkWell(
+        onTap: onTap,
+        child: MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 1.15,
+          child: Container(
+            margin: const EdgeInsets.symmetric(
+              horizontal: BrainSpacing.xxs + 1,
+              vertical: BrainSpacing.xs,
+            ),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: isSelected
+                  ? colors.accent
+                  : isToday
+                  ? colors.accent.withValues(alpha: 0.08)
+                  : null,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    weekday,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w500,
+                      color: isSelected
+                          ? colors.onAccent
+                          : colors.textSecondary,
                     ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 2),
+                  Text(
+                    '${day.day}',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: isSelected ? colors.onAccent : colors.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -1081,9 +925,9 @@ class _CalendarDayColumn extends StatelessWidget {
       height: height,
       decoration: BoxDecoration(
         color: isSelected
-            ? color.withValues(alpha: 0.06)
+            ? color.withValues(alpha: 0.09)
             : isToday
-            ? color.withValues(alpha: 0.045)
+            ? color.withValues(alpha: 0.05)
             : isWeekend
             ? borderColor.withValues(alpha: 0.05)
             : null,
@@ -1101,17 +945,20 @@ class _EventBlock extends StatelessWidget {
     required this.event,
     required this.color,
     required this.compact,
+    required this.narrow,
     required this.onTap,
   });
 
   final Event event;
   final Color color;
   final bool compact;
+  final bool narrow;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final colors = BrainColors.of(context);
+    final foreground = colors.readableText(color);
     final start = FormatPrefs.formatTime(event.startDate);
     final end = event.endDate;
     final timeText = end != null && end.isAfter(event.startDate)
@@ -1126,61 +973,58 @@ class _EventBlock extends StatelessWidget {
       ].join(', '),
       excludeSemantics: true,
       child: Material(
-        color: color.withValues(alpha: 0.2),
-        borderRadius: BorderRadius.circular(6),
+        color: Color.alphaBlend(
+          color.withValues(alpha: 0.28),
+          colors.cardElevated,
+        ),
+        borderRadius: BorderRadius.circular(BrainRadius.sm),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(BrainRadius.sm),
           child: Container(
+            padding: EdgeInsets.all(narrow ? BrainSpacing.xs : BrainSpacing.sm),
             decoration: BoxDecoration(
-              border: Border.all(color: color.withValues(alpha: 0.45)),
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(BrainRadius.sm),
+              border: Border.all(color: color.withValues(alpha: 0.35)),
             ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(5),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+            child: MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1.1,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(width: 3, color: color),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(3, 3, 4, 2),
-                      child: MediaQuery.withClampedTextScaling(
-                        maxScaleFactor: 1.1,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Flexible(
-                              child: Text(
-                                event.title,
-                                maxLines: compact ? 1 : 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 10,
-                                  height: 1.15,
-                                  fontWeight: FontWeight.w700,
-                                  color: colors.textPrimary,
-                                ),
-                              ),
-                            ),
-                            if (!compact) ...[
-                              const SizedBox(height: 1),
-                              Text(
-                                timeText,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 8.5,
-                                  height: 1.1,
-                                  color: colors.textSecondary,
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
+                  Icon(
+                    Icons.calendar_today_outlined,
+                    size: narrow ? 11 : 13,
+                    color: foreground,
+                  ),
+                  const SizedBox(height: 2),
+                  Flexible(
+                    child: Text(
+                      event.title,
+                      maxLines: compact ? 1 : 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: narrow ? 10 : 11.5,
+                        height: 1.15,
+                        fontWeight: FontWeight.w700,
+                        color: foreground,
                       ),
                     ),
                   ),
+                  if (!compact) ...[
+                    const SizedBox(height: 1),
+                    Text(
+                      timeText,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: narrow ? 9 : 10,
+                        height: 1.1,
+                        color: foreground.withValues(alpha: 0.8),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),

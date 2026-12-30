@@ -7,6 +7,7 @@ import 'package:second_brain/config/theme.dart';
 import 'package:second_brain/l10n/app_localizations.dart';
 import 'package:second_brain/providers/event_type_configs_provider.dart';
 import 'package:second_brain/providers/events_provider.dart';
+import 'package:second_brain/providers/goals_provider.dart';
 import 'package:second_brain/providers/holiday_provider.dart';
 import 'package:second_brain/providers/projects_provider.dart';
 import 'package:second_brain/providers/settings_provider.dart';
@@ -35,6 +36,8 @@ void main() {
     final tasks = TasksProvider(storage: storage);
     await tasks.loadTasks();
     final projects = ProjectsProvider(storage: storage);
+    final goals = GoalsProvider(storage: storage);
+    await goals.loadGoals();
     await projects.loadProjects();
     final tags = TagsProvider(storage: storage);
     await tags.loadTags();
@@ -52,6 +55,7 @@ void main() {
         providers: [
           ChangeNotifierProvider<TasksProvider>.value(value: tasks),
           ChangeNotifierProvider<ProjectsProvider>.value(value: projects),
+          ChangeNotifierProvider<GoalsProvider>.value(value: goals),
           ChangeNotifierProvider<TagsProvider>.value(value: tags),
           ChangeNotifierProvider<EventsProvider>.value(value: events),
           ChangeNotifierProvider<EventTypeConfigsProvider>.value(
@@ -180,5 +184,6 @@ void main() {
     tags.dispose();
     tasks.dispose();
     projects.dispose();
+    goals.dispose();
   });
 }

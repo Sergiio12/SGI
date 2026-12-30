@@ -281,9 +281,7 @@
   "greetingMorning": "Good morning",
   "greetingAfternoon": "Good afternoon",
   "greetingEvening": "Good evening",
-  "dailyIntention": "Daily intention",
   "dailyPlanSaveFailed": "Could not save this day. Your changes are still here; please try again.",
-  "weeklyCalendar": "Weekly Calendar",
   "estimatedHours": "Estimated hours",
   "actualHours": "Actual hours",
   "reminderMinutes": "Reminder (min)",
@@ -583,9 +581,6 @@
   "favoritesOnly": "Favorites only",
   "eventSearchHint": "Search events...",
   "filterEvents": "Filter events",
-  "agendaList": "Schedule",
-  "upcomingEvents": "Upcoming events",
-  "noUpcomingEvents": "No upcoming events",
   "eventDuplicated": "Event duplicated",
   "openLink": "Open link",
   "calendarChangeView": "Change view",
@@ -655,8 +650,6 @@
   "metricsNotesSubtitle": "Quick summary of your notes and notebooks",
   "untitled": "Untitled",
   "clearDay": "Clear day",
-  "noTasksForDate": "You have no tasks scheduled for this date.",
-  "dueThisDay": "Due this day",
   "reflection": "Reflection",
   "navMedia": "TV & Movies",
   "navGames": "Games",
@@ -682,7 +675,6 @@
   "appearanceReduceTransparency": "Reduce transparency",
   "appearanceReduceTransparencySubtitle": "Replaces blurred surfaces with solid colors",
   "clearSearch": "Clear search",
-  "intentionHint": "What is the most important thing you want to achieve today?",
   "cancelledTasks": "Cancelled",
   "startTime": "Start",
   "endTime": "End",
@@ -711,6 +703,27 @@
   "addMediaItem": "Add movie or series",
   "addGameItem": "Add game",
   "addBookItem": "Add book",
+  "calendarChipEvents": "{count} Ev",
+  "calendarChipTasks": "{count} Task",
+  "calendarChipGoals": "{count} Goal",
+  "@calendarChipEvents": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "@calendarChipTasks": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "@calendarChipGoals": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "calendarProgress": "Progress {percent}%",
+  "calendarEstimated": "Est. {time}",
+  "@calendarProgress": {
+    "placeholders": { "percent": { "type": "int" } }
+  },
+  "@calendarEstimated": {
+    "placeholders": { "time": { "type": "String" } }
+  },
+  "calendarSearchHint": "Search events, tasks, projects...",
   "labelWithCount": "{label} ({count})",
   "@labelWithCount": {
     "placeholders": {
@@ -873,14 +886,6 @@
   },
   "previousDay": "Previous day",
   "nextDay": "Next day",
-  "agendaForDate": "Agenda for {date}",
-  "@agendaForDate": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "totalCount": "{count} total",
   "@totalCount": {
     "placeholders": {
@@ -1892,6 +1897,7 @@
   "eventTypeResetWarning": "Custom types and changes to the predefined ones will be lost.",
   "eventTypeEditTitle": "Edit type",
   "eventTypeNameHint": "Type name",
+  "eventTypeNameDuplicate": "A type with this name already exists",
   "eventTypeDescriptionHint": "Description (optional)",
   "eventTypeMonochromeIcon": "Monochrome icon",
   "eventTypeNotificationsEnabled": "Notifications enabled",
@@ -2445,17 +2451,6 @@
       }
     }
   },
-  "preferencesDashboardSection": "Dashboard sections",
-  "preferencesDashboardVisibilityHint": "Show or hide this section on your dashboard.",
-  "dashboardCalendar": "Week calendar",
-  "dashboardTimeline": "Daily timeline",
-  "dashboardStats": "Statistics cards",
-  "dashboardSparkline": "Productivity trend",
-  "dashboardHeatmap": "Activity heatmap",
-  "dashboardTaskStatus": "Task status chart",
-  "dashboardWeeklyActivity": "Weekly activity chart",
-  "dashboardOverdue": "Overdue tasks",
-  "dashboardRecentNotes": "Recent notes",
   "dashboardModuleOverview": "Module overview",
   "dashboardModuleOverviewSubtitle": "The state of SGI at a glance.",
   "dashboardModuleLoading": "Loading…",
@@ -2621,8 +2616,6 @@
   "settingsHapticIntensitySubtitle": "Adjust the strength of app vibrations",
   "settingsLanguageSelectSubtitle": "Choose the language used throughout the app",
   "settingsCurrencySelectSubtitle": "Currency symbol used in financial entries",
-  "preferencesDashboardOrderTitle": "Reorder dashboard sections",
-  "preferencesDashboardOrderSubtitle": "Drag the handle to set your preferred order",
   "onboardingRegionTitle": "Set your region",
   "onboardingRegionDesc": "Choose your country and currency. SGI uses them for local holidays and financial amounts; you can change them later in Settings.",
   "taskSavedButReminderFailed": "The task was saved, but its reminders could not be scheduled.",
@@ -3388,20 +3381,14 @@
   "weeklyReviewProjects": "Active projects",
   "weeklyReviewGoals": "Goals in progress",
   "weeklyReviewEvents": "This week's events",
-  "weeklyReviewFinance": "This month's finances",
-  "weeklyReviewNotes": "Recent notes",
   "weeklyReviewNoOverdue": "You have no overdue tasks.",
   "weeklyReviewNoDueThisWeek": "No pending tasks due this week.",
   "weeklyReviewNoProjects": "There are no active projects.",
   "weeklyReviewNoGoals": "There are no goals in progress.",
   "weeklyReviewNoEvents": "There are no events this week.",
-  "weeklyReviewNoNotes": "There are no recent notes.",
-  "weeklyReviewOpenTasks": "Open tasks",
   "weeklyReviewOpenProjects": "Open projects",
   "weeklyReviewOpenGoals": "Open goals",
-  "weeklyReviewOpenFinance": "Open finance",
   "weeklyReviewOpenEvents": "Open calendar",
-  "weeklyReviewOpenNotes": "Open notes",
   "weeklyReviewSummaryOverdue": "Overdue",
   "weeklyReviewSummaryDue": "This week",
   "weeklyReviewSummaryProjects": "Projects",
@@ -3409,6 +3396,43 @@
   "weeklyReviewProjectNoDeadline": "No deadline",
   "weeklyReviewProjectsWithoutNext": "{count} active project(s) have no pending task. Add a next step.",
   "@weeklyReviewProjectsWithoutNext": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklyReviewSortNewestFirst": "Sort: newest first",
+  "weeklyReviewSortOldestFirst": "Sort: oldest first",
+  "weeklyReviewTakeAction": "Take action",
+  "weeklyReviewManage": "Manage",
+  "weeklyReviewSelectionActionMessage": "This will apply to {count} selected item(s).",
+  "@weeklyReviewSelectionActionMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklyReviewActionMessage": "This will apply to the {count} task(s) in this section.",
+  "@weeklyReviewActionMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklyReviewActionPostpone": "Postpone 1 week",
+  "weeklyReviewActionComplete": "Complete now",
+  "weeklyReviewActionTomorrow": "Reschedule for tomorrow",
+  "weeklyReviewActionClose": "Cancel / close",
+  "weeklyReviewOverdueOn": "Overdue on {date}",
+  "@weeklyReviewOverdueOn": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "weeklyReviewOverdueYesterday": "Overdue since yesterday",
+  "weeklyReviewOverdueDays": "Overdue by {count} days",
+  "@weeklyReviewOverdueDays": {
     "placeholders": {
       "count": {
         "type": "int"

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:second_brain/config/theme.dart';
 import 'package:second_brain/l10n/app_localizations.dart';
+import 'package:second_brain/models/event.dart';
 import 'package:second_brain/models/recurrence_rule.dart';
 import 'package:second_brain/providers/event_type_configs_provider.dart';
 import 'package:second_brain/providers/events_provider.dart';
@@ -171,7 +172,9 @@ void main() {
       MultiProvider(
         providers: [
           ChangeNotifierProvider<EventsProvider>.value(value: events),
-          ChangeNotifierProvider<EventTypeConfigsProvider>.value(value: configs),
+          ChangeNotifierProvider<EventTypeConfigsProvider>.value(
+            value: configs,
+          ),
         ],
         child: MaterialApp(
           theme: BrainTheme.darkTheme,
@@ -243,6 +246,136 @@ void main() {
       await tester.tap(find.text(label));
       await tester.pump();
       expect(tester.takeException(), isNull, reason: 'overflowed on $label');
+    }
+  });
+
+  testWidgets('detail and edit show the configured type icon with no emojis', (
+    tester,
+  ) async {
+    final storage = MockStorageService();
+    final events = EventsProvider(storage: storage);
+    final configs = EventTypeConfigsProvider(storage: storage);
+    await events.loadEvents();
+    await configs.loadConfigs();
+    final birthdayIcon = configs
+        .getConfigForEventType(EventType.birthday)
+        .resolvedIcon;
+    final created = await events.addEvent(
+      title: 'Cumpleaños de Ana',
+      startDate: DateTime(2030, 5, 8, 10),
+      endDate: DateTime(2030, 5, 8, 11),
+      eventType: EventType.birthday,
+      description: 'Nota personal',
+    );
+    final id = created.unwrap().id;
+    await events.flush();
+    addTearDown(() async {
+      await events.flush();
+      events.dispose();
+      await configs.flush();
+      configs.dispose();
+    });
+
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<EventsProvider>.value(value: events),
+          ChangeNotifierProvider<EventTypeConfigsProvider>.value(
+            value: configs,
+          ),
+        ],
+        child: MaterialApp(
+          theme: BrainTheme.darkTheme,
+          locale: const Locale('es'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: EventDetailScreen(eventId: id),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(birthdayIcon), findsWidgets);
+    expect(find.text('Cumpleaños'), findsOneWidget);
+    expect(find.text('Notas / Descripción'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Editar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Editar evento'), findsOneWidget);
+    expect(find.text('Tipo de evento'), findsOneWidget);
+    expect(find.text('Fecha y hora'), findsOneWidget);
+    expect(find.text('Gestionar tipos'), findsOneWidget);
+    expect(find.byIcon(birthdayIcon), findsWidgets);
+    expect(find.byType(Switch), findsOneWidget);
+
+    // Zero emojis anywhere on either screen.
+    bool hasEmoji(String text) => text.runes.any(
+      (r) => (r >= 0x1F300 && r <= 0x1FAFF) || (r >= 0x2600 && r <= 0x27BF),
+    );
+    for (final text in find.byType(Text).evaluate()) {
+      expect(
+        hasEmoji((text.widget as Text).data ?? ''),
+        isFalse,
+        reason: 'emoji found in detail/edit screen',
+      );
+    }
+
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('detail shows start-end range for timed and label for all-day', (
+    tester,
+  ) async {
+    final storage = MockStorageService();
+    final events = EventsProvider(storage: storage);
+    final configs = EventTypeConfigsProvider(storage: storage);
+    await events.loadEvents();
+    await configs.loadConfigs();
+    final timed = await events.addEvent(
+      title: 'Reunión',
+      startDate: DateTime(2030, 5, 8, 9),
+      endDate: DateTime(2030, 5, 8, 10, 30),
+    );
+    final allDay = await events.addEvent(
+      title: 'Festivo',
+      startDate: DateTime(2030, 5, 9),
+      endDate: DateTime(2030, 5, 9),
+      allDay: true,
+    );
+    final timedId = timed.unwrap().id;
+    final allDayId = allDay.unwrap().id;
+    await events.flush();
+    addTearDown(() async {
+      await events.flush();
+      events.dispose();
+      await configs.flush();
+      configs.dispose();
+    });
+
+    for (final entry in [
+      (id: timedId, subtitle: '09:00 – 10:30 (1 h)'),
+      (id: allDayId, subtitle: 'Todo el día'),
+    ]) {
+      await tester.pumpWidget(
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider<EventsProvider>.value(value: events),
+            ChangeNotifierProvider<EventTypeConfigsProvider>.value(
+              value: configs,
+            ),
+          ],
+          child: MaterialApp(
+            theme: BrainTheme.darkTheme,
+            locale: const Locale('es'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: EventDetailScreen(eventId: entry.id),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(entry.subtitle), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
     }
   });
 }

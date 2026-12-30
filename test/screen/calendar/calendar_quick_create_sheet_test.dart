@@ -138,7 +138,7 @@ void main() {
     expect(args['prefillEndTime'], const TimeOfDay(hour: 10, minute: 0));
   });
 
-  testWidgets('all-day quick create stores a date-only event', (tester) async {
+  testWidgets('all-day quick create stores 00:01 - 23:59 event', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -161,6 +161,52 @@ void main() {
     final event = provider.events.single;
     expect(event.allDay, isTrue);
     expect(event.title, 'Puente');
-    expect(event.startDate, DateTime(2030, 5, 8));
+    expect(event.startDate, DateTime(2030, 5, 8, 0, 1));
+    expect(event.endDate, DateTime(2030, 5, 8, 23, 59));
+  });
+
+  testWidgets('all-day toggle sets 00:01 - 23:59 and back to timed', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final provider = await _pumpHost(
+      tester,
+      start: DateTime(2030, 5, 8, 9),
+      end: DateTime(2030, 5, 8, 10, 30),
+    );
+    final toggle = find.byKey(const ValueKey('calendar-quick-create-all-day'));
+    expect(tester.widget<Switch>(toggle).value, isFalse);
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Switch>(toggle).value, isTrue);
+    expect(find.text('09:00'), findsNothing);
+
+    await tester.enterText(
+      find.byKey(const ValueKey('calendar-quick-create-title')),
+      'Día completo',
+    );
+    await tester.tap(find.byKey(const ValueKey('calendar-quick-create-save')));
+    await tester.pumpAndSettle();
+    final event = provider.events.single;
+    expect(event.allDay, isTrue);
+    expect(event.startDate, DateTime(2030, 5, 8, 0, 1));
+    expect(event.endDate, DateTime(2030, 5, 8, 23, 59));
+
+    // A fresh timed quick-create sheet stays timed.
+    final timedProvider = await _pumpHost(
+      tester,
+      start: DateTime(2030, 5, 8, 9),
+      end: DateTime(2030, 5, 8, 10, 30),
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('calendar-quick-create-title')),
+      'Timed',
+    );
+    await tester.tap(find.byKey(const ValueKey('calendar-quick-create-save')));
+    await tester.pumpAndSettle();
+    expect(timedProvider.events.single.allDay, isFalse);
+    expect(timedProvider.events.single.startDate, DateTime(2030, 5, 8, 9));
   });
 }

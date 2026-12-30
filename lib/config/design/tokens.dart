@@ -99,3 +99,16 @@ class BrainShadows {
         ),
       ];
 }
+
+/// Shared sizing for the calendar module's micro-chips and sheet tags.
+class BrainCalendarTokens {
+  const BrainCalendarTokens._();
+
+  static const double chipHeight = 22;
+  static const double chipFontSize = 11.5;
+  static const double chipIconSize = 13;
+  static const double tagFontSize = 10.5;
+  static const double tagIconSize = 12;
+  static const double sheetTitleFontSize = 22;
+  static const double rowTitleFontSize = 15;
+}

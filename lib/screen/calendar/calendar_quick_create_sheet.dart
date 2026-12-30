@@ -90,6 +90,7 @@ class CalendarQuickCreateSheet extends StatefulWidget {
 class _CalendarQuickCreateSheetState extends State<CalendarQuickCreateSheet> {
   late DateTime _start;
   late DateTime _end;
+  late bool _allDay;
   final _titleController = TextEditingController();
   EventType _eventType = EventType.other;
   String? _titleError;
@@ -112,10 +113,28 @@ class _CalendarQuickCreateSheetState extends State<CalendarQuickCreateSheet> {
   @override
   void initState() {
     super.initState();
-    _start = widget.start;
-    _end = widget.end.isAfter(widget.start)
-        ? widget.end
-        : widget.start.add(const Duration(hours: 1));
+    _allDay = widget.allDay;
+    if (_allDay) {
+      _start = DateTime(
+        widget.start.year,
+        widget.start.month,
+        widget.start.day,
+        0,
+        1,
+      );
+      _end = DateTime(
+        widget.start.year,
+        widget.start.month,
+        widget.start.day,
+        23,
+        59,
+      );
+    } else {
+      _start = widget.start;
+      _end = widget.end.isAfter(widget.start)
+          ? widget.end
+          : widget.start.add(const Duration(hours: 1));
+    }
   }
 
   @override
@@ -160,6 +179,20 @@ class _CalendarQuickCreateSheetState extends State<CalendarQuickCreateSheet> {
     });
   }
 
+  void _toggleAllDay(bool value) {
+    setState(() {
+      _allDay = value;
+      _rangeError = null;
+      if (value) {
+        _start = DateTime(_start.year, _start.month, _start.day, 0, 1);
+        _end = DateTime(_start.year, _start.month, _start.day, 23, 59);
+      } else {
+        _start = DateTime(_start.year, _start.month, _start.day, 9);
+        _end = DateTime(_start.year, _start.month, _start.day, 10);
+      }
+    });
+  }
+
   Future<void> _save() async {
     final l10n = AppLocalizations.of(context);
     final title = _titleController.text.trim();
@@ -167,7 +200,7 @@ class _CalendarQuickCreateSheetState extends State<CalendarQuickCreateSheet> {
       setState(() => _titleError = l10n.titleRequired);
       return;
     }
-    if (!widget.allDay && !_end.isAfter(_start)) {
+    if (!_allDay && !_end.isAfter(_start)) {
       setState(() => _rangeError = l10n.eventEndBeforeStart);
       return;
     }
@@ -180,7 +213,7 @@ class _CalendarQuickCreateSheetState extends State<CalendarQuickCreateSheet> {
       title: title,
       startDate: _start,
       endDate: _end,
-      allDay: widget.allDay,
+      allDay: _allDay,
       eventType: _eventType,
     );
     if (!mounted) return;
@@ -200,13 +233,13 @@ class _CalendarQuickCreateSheetState extends State<CalendarQuickCreateSheet> {
         title: _titleController.text.trim(),
         start: _start,
         end: _end,
-        allDay: widget.allDay,
+        allDay: _allDay,
       ),
     );
   }
 
   String _rangeLabel() {
-    if (widget.allDay) {
+    if (_allDay) {
       return FormatPrefs.formatDate(_start);
     }
     final sameDay =
@@ -305,7 +338,7 @@ class _CalendarQuickCreateSheetState extends State<CalendarQuickCreateSheet> {
                   ),
                 ),
               ),
-              if (!widget.allDay) ...[
+              if (!_allDay) ...[
                 const SizedBox(height: 12),
                 Row(
                   children: [
@@ -345,27 +378,33 @@ class _CalendarQuickCreateSheetState extends State<CalendarQuickCreateSheet> {
                       ),
                     ),
                   ),
-              ] else ...[
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.wb_sunny_outlined,
-                      size: 15,
-                      color: colors.textTertiary,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
+              ],
+              const SizedBox(height: 6),
+              Row(
+                children: [
+                  Icon(
+                    Icons.wb_sunny_outlined,
+                    size: 18,
+                    color: colors.textSecondary,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
                       l10n.allDay,
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: colors.textSecondary,
+                        color: colors.textPrimary,
                       ),
                     ),
-                  ],
-                ),
-              ],
+                  ),
+                  Switch(
+                    key: const ValueKey('calendar-quick-create-all-day'),
+                    value: _allDay,
+                    onChanged: _toggleAllDay,
+                  ),
+                ],
+              ),
               const SizedBox(height: 14),
               SizedBox(
                 height: 34,

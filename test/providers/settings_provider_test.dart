@@ -86,10 +86,6 @@ void main() {
       expect(provider.secureScreen, false);
       expect(provider.pinHash, null);
       expect(provider.languageCode, 'es');
-      expect(
-        provider.dashboardSectionOrder,
-        AppearanceSettings.defaultDashboardSectionOrder,
-      );
       expect(provider.dataSources.media, MediaApiSource.builtIn);
       expect(provider.dataSources.books, BooksApiSource.openLibrary);
       expect(provider.dataSources.places, PlacesApiSource.nominatim);
@@ -759,119 +755,6 @@ void main() {
       await provider.setAnimationSpeed(99);
       expect(provider.animationSpeed, BrainTheme.animationSpeedMax);
     });
-
-    test('dashboard visibility contains only implemented sections', () {
-      final vis = provider.dashboardSectionVisibility;
-      expect(vis.containsKey('quickActions'), isFalse);
-      expect(vis.containsKey('todayBrief'), isFalse);
-      expect(vis['calendar'], true);
-      expect(vis['overdue'], true);
-      expect(vis['recentNotes'], true);
-      expect(vis.containsKey('alerts'), isFalse);
-      expect(vis.containsKey('focus'), isFalse);
-    });
-
-    test('setDashboardSectionVisibility updates section', () async {
-      expect(provider.isDashboardSectionVisible('calendar'), true);
-      await provider.setDashboardSectionVisibility('calendar', false);
-      expect(provider.isDashboardSectionVisible('calendar'), false);
-    });
-
-    test('dashboard section order is sanitized and persisted', () async {
-      final engine = InMemoryStorageEngine();
-      final edited = _createTestProvider(engine: engine);
-      await edited.load();
-      await edited.setDashboardSectionOrder([
-        'calendar',
-        'quickActions',
-        'notASection',
-        'calendar',
-      ]);
-      await edited.flush();
-
-      final restored = _createTestProvider(engine: engine);
-      await restored.load();
-      final order = restored.dashboardSectionOrder;
-      expect(order.take(2).toList(), ['calendar', 'moduleOverview']);
-      expect(
-        order.length,
-        AppearanceSettings.defaultDashboardSectionOrder.length,
-      );
-      expect(
-        order.toSet().length,
-        AppearanceSettings.defaultDashboardSectionOrder.length,
-      );
-      expect(order, isNot(contains('notASection')));
-
-      edited.dispose();
-      restored.dispose();
-    });
-
-    test('dashboard visibility drops unsupported stored sections', () async {
-      final engine = InMemoryStorageEngine();
-      const settingsPath =
-          '${StorageConfig.metadataDir}/${StorageConfig.settingsFile}';
-      await engine.writeString(
-        settingsPath,
-        jsonEncode({
-          'dashboard_sections': jsonEncode({
-            'calendar': false,
-            'overdue': false,
-            'alerts': false,
-            'focus': false,
-          }),
-        }),
-      );
-
-      final restored = _createTestProvider(engine: engine);
-      await restored.load();
-      final vis = restored.dashboardSectionVisibility;
-
-      expect(vis['calendar'], false);
-      expect(vis['overdue'], false);
-      expect(vis.containsKey('alerts'), isFalse);
-      expect(vis.containsKey('focus'), isFalse);
-      expect(vis.containsKey('quickActions'), isFalse);
-
-      await restored.setDashboardSectionVisibility('focus', false);
-      expect(restored.dashboardSectionVisibility.containsKey('focus'), isFalse);
-    });
-
-    test(
-      'dashboard section order sanitizes stored ids and fills defaults',
-      () async {
-        final engine = InMemoryStorageEngine();
-        const settingsPath =
-            '${StorageConfig.metadataDir}/${StorageConfig.settingsFile}';
-        await engine.writeString(
-          settingsPath,
-          jsonEncode({
-            'dashboard_section_order': jsonEncode([
-              'recentNotes',
-              'calendar',
-              'calendar',
-              'removedSection',
-              42,
-            ]),
-          }),
-        );
-
-        final restored = _createTestProvider(engine: engine);
-        await restored.load();
-
-        final order = restored.dashboardSectionOrder;
-        expect(order.take(2).toList(), ['recentNotes', 'calendar']);
-        expect(
-          order.length,
-          AppearanceSettings.defaultDashboardSectionOrder.length,
-        );
-        expect(
-          order.toSet().length,
-          AppearanceSettings.defaultDashboardSectionOrder.length,
-        );
-        expect(order, isNot(contains('removedSection')));
-      },
-    );
 
     test('load clamps out-of-range values', () async {
       await provider.load();

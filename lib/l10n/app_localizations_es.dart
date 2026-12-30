@@ -742,14 +742,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get greetingEvening => 'Buenas noches';
 
   @override
-  String get dailyIntention => 'Intención del día';
-
-  @override
   String get dailyPlanSaveFailed =>
       'No se pudo guardar este día. Tus cambios siguen aquí; inténtalo de nuevo.';
-
-  @override
-  String get weeklyCalendar => 'Calendario Semanal';
 
   @override
   String get estimatedHours => 'Horas estimadas';
@@ -1576,15 +1570,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get filterEvents => 'Filtrar eventos';
 
   @override
-  String get agendaList => 'Agenda';
-
-  @override
-  String get upcomingEvents => 'Próximos eventos';
-
-  @override
-  String get noUpcomingEvents => 'No hay eventos próximos';
-
-  @override
   String get eventDuplicated => 'Evento duplicado';
 
   @override
@@ -1799,12 +1784,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get clearDay => 'Día despejado';
 
   @override
-  String get noTasksForDate => 'No tienes tareas programadas para esta fecha.';
-
-  @override
-  String get dueThisDay => 'Vencen este día';
-
-  @override
   String get reflection => 'Reflexión';
 
   @override
@@ -1886,10 +1865,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get clearSearch => 'Limpiar búsqueda';
-
-  @override
-  String get intentionHint =>
-      '¿Qué es lo más importante que quieres lograr hoy?';
 
   @override
   String get cancelledTasks => 'Anuladas';
@@ -1977,6 +1952,34 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get addBookItem => 'Añadir libro';
+
+  @override
+  String calendarChipEvents(int count) {
+    return '$count Ev';
+  }
+
+  @override
+  String calendarChipTasks(int count) {
+    return '$count Tar';
+  }
+
+  @override
+  String calendarChipGoals(int count) {
+    return '$count Obj';
+  }
+
+  @override
+  String calendarProgress(int percent) {
+    return 'Progreso $percent%';
+  }
+
+  @override
+  String calendarEstimated(String time) {
+    return 'Est. $time';
+  }
+
+  @override
+  String get calendarSearchHint => 'Buscar eventos, tareas, proyectos...';
 
   @override
   String labelWithCount(String label, int count) {
@@ -2165,11 +2168,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get nextDay => 'Día siguiente';
-
-  @override
-  String agendaForDate(String date) {
-    return 'Agenda para $date';
-  }
 
   @override
   String totalCount(int count) {
@@ -4088,6 +4086,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventTypeNameHint => 'Nombre del tipo';
 
   @override
+  String get eventTypeNameDuplicate => 'Ya existe un tipo con ese nombre';
+
+  @override
   String get eventTypeDescriptionHint => 'Descripción (opcional)';
 
   @override
@@ -5109,40 +5110,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get preferencesDashboardSection => 'Secciones del panel';
-
-  @override
-  String get preferencesDashboardVisibilityHint =>
-      'Muestra u oculta esta sección en el panel.';
-
-  @override
-  String get dashboardCalendar => 'Calendario semanal';
-
-  @override
-  String get dashboardTimeline => 'Agenda del día';
-
-  @override
-  String get dashboardStats => 'Tarjetas de estadísticas';
-
-  @override
-  String get dashboardSparkline => 'Tendencia de productividad';
-
-  @override
-  String get dashboardHeatmap => 'Mapa de actividad';
-
-  @override
-  String get dashboardTaskStatus => 'Gráfico del estado de tareas';
-
-  @override
-  String get dashboardWeeklyActivity => 'Gráfico de actividad semanal';
-
-  @override
-  String get dashboardOverdue => 'Tareas vencidas';
-
-  @override
-  String get dashboardRecentNotes => 'Notas recientes';
-
-  @override
   String get dashboardModuleOverview => 'Resumen de módulos';
 
   @override
@@ -5517,13 +5484,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingsCurrencySelectSubtitle =>
       'Símbolo monetario utilizado en los movimientos financieros';
-
-  @override
-  String get preferencesDashboardOrderTitle => 'Reordenar secciones del panel';
-
-  @override
-  String get preferencesDashboardOrderSubtitle =>
-      'Arrastra el asa para establecer el orden que prefieras';
 
   @override
   String get onboardingRegionTitle => 'Configura tu región';
@@ -7586,12 +7546,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get weeklyReviewEvents => 'Eventos de la semana';
 
   @override
-  String get weeklyReviewFinance => 'Finanzas del mes';
-
-  @override
-  String get weeklyReviewNotes => 'Notas recientes';
-
-  @override
   String get weeklyReviewNoOverdue => 'No tienes tareas vencidas.';
 
   @override
@@ -7608,25 +7562,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get weeklyReviewNoEvents => 'No hay eventos esta semana.';
 
   @override
-  String get weeklyReviewNoNotes => 'No hay notas recientes.';
-
-  @override
-  String get weeklyReviewOpenTasks => 'Ver tareas';
-
-  @override
   String get weeklyReviewOpenProjects => 'Ver proyectos';
 
   @override
   String get weeklyReviewOpenGoals => 'Ver metas';
 
   @override
-  String get weeklyReviewOpenFinance => 'Ver finanzas';
-
-  @override
   String get weeklyReviewOpenEvents => 'Ver calendario';
-
-  @override
-  String get weeklyReviewOpenNotes => 'Ver notas';
 
   @override
   String get weeklyReviewSummaryOverdue => 'Vencidas';
@@ -7646,6 +7588,53 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String weeklyReviewProjectsWithoutNext(int count) {
     return '$count proyecto(s) activo(s) no tienen tareas pendientes. Añade un siguiente paso.';
+  }
+
+  @override
+  String get weeklyReviewSortNewestFirst => 'Ordenar: mas recientes primero';
+
+  @override
+  String get weeklyReviewSortOldestFirst => 'Ordenar: mas antiguos primero';
+
+  @override
+  String get weeklyReviewTakeAction => 'Tomar acción';
+
+  @override
+  String get weeklyReviewManage => 'Gestionar';
+
+  @override
+  String weeklyReviewSelectionActionMessage(int count) {
+    return 'Se aplicará a $count elemento(s) seleccionado(s).';
+  }
+
+  @override
+  String weeklyReviewActionMessage(int count) {
+    return 'Se aplicará a las $count tareas de esta sección.';
+  }
+
+  @override
+  String get weeklyReviewActionPostpone => 'Aplazar 1 semana';
+
+  @override
+  String get weeklyReviewActionComplete => 'Completar ahora';
+
+  @override
+  String get weeklyReviewActionTomorrow => 'Reprogramar para mañana';
+
+  @override
+  String get weeklyReviewActionClose => 'Cancelar / cerrar';
+
+  @override
+  String weeklyReviewOverdueOn(String date) {
+    return 'Venció el $date';
+  }
+
+  @override
+  String get weeklyReviewOverdueYesterday => 'Venció ayer';
+
+  @override
+  String weeklyReviewOverdueDays(int count) {
+    return 'Venció hace $count días';
   }
 
   @override

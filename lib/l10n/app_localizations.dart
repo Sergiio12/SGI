@@ -1532,23 +1532,11 @@ abstract class AppLocalizations {
   /// **'Good evening'**
   String get greetingEvening;
 
-  /// No description provided for @dailyIntention.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily intention'**
-  String get dailyIntention;
-
   /// No description provided for @dailyPlanSaveFailed.
   ///
   /// In en, this message translates to:
   /// **'Could not save this day. Your changes are still here; please try again.'**
   String get dailyPlanSaveFailed;
-
-  /// No description provided for @weeklyCalendar.
-  ///
-  /// In en, this message translates to:
-  /// **'Weekly Calendar'**
-  String get weeklyCalendar;
 
   /// No description provided for @estimatedHours.
   ///
@@ -3134,24 +3122,6 @@ abstract class AppLocalizations {
   /// **'Filter events'**
   String get filterEvents;
 
-  /// No description provided for @agendaList.
-  ///
-  /// In en, this message translates to:
-  /// **'Schedule'**
-  String get agendaList;
-
-  /// No description provided for @upcomingEvents.
-  ///
-  /// In en, this message translates to:
-  /// **'Upcoming events'**
-  String get upcomingEvents;
-
-  /// No description provided for @noUpcomingEvents.
-  ///
-  /// In en, this message translates to:
-  /// **'No upcoming events'**
-  String get noUpcomingEvents;
-
   /// No description provided for @eventDuplicated.
   ///
   /// In en, this message translates to:
@@ -3566,18 +3536,6 @@ abstract class AppLocalizations {
   /// **'Clear day'**
   String get clearDay;
 
-  /// No description provided for @noTasksForDate.
-  ///
-  /// In en, this message translates to:
-  /// **'You have no tasks scheduled for this date.'**
-  String get noTasksForDate;
-
-  /// No description provided for @dueThisDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Due this day'**
-  String get dueThisDay;
-
   /// No description provided for @reflection.
   ///
   /// In en, this message translates to:
@@ -3727,12 +3685,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear search'**
   String get clearSearch;
-
-  /// No description provided for @intentionHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What is the most important thing you want to achieve today?'**
-  String get intentionHint;
 
   /// No description provided for @cancelledTasks.
   ///
@@ -3901,6 +3853,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add book'**
   String get addBookItem;
+
+  /// No description provided for @calendarChipEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Ev'**
+  String calendarChipEvents(int count);
+
+  /// No description provided for @calendarChipTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Task'**
+  String calendarChipTasks(int count);
+
+  /// No description provided for @calendarChipGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Goal'**
+  String calendarChipGoals(int count);
+
+  /// No description provided for @calendarProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress {percent}%'**
+  String calendarProgress(int percent);
+
+  /// No description provided for @calendarEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Est. {time}'**
+  String calendarEstimated(String time);
+
+  /// No description provided for @calendarSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search events, tasks, projects...'**
+  String get calendarSearchHint;
 
   /// No description provided for @labelWithCount.
   ///
@@ -4206,12 +4194,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next day'**
   String get nextDay;
-
-  /// No description provided for @agendaForDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Agenda for {date}'**
-  String agendaForDate(String date);
 
   /// No description provided for @totalCount.
   ///
@@ -7543,6 +7525,12 @@ abstract class AppLocalizations {
   /// **'Type name'**
   String get eventTypeNameHint;
 
+  /// No description provided for @eventTypeNameDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'A type with this name already exists'**
+  String get eventTypeNameDuplicate;
+
   /// No description provided for @eventTypeDescriptionHint.
   ///
   /// In en, this message translates to:
@@ -9343,72 +9331,6 @@ abstract class AppLocalizations {
   /// **'Reference: {id}'**
   String errorReference(String id);
 
-  /// No description provided for @preferencesDashboardSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Dashboard sections'**
-  String get preferencesDashboardSection;
-
-  /// No description provided for @preferencesDashboardVisibilityHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Show or hide this section on your dashboard.'**
-  String get preferencesDashboardVisibilityHint;
-
-  /// No description provided for @dashboardCalendar.
-  ///
-  /// In en, this message translates to:
-  /// **'Week calendar'**
-  String get dashboardCalendar;
-
-  /// No description provided for @dashboardTimeline.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily timeline'**
-  String get dashboardTimeline;
-
-  /// No description provided for @dashboardStats.
-  ///
-  /// In en, this message translates to:
-  /// **'Statistics cards'**
-  String get dashboardStats;
-
-  /// No description provided for @dashboardSparkline.
-  ///
-  /// In en, this message translates to:
-  /// **'Productivity trend'**
-  String get dashboardSparkline;
-
-  /// No description provided for @dashboardHeatmap.
-  ///
-  /// In en, this message translates to:
-  /// **'Activity heatmap'**
-  String get dashboardHeatmap;
-
-  /// No description provided for @dashboardTaskStatus.
-  ///
-  /// In en, this message translates to:
-  /// **'Task status chart'**
-  String get dashboardTaskStatus;
-
-  /// No description provided for @dashboardWeeklyActivity.
-  ///
-  /// In en, this message translates to:
-  /// **'Weekly activity chart'**
-  String get dashboardWeeklyActivity;
-
-  /// No description provided for @dashboardOverdue.
-  ///
-  /// In en, this message translates to:
-  /// **'Overdue tasks'**
-  String get dashboardOverdue;
-
-  /// No description provided for @dashboardRecentNotes.
-  ///
-  /// In en, this message translates to:
-  /// **'Recent notes'**
-  String get dashboardRecentNotes;
-
   /// No description provided for @dashboardModuleOverview.
   ///
   /// In en, this message translates to:
@@ -10050,18 +9972,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Currency symbol used in financial entries'**
   String get settingsCurrencySelectSubtitle;
-
-  /// No description provided for @preferencesDashboardOrderTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Reorder dashboard sections'**
-  String get preferencesDashboardOrderTitle;
-
-  /// No description provided for @preferencesDashboardOrderSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Drag the handle to set your preferred order'**
-  String get preferencesDashboardOrderSubtitle;
 
   /// No description provided for @onboardingRegionTitle.
   ///
@@ -13596,18 +13506,6 @@ abstract class AppLocalizations {
   /// **'This week\'s events'**
   String get weeklyReviewEvents;
 
-  /// No description provided for @weeklyReviewFinance.
-  ///
-  /// In en, this message translates to:
-  /// **'This month\'s finances'**
-  String get weeklyReviewFinance;
-
-  /// No description provided for @weeklyReviewNotes.
-  ///
-  /// In en, this message translates to:
-  /// **'Recent notes'**
-  String get weeklyReviewNotes;
-
   /// No description provided for @weeklyReviewNoOverdue.
   ///
   /// In en, this message translates to:
@@ -13638,18 +13536,6 @@ abstract class AppLocalizations {
   /// **'There are no events this week.'**
   String get weeklyReviewNoEvents;
 
-  /// No description provided for @weeklyReviewNoNotes.
-  ///
-  /// In en, this message translates to:
-  /// **'There are no recent notes.'**
-  String get weeklyReviewNoNotes;
-
-  /// No description provided for @weeklyReviewOpenTasks.
-  ///
-  /// In en, this message translates to:
-  /// **'Open tasks'**
-  String get weeklyReviewOpenTasks;
-
   /// No description provided for @weeklyReviewOpenProjects.
   ///
   /// In en, this message translates to:
@@ -13662,23 +13548,11 @@ abstract class AppLocalizations {
   /// **'Open goals'**
   String get weeklyReviewOpenGoals;
 
-  /// No description provided for @weeklyReviewOpenFinance.
-  ///
-  /// In en, this message translates to:
-  /// **'Open finance'**
-  String get weeklyReviewOpenFinance;
-
   /// No description provided for @weeklyReviewOpenEvents.
   ///
   /// In en, this message translates to:
   /// **'Open calendar'**
   String get weeklyReviewOpenEvents;
-
-  /// No description provided for @weeklyReviewOpenNotes.
-  ///
-  /// In en, this message translates to:
-  /// **'Open notes'**
-  String get weeklyReviewOpenNotes;
 
   /// No description provided for @weeklyReviewSummaryOverdue.
   ///
@@ -13715,6 +13589,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} active project(s) have no pending task. Add a next step.'**
   String weeklyReviewProjectsWithoutNext(int count);
+
+  /// No description provided for @weeklyReviewSortNewestFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: newest first'**
+  String get weeklyReviewSortNewestFirst;
+
+  /// No description provided for @weeklyReviewSortOldestFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: oldest first'**
+  String get weeklyReviewSortOldestFirst;
+
+  /// No description provided for @weeklyReviewTakeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Take action'**
+  String get weeklyReviewTakeAction;
+
+  /// No description provided for @weeklyReviewManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get weeklyReviewManage;
+
+  /// No description provided for @weeklyReviewSelectionActionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This will apply to {count} selected item(s).'**
+  String weeklyReviewSelectionActionMessage(int count);
+
+  /// No description provided for @weeklyReviewActionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This will apply to the {count} task(s) in this section.'**
+  String weeklyReviewActionMessage(int count);
+
+  /// No description provided for @weeklyReviewActionPostpone.
+  ///
+  /// In en, this message translates to:
+  /// **'Postpone 1 week'**
+  String get weeklyReviewActionPostpone;
+
+  /// No description provided for @weeklyReviewActionComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete now'**
+  String get weeklyReviewActionComplete;
+
+  /// No description provided for @weeklyReviewActionTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule for tomorrow'**
+  String get weeklyReviewActionTomorrow;
+
+  /// No description provided for @weeklyReviewActionClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel / close'**
+  String get weeklyReviewActionClose;
+
+  /// No description provided for @weeklyReviewOverdueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue on {date}'**
+  String weeklyReviewOverdueOn(String date);
+
+  /// No description provided for @weeklyReviewOverdueYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue since yesterday'**
+  String get weeklyReviewOverdueYesterday;
+
+  /// No description provided for @weeklyReviewOverdueDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue by {count} days'**
+  String weeklyReviewOverdueDays(int count);
 
   /// No description provided for @updatePolicyGraceNote.
   ///

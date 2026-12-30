@@ -34,39 +34,11 @@ class AppearanceSettings {
   double animationSpeed;
   bool oledBlack;
   bool reduceTransparency;
-  Map<String, bool> dashboardSectionVisibility;
-  List<String> dashboardSectionOrder;
   List<String> navbarTabOrder;
   bool navbarEnabled;
 
   /// 'always', 'selected' or 'never' (see [navbarLabelsModes]).
   String navbarLabelsMode;
-
-  static const Map<String, bool> defaultDashboardVisibility = {
-    'moduleOverview': true,
-    'calendar': true,
-    'timeline': true,
-    'stats': true,
-    'sparkline': true,
-    'heatmap': false,
-    'chartDonut': false,
-    'chartBar': false,
-    'overdue': true,
-    'recentNotes': true,
-  };
-
-  static const List<String> defaultDashboardSectionOrder = [
-    'moduleOverview',
-    'calendar',
-    'timeline',
-    'stats',
-    'sparkline',
-    'heatmap',
-    'chartDonut',
-    'chartBar',
-    'overdue',
-    'recentNotes',
-  ];
 
   static const List<String> defaultNavbarTabOrder = [
     'dashboard',
@@ -99,16 +71,10 @@ class AppearanceSettings {
     this.animationSpeed = 1.0,
     this.oledBlack = false,
     this.reduceTransparency = false,
-    Map<String, bool>? dashboardSectionVisibility,
-    List<String>? dashboardSectionOrder,
     List<String>? navbarTabOrder,
     this.navbarEnabled = true,
     this.navbarLabelsMode = 'always',
-  }) : dashboardSectionVisibility =
-           dashboardSectionVisibility ?? Map.from(defaultDashboardVisibility),
-       dashboardSectionOrder =
-           dashboardSectionOrder ?? List.from(defaultDashboardSectionOrder),
-       navbarTabOrder = navbarTabOrder ?? List.from(defaultNavbarTabOrder);
+  }) : navbarTabOrder = navbarTabOrder ?? List.from(defaultNavbarTabOrder);
 
   AppearanceSettings copyWith({
     ThemeMode? themeMode,
@@ -122,8 +88,6 @@ class AppearanceSettings {
     double? animationSpeed,
     bool? oledBlack,
     bool? reduceTransparency,
-    Map<String, bool>? dashboardSectionVisibility,
-    List<String>? dashboardSectionOrder,
     List<String>? navbarTabOrder,
     bool? navbarEnabled,
     String? navbarLabelsMode,
@@ -139,10 +103,6 @@ class AppearanceSettings {
     animationSpeed: animationSpeed ?? this.animationSpeed,
     oledBlack: oledBlack ?? this.oledBlack,
     reduceTransparency: reduceTransparency ?? this.reduceTransparency,
-    dashboardSectionVisibility:
-        dashboardSectionVisibility ?? Map.from(this.dashboardSectionVisibility),
-    dashboardSectionOrder:
-        dashboardSectionOrder ?? List.from(this.dashboardSectionOrder),
     navbarTabOrder: navbarTabOrder ?? List.from(this.navbarTabOrder),
     navbarEnabled: navbarEnabled ?? this.navbarEnabled,
     navbarLabelsMode: navbarLabelsMode ?? this.navbarLabelsMode,
@@ -649,8 +609,6 @@ class SettingsProvider extends ChangeNotifier
     'secure_screen',
     'secure_screen_opt_in_v1',
     'tags_seeded',
-    'dashboard_sections',
-    'dashboard_section_order',
     'navbar_tabs',
     'navbar_enabled',
     'navbar_labels_mode',
@@ -762,10 +720,6 @@ class SettingsProvider extends ChangeNotifier
   int get pinFailedAttempts => _pinFailedAttempts;
   DateTime? get pinBlockedUntil => _pinBlockedUntil;
   bool get useDynamicColor => _appearance.useDynamicColor;
-  Map<String, bool> get dashboardSectionVisibility =>
-      Map.from(_appearance.dashboardSectionVisibility);
-  List<String> get dashboardSectionOrder =>
-      List.from(_appearance.dashboardSectionOrder);
   List<String> get navbarTabOrder => List.from(_appearance.navbarTabOrder);
   bool get navbarEnabled => _appearance.navbarEnabled;
   String get navbarLabelsMode => _appearance.navbarLabelsMode;
@@ -1438,8 +1392,6 @@ class SettingsProvider extends ChangeNotifier
         'reduce_transparency',
         defaultValue: false,
       ),
-      dashboardSectionVisibility: _loadDashboardVisibility(),
-      dashboardSectionOrder: _loadDashboardSectionOrder(),
       navbarTabOrder: _loadNavbarTabOrder(),
       navbarEnabled: _settings.getBool('navbar_enabled', defaultValue: true),
       navbarLabelsMode: _sanitizeNavbarLabelsMode(
@@ -1809,12 +1761,6 @@ class SettingsProvider extends ChangeNotifier
         'lock_timeout_minutes': _privacy.lockTimeoutMinutes,
         'secure_screen': _privacy.secureScreen,
         'secure_screen_opt_in_v1': true,
-        'dashboard_sections': jsonEncode(
-          _appearance.dashboardSectionVisibility,
-        ),
-        'dashboard_section_order': jsonEncode(
-          _appearance.dashboardSectionOrder,
-        ),
         'navbar_tabs': jsonEncode(_appearance.navbarTabOrder),
         'navbar_enabled': _appearance.navbarEnabled,
         'navbar_labels_mode': _appearance.navbarLabelsMode,
@@ -2643,96 +2589,6 @@ class SettingsProvider extends ChangeNotifier
       moneySymbolPosition: _format.moneySymbolPosition,
       moneyDecimals: _format.moneyDecimals,
     );
-  }
-
-  Map<String, bool> _loadDashboardVisibility() {
-    final stored = _settings.getString('dashboard_sections');
-    if (stored == null || stored.isEmpty) {
-      return Map.from(AppearanceSettings.defaultDashboardVisibility);
-    }
-    try {
-      final decoded = jsonDecode(stored);
-      if (decoded is! Map) {
-        return Map.from(AppearanceSettings.defaultDashboardVisibility);
-      }
-      return _mergeDashboardVisibility(decoded);
-    } catch (_) {
-      return Map.from(AppearanceSettings.defaultDashboardVisibility);
-    }
-  }
-
-  Map<String, bool> _mergeDashboardVisibility(Map<dynamic, dynamic> stored) {
-    final defaults = AppearanceSettings.defaultDashboardVisibility;
-    final merged = Map<String, bool>.from(defaults);
-    for (final entry in stored.entries) {
-      if (entry.key is String &&
-          entry.value is bool &&
-          defaults.containsKey(entry.key as String)) {
-        merged[entry.key as String] = entry.value as bool;
-      }
-    }
-    return merged;
-  }
-
-  void _saveDashboardVisibility(Map<String, bool> visibility) {
-    _set('dashboard_sections', jsonEncode(visibility));
-  }
-
-  bool isDashboardSectionVisible(String section) =>
-      _appearance.dashboardSectionVisibility[section] ?? true;
-
-  Future<void> setDashboardSectionVisibility(
-    String section,
-    bool visible,
-  ) async {
-    if (!AppearanceSettings.defaultDashboardVisibility.containsKey(section)) {
-      return;
-    }
-    final updated = Map<String, bool>.from(
-      _appearance.dashboardSectionVisibility,
-    );
-    updated[section] = visible;
-    _appearance = _appearance.copyWith(dashboardSectionVisibility: updated);
-    notifyListeners();
-    _saveDashboardVisibility(updated);
-  }
-
-  List<String> _loadDashboardSectionOrder() {
-    final stored = _settings.getString('dashboard_section_order');
-    if (stored == null || stored.isEmpty) {
-      return List.from(AppearanceSettings.defaultDashboardSectionOrder);
-    }
-    try {
-      final decoded = jsonDecode(stored);
-      if (decoded is! List) {
-        return List.from(AppearanceSettings.defaultDashboardSectionOrder);
-      }
-      return _normalizeDashboardSectionOrder(decoded);
-    } catch (_) {
-      return List.from(AppearanceSettings.defaultDashboardSectionOrder);
-    }
-  }
-
-  List<String> _normalizeDashboardSectionOrder(Iterable<dynamic> values) {
-    final supported = AppearanceSettings.defaultDashboardSectionOrder.toSet();
-    final seen = <String>{};
-    final normalized = <String>[];
-    for (final value in values) {
-      if (value is String && supported.contains(value) && seen.add(value)) {
-        normalized.add(value);
-      }
-    }
-    for (final section in AppearanceSettings.defaultDashboardSectionOrder) {
-      if (seen.add(section)) normalized.add(section);
-    }
-    return normalized;
-  }
-
-  Future<void> setDashboardSectionOrder(List<String> order) async {
-    final normalized = _normalizeDashboardSectionOrder(order);
-    _appearance = _appearance.copyWith(dashboardSectionOrder: normalized);
-    notifyListeners();
-    _set('dashboard_section_order', jsonEncode(normalized));
   }
 
   // ──── Navbar Tab Order ──────────────────────────────────────────────────────

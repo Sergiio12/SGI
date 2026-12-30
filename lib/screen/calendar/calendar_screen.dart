@@ -7,12 +7,15 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../config/design/app_colors.dart';
+import '../../config/design/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/event.dart';
+import '../../models/goal.dart';
 import '../../models/task.dart';
-import '../../models/event_type_config.dart';
 import '../../models/project.dart';
+import '../../models/recurrence_rule.dart';
 import '../../providers/events_provider.dart';
+import '../../providers/goals_provider.dart';
 import '../../providers/event_type_configs_provider.dart';
 import '../../providers/holiday_provider.dart';
 import '../../services/holiday_service.dart';
@@ -22,24 +25,24 @@ import '../../providers/tasks_provider.dart';
 import '../../utils/haptic_helper.dart';
 import '../../utils/event_type_labels.dart';
 import '../../utils/calendar_day.dart';
+import '../../utils/goal_schedule.dart';
+import '../../utils/project_rules.dart';
 import '../../utils/format_prefs.dart';
 import '../../utils/notification_service_v2.dart';
 import '../../utils/status_helpers.dart';
 import '../../widgets/collection_filter_sheet.dart';
 import '../../widgets/collection_top_layout.dart';
 import '../../widgets/collection_ui.dart';
-import '../../widgets/load_error_screen.dart';
 import '../../widgets/search_field.dart';
 import '../../widgets/selectable_card.dart';
 import '../../widgets/quick_capture_sheet.dart';
 import '../../widgets/selection_header.dart';
-import '../../widgets/task_card.dart';
-import '../../widgets/skeleton_card.dart';
+import 'calendar_count_chip.dart';
 import 'calendar_quick_create_sheet.dart';
 import 'calendar_time_grid.dart';
 import '../../utils/app_pickers.dart';
 
-enum _CalendarViewMode { month, week, day, agenda }
+enum _CalendarViewMode { month, week, day }
 
 DateTime _dateOnly(DateTime date) => DateTime(date.year, date.month, date.day);
 
@@ -129,9 +132,15 @@ class _CalendarScreenState extends State<CalendarScreen> {
   String _eventKey(String id) => 'event:$id';
   String _taskKey(String id) => 'task:$id';
   String _projectKey(String id) => 'project:$id';
+  String _goalKey(String id) => 'goal:$id';
 
   (String kind, String id)? _parseSelectionKey(String key) {
-    for (final prefix in const <String>['event:', 'task:', 'project:']) {
+    for (final prefix in const <String>[
+      'event:',
+      'task:',
+      'project:',
+      'goal:',
+    ]) {
       if (key.startsWith(prefix)) {
         return (
           prefix.substring(0, prefix.length - 1),
@@ -187,12 +196,14 @@ class _CalendarScreenState extends State<CalendarScreen> {
     bool hasEvents,
     bool hasTasks,
     bool hasProjects,
+    bool hasGoals,
     int count,
   ) {
     final kinds = [
       hasEvents,
       hasTasks,
       hasProjects,
+      hasGoals,
     ].where((present) => present).length;
     if (kinds != 1) {
       return l10n.localeName.startsWith('es')
@@ -201,7 +212,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
     }
     if (hasEvents) return l10n.eventDeleted;
     if (hasTasks) return l10n.taskDeleted;
-    return l10n.projectDeleted;
+    if (hasProjects) return l10n.projectDeleted;
+    return l10n.goalDeleted;
   }
 
   Future<void> _deleteSelectedItems() async {
@@ -210,12 +222,14 @@ class _CalendarScreenState extends State<CalendarScreen> {
     final eventsProv = context.read<EventsProvider>();
     final tasksProv = context.read<TasksProvider>();
     final projectsProv = context.read<ProjectsProvider>();
+    final goalsProv = context.read<GoalsProvider>();
     final confirmed = await showDeleteConfirmation(context);
     if (!confirmed || !mounted) return;
 
     final eventIds = <String>[];
     final taskIds = <String>[];
     final projectIds = <String>[];
+    final goalIds = <String>[];
     for (final key in _selectedIds) {
       final parsed = _parseSelectionKey(key);
       if (parsed == null) continue;
@@ -226,6 +240,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
           taskIds.add(parsed.$2);
         case 'project':
           projectIds.add(parsed.$2);
+        case 'goal':
+          goalIds.add(parsed.$2);
       }
     }
 
@@ -233,6 +249,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     final deletedEventIds = <String>[];
     final deletedTaskIds = <String>[];
     final deletedProjectIds = <String>[];
+    final deletedGoalIds = <String>[];
     try {
       if (eventIds.isNotEmpty && await eventsProv.batchDelete(eventIds)) {
         deletedEventIds.addAll(eventIds);
@@ -243,13 +260,17 @@ class _CalendarScreenState extends State<CalendarScreen> {
       if (projectIds.isNotEmpty && await projectsProv.batchDelete(projectIds)) {
         deletedProjectIds.addAll(projectIds);
       }
+      if (goalIds.isNotEmpty && await goalsProv.batchDelete(goalIds)) {
+        deletedGoalIds.addAll(goalIds);
+      }
     } finally {
       _deletingSelected = false;
     }
     final count =
         deletedEventIds.length +
         deletedTaskIds.length +
-        deletedProjectIds.length;
+        deletedProjectIds.length +
+        deletedGoalIds.length;
     if (count == 0 || !mounted) return;
     _exitSelectionMode();
     showSuccessNotification(
@@ -258,6 +279,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         deletedEventIds.isNotEmpty,
         deletedTaskIds.isNotEmpty,
         deletedProjectIds.isNotEmpty,
+        deletedGoalIds.isNotEmpty,
         count,
       ),
       actionLabel: l10n.undo,
@@ -270,6 +292,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
         }
         for (final id in deletedProjectIds) {
           projectsProv.restoreProject(id);
+        }
+        for (final id in deletedGoalIds) {
+          goalsProv.restoreGoal(id);
         }
       },
     );
@@ -338,7 +363,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
   }
 
   void _movePeriod(int delta) {
-    if (_viewMode == _CalendarViewMode.agenda) return;
     if (_viewMode == _CalendarViewMode.month) {
       _changeMonth(delta);
       return;
@@ -421,6 +445,18 @@ class _CalendarScreenState extends State<CalendarScreen> {
     });
   }
 
+  void _openDayFromTimeGrid(DateTime day) {
+    HapticHelper.selection();
+    final normalized = _dateOnly(day);
+    setState(() {
+      _selectedDay = normalized;
+      _currentMonth = DateTime(normalized.year, normalized.month, 1);
+      _daySheetOpen = true;
+      _daySheetFullScreen = false;
+      _expandedSheetSections.clear();
+    });
+  }
+
   void _onGridSelectDate(DateTime day) {
     HapticHelper.selection();
     final normalized = _dateOnly(day);
@@ -445,8 +481,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
       unawaited(
         showCalendarQuickCreateSheet(
           context,
-          start: day,
-          end: day,
+          start: DateTime(day.year, day.month, day.day, 0, 1),
+          end: DateTime(day.year, day.month, day.day, 23, 59),
           allDay: true,
         ),
       );
@@ -486,37 +522,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
     TasksProvider tasksProv,
     ProjectsProvider projectsProv,
     EventsProvider eventsProv,
+    GoalsProvider goalsProv,
   ) => Future.wait([
     tasksProv.loadTasks(),
     projectsProv.loadProjects(),
     eventsProv.loadEvents(),
+    goalsProv.loadGoals(),
   ]);
-
-  String _viewLabel(AppLocalizations l10n) {
-    switch (_viewMode) {
-      case _CalendarViewMode.month:
-        return l10n.agendaMonth;
-      case _CalendarViewMode.week:
-        return l10n.agendaWeek;
-      case _CalendarViewMode.day:
-        return l10n.agendaDay;
-      case _CalendarViewMode.agenda:
-        return l10n.agendaList;
-    }
-  }
-
-  IconData _viewIcon(_CalendarViewMode mode) {
-    switch (mode) {
-      case _CalendarViewMode.month:
-        return Icons.calendar_view_month_rounded;
-      case _CalendarViewMode.week:
-        return Icons.calendar_view_week_rounded;
-      case _CalendarViewMode.day:
-        return Icons.calendar_view_day_rounded;
-      case _CalendarViewMode.agenda:
-        return Icons.view_agenda_rounded;
-    }
-  }
 
   String _periodTitle(BuildContext context) {
     final locale = AppLocalizations.of(context).localeName;
@@ -538,9 +550,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         }
         return '${monthDay.format(start)} ${year.format(start)} – ${monthDay.format(end)} ${year.format(end)}';
       case _CalendarViewMode.day:
-        return _weekdayDate(context, selected);
-      case _CalendarViewMode.agenda:
-        return AppLocalizations.of(context).upcomingEvents;
+        return '${_weekdayDate(context, selected)} ${DateFormat.y(locale).format(selected)}';
     }
   }
 
@@ -557,26 +567,52 @@ class _CalendarScreenState extends State<CalendarScreen> {
         return !now.isBefore(start) && !now.isAfter(end);
       case _CalendarViewMode.day:
         return _isSameDay(_selectedDay ?? now, now);
-      case _CalendarViewMode.agenda:
-        return true;
     }
+  }
+
+  /// Holiday names for the visible week/day, shown below the period title
+  /// instead of crowding the date header cells.
+  List<String> _visibleHolidayNames(BuildContext context) {
+    if (_viewMode == _CalendarViewMode.month) return const <String>[];
+    final settingsProv = context.watch<SettingsProvider>();
+    if (!settingsProv.preferences.showHolidays) return const <String>[];
+    final holidayProv = context.watch<HolidayProvider>();
+    final selected = _dateOnly(_selectedDay ?? _today);
+    final days = _viewMode == _CalendarViewMode.week
+        ? List<DateTime>.generate(
+            7,
+            (i) => addCalendarDays(
+              startOfWeek(selected, weekStart: settingsProv.weekStart),
+              i,
+            ),
+          )
+        : <DateTime>[selected];
+    final names = <String>[];
+    for (final day in days) {
+      if (!holidayProv.isHoliday(day)) continue;
+      final name = holidayProv.holidayName(
+        day,
+        languageCode: settingsProv.preferences.languageCode,
+      );
+      if (name != null && name.isNotEmpty && !names.contains(name)) {
+        names.add(name);
+      }
+    }
+    return names;
   }
 
   Widget _buildNavigationBar(BuildContext context) {
     final colors = BrainColors.of(context);
     final l10n = AppLocalizations.of(context);
-    final isAgenda = _viewMode == _CalendarViewMode.agenda;
     final prevTooltip = switch (_viewMode) {
       _CalendarViewMode.month => l10n.previousMonth,
       _CalendarViewMode.week => l10n.previousWeek,
       _CalendarViewMode.day => l10n.previousDay,
-      _CalendarViewMode.agenda => l10n.previousPeriod,
     };
     final nextTooltip = switch (_viewMode) {
       _CalendarViewMode.month => l10n.nextMonth,
       _CalendarViewMode.week => l10n.nextWeek,
       _CalendarViewMode.day => l10n.nextDay,
-      _CalendarViewMode.agenda => l10n.nextPeriod,
     };
     Widget navButton({
       required IconData icon,
@@ -594,158 +630,177 @@ class _CalendarScreenState extends State<CalendarScreen> {
       );
     }
 
+    final holidayNames = _visibleHolidayNames(context);
+    // Two rows so the full period title (including the year) never
+    // competes with the view selector for width on narrow phones.
     return Padding(
       padding: const EdgeInsets.fromLTRB(10, 0, 10, 2),
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          if (!isAgenda)
-            navButton(
-              icon: Icons.chevron_left_rounded,
-              tooltip: prevTooltip,
-              onTap: () => _movePeriod(-1),
-            ),
-          Expanded(
-            child: Tooltip(
-              message: isAgenda
-                  ? l10n.upcomingEvents
-                  : _viewMode == _CalendarViewMode.month
-                  ? l10n.selectMonth
-                  : l10n.dateLabel,
-              child: InkWell(
-                borderRadius: BorderRadius.circular(10),
-                onTap: isAgenda ? null : _pickDate,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 4,
-                    vertical: 6,
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        _periodTitle(context),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w800,
-                          color: colors.textPrimary,
-                          letterSpacing: 0.1,
+          Row(
+            children: [
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: _buildViewSegments(l10n, colors),
+                ),
+              ),
+              const Spacer(),
+              IconButton(
+                onPressed: _goToToday,
+                tooltip: l10n.today,
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
+                iconSize: 19,
+                color: colors.accentText,
+                icon: const Icon(Icons.today_rounded),
+              ),
+            ],
+          ),
+          Row(
+            children: [
+              navButton(
+                icon: Icons.chevron_left_rounded,
+                tooltip: prevTooltip,
+                onTap: () => _movePeriod(-1),
+              ),
+              Expanded(
+                child: Tooltip(
+                  message: _viewMode == _CalendarViewMode.month
+                      ? l10n.selectMonth
+                      : l10n.dateLabel,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(10),
+                    onTap: _pickDate,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 4,
+                          vertical: 4,
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              _periodTitle(context),
+                              maxLines: 1,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w800,
+                                color: colors.textPrimary,
+                                letterSpacing: 0.1,
+                              ),
+                            ),
+                            if (holidayNames.isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 2),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: BrainSpacing.sm - 2,
+                                    vertical: BrainSpacing.xxs,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: colors.red.withValues(alpha: 0.16),
+                                    borderRadius: BorderRadius.circular(
+                                      BrainRadius.xs,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    holidayNames.join(' · '),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                      color: BrainColors.readableOn(
+                                        Color.alphaBlend(
+                                          colors.red.withValues(alpha: 0.16),
+                                          colors.surface,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              )
+                            else if (_isCurrentPeriod())
+                              Text(
+                                _viewMode == _CalendarViewMode.month
+                                    ? l10n.thisMonth
+                                    : _viewMode == _CalendarViewMode.week
+                                    ? l10n.agendaWeek
+                                    : l10n.today,
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  color: colors.textTertiary,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                          ],
                         ),
                       ),
-                      if (_isCurrentPeriod() && !isAgenda)
-                        Text(
-                          _viewMode == _CalendarViewMode.month
-                              ? l10n.thisMonth
-                              : _viewMode == _CalendarViewMode.week
-                              ? l10n.agendaWeek
-                              : l10n.today,
-                          style: TextStyle(
-                            fontSize: 10,
-                            color: colors.textTertiary,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                    ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          ),
-          _buildViewModeButton(context),
-          if (!isAgenda)
-            navButton(
-              icon: Icons.chevron_right_rounded,
-              tooltip: nextTooltip,
-              onTap: () => _movePeriod(1),
-            ),
-          IconButton(
-            onPressed: _goToToday,
-            tooltip: l10n.today,
-            padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
-            iconSize: 19,
-            color: colors.accentText,
-            icon: const Icon(Icons.today_rounded),
+              navButton(
+                icon: Icons.chevron_right_rounded,
+                tooltip: nextTooltip,
+                onTap: () => _movePeriod(1),
+              ),
+            ],
           ),
         ],
       ),
     );
   }
 
-  Widget _buildViewModeButton(BuildContext context) {
-    final colors = BrainColors.of(context);
-    final l10n = AppLocalizations.of(context);
-    return PopupMenuButton<_CalendarViewMode>(
-      key: const ValueKey('calendar-view-menu'),
-      initialValue: _viewMode,
-      tooltip: l10n.calendarChangeView,
-      onSelected: _setViewMode,
-      itemBuilder: (context) => [
-        for (final mode in _CalendarViewMode.values)
-          PopupMenuItem(
-            value: mode,
-            child: Row(
-              children: [
-                Icon(
-                  _viewIcon(mode),
-                  size: 18,
-                  color: mode == _viewMode
-                      ? colors.accentText
-                      : colors.textSecondary,
+  Widget _buildViewSegments(AppLocalizations l10n, BrainColors colors) {
+    String label(_CalendarViewMode mode) => switch (mode) {
+      _CalendarViewMode.month => l10n.agendaMonth,
+      _CalendarViewMode.week => l10n.agendaWeek,
+      _CalendarViewMode.day => l10n.agendaDay,
+    };
+    return Container(
+      padding: const EdgeInsets.all(BrainSpacing.xxs),
+      decoration: BoxDecoration(
+        color: colors.card,
+        borderRadius: BorderRadius.circular(BrainRadius.md),
+        border: Border.all(color: colors.border),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final mode in _CalendarViewMode.values)
+            InkWell(
+              onTap: () => _setViewMode(mode),
+              borderRadius: BorderRadius.circular(BrainRadius.sm),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: BrainSpacing.sm,
+                  vertical: BrainSpacing.xs + 1,
                 ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    switch (mode) {
-                      _CalendarViewMode.month => l10n.agendaMonth,
-                      _CalendarViewMode.week => l10n.agendaWeek,
-                      _CalendarViewMode.day => l10n.agendaDay,
-                      _CalendarViewMode.agenda => l10n.agendaList,
-                    },
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: mode == _viewMode
-                          ? FontWeight.w700
-                          : FontWeight.w500,
-                      color: colors.textPrimary,
-                    ),
+                decoration: BoxDecoration(
+                  color: mode == _viewMode ? colors.accent : null,
+                  borderRadius: BorderRadius.circular(BrainRadius.sm),
+                ),
+                child: Text(
+                  label(mode),
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
+                    color: mode == _viewMode
+                        ? colors.onAccent
+                        : colors.textSecondary,
                   ),
                 ),
-                if (mode == _viewMode)
-                  Icon(Icons.check_rounded, size: 16, color: colors.accentText),
-              ],
-            ),
-          ),
-      ],
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        decoration: BoxDecoration(
-          color: colors.card,
-          borderRadius: BorderRadius.circular(9),
-          border: Border.all(color: colors.border),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(_viewIcon(_viewMode), size: 14, color: colors.textSecondary),
-            const SizedBox(width: 4),
-            Text(
-              _viewLabel(l10n),
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                color: colors.textSecondary,
               ),
             ),
-            Icon(
-              Icons.expand_more_rounded,
-              size: 15,
-              color: colors.textTertiary,
-            ),
-          ],
-        ),
+        ],
       ),
     );
   }
@@ -756,6 +811,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     EventsProvider eventsProv,
     SettingsProvider settingsProv,
     HolidayProvider holidayProv,
+    GoalsProvider goalsProv,
   ) {
     final days = <DateTime>[];
     final selected = _selectedDay == null ? null : _dateOnly(_selectedDay!);
@@ -773,12 +829,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
       } else {
         days.add(anchor);
       }
-    } else {
-      var start = _today;
-      if (selected != null && selected.isAfter(start)) start = selected;
-      for (var i = 0; i < 120; i++) {
-        days.add(addCalendarDays(start, i));
-      }
     }
     final eventsByDay = _indexEventsByDay(_visibleEvents(eventsProv), days);
     final tasksByDay = settingsProv.preferences.showTasksInCalendar
@@ -794,6 +844,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         tasksProv,
         eventsProv,
         projectsProv,
+        goalsProv,
         settingsProv,
         holidayProv,
         eventsByDay: eventsByDay,
@@ -809,9 +860,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
       for (final project in data.projects) {
         keys.add(_projectKey(project.id));
       }
-    }
-    if (_viewMode == _CalendarViewMode.agenda && keys.length > 100) {
-      return keys.sublist(0, 100);
+      for (final goal in data.goals) {
+        keys.add(_goalKey(goal.id));
+      }
     }
     return keys;
   }
@@ -825,6 +876,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     final typeConfigsProv = context.watch<EventTypeConfigsProvider>();
     final holidayProv = context.watch<HolidayProvider>();
     final settingsProv = context.watch<SettingsProvider>();
+    final goalsProv = context.watch<GoalsProvider>();
 
     final countryCode = settingsProv.preferences.countryCode;
     final regionCode = settingsProv.preferences.holidayRegion;
@@ -854,14 +906,15 @@ class _CalendarScreenState extends State<CalendarScreen> {
       eventsProv,
       settingsProv,
       holidayProv,
+      goalsProv,
     );
     final allItemsSelected =
         selectableKeys.isNotEmpty &&
         selectableKeys.every(_selectedIds.contains);
     final isMonth = _viewMode == _CalendarViewMode.month;
-    final isPageScroll = isMonth || _viewMode == _CalendarViewMode.agenda;
+    final isPageScroll = isMonth;
     return PopScope(
-      canPop: !(_daySheetOpen && isMonth),
+      canPop: !_daySheetOpen,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop && _daySheetOpen) _closeDaySheet();
       },
@@ -925,6 +978,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                                 tasksProv,
                                 projectsProv,
                                 eventsProv,
+                                goalsProv,
                               ),
                               child: ListView(
                                 controller: _scrollController,
@@ -938,9 +992,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
                                     context,
                                     tasksProv,
                                     eventsProv,
-                                    projectsProv,
                                     settingsProv,
                                     holidayProv,
+                                    projectsProv,
+                                    goalsProv,
                                     availableHeight: (gridHeight - 8).clamp(
                                       0.0,
                                       double.infinity,
@@ -960,85 +1015,65 @@ class _CalendarScreenState extends State<CalendarScreen> {
                                 tasksProv: tasksProv,
                                 projectsProv: projectsProv,
                                 eventsProv: eventsProv,
+                                goalsProv: goalsProv,
+                                typeConfigsProv: typeConfigsProv,
                                 settingsProv: settingsProv,
                                 holidayProv: holidayProv,
                                 fullScreen: true,
                               ),
                             )
                           else
-                            Positioned(
-                              top: topInset,
-                              left: 0,
-                              right: 0,
-                              bottom: 0,
-                              child:
-                                  NotificationListener<
-                                    DraggableScrollableNotification
-                                  >(
-                                    onNotification: (notification) {
-                                      if (notification.extent < 0.12 &&
-                                          _daySheetOpen) {
-                                        WidgetsBinding.instance
-                                            .addPostFrameCallback((_) {
-                                              if (mounted && _daySheetOpen) {
-                                                _closeDaySheet();
-                                              }
-                                            });
-                                      }
-                                      return true;
-                                    },
-                                    child: DraggableScrollableSheet(
-                                      key: const ValueKey(
-                                        'calendar-day-sheet-scroller',
-                                      ),
-                                      initialChildSize: _sheetInitialChildSize,
-                                      minChildSize: _sheetMinChildSize,
-                                      maxChildSize: _sheetMaxChildSize,
-                                      builder:
-                                          (sheetContext, scrollController) =>
-                                              _buildDayDetailsSheet(
-                                                sheetContext,
-                                                scrollController,
-                                                tasksProv: tasksProv,
-                                                projectsProv: projectsProv,
-                                                eventsProv: eventsProv,
-                                                settingsProv: settingsProv,
-                                                holidayProv: holidayProv,
-                                                fullScreen: false,
-                                              ),
-                                    ),
-                                  ),
+                            _buildDaySheetOverlay(
+                              context,
+                              topInset,
+                              tasksProv: tasksProv,
+                              projectsProv: projectsProv,
+                              eventsProv: eventsProv,
+                              goalsProv: goalsProv,
+                              typeConfigsProv: typeConfigsProv,
+                              settingsProv: settingsProv,
+                              holidayProv: holidayProv,
                             ),
                       ],
                     ),
                   );
                 case _CalendarViewMode.week:
                 case _CalendarViewMode.day:
-                  return Padding(
-                    padding: EdgeInsets.only(top: topInset),
-                    child: RefreshIndicator(
-                      onRefresh: () =>
-                          _refreshAll(tasksProv, projectsProv, eventsProv),
-                      child: _buildTimeGridBody(
-                        context,
-                        tasksProv,
-                        projectsProv,
-                        eventsProv,
-                        typeConfigsProv,
-                        holidayProv,
-                        settingsProv,
+                  return Stack(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.only(top: topInset),
+                        child: RefreshIndicator(
+                          onRefresh: () => _refreshAll(
+                            tasksProv,
+                            projectsProv,
+                            eventsProv,
+                            goalsProv,
+                          ),
+                          child: _buildTimeGridBody(
+                            context,
+                            tasksProv,
+                            projectsProv,
+                            eventsProv,
+                            goalsProv,
+                            holidayProv,
+                            settingsProv,
+                          ),
+                        ),
                       ),
-                    ),
-                  );
-                case _CalendarViewMode.agenda:
-                  return _buildAgendaBody(
-                    context,
-                    topInset,
-                    tasksProv,
-                    projectsProv,
-                    eventsProv,
-                    typeConfigsProv,
-                    settingsProv,
+                      if (_daySheetOpen && _selectedDay != null)
+                        _buildDaySheetOverlay(
+                          context,
+                          topInset,
+                          tasksProv: tasksProv,
+                          projectsProv: projectsProv,
+                          eventsProv: eventsProv,
+                          goalsProv: goalsProv,
+                          typeConfigsProv: typeConfigsProv,
+                          settingsProv: settingsProv,
+                          holidayProv: holidayProv,
+                        ),
+                    ],
                   );
               }
             },
@@ -1053,7 +1088,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     TasksProvider tasksProv,
     ProjectsProvider projectsProv,
     EventsProvider eventsProv,
-    EventTypeConfigsProvider typeConfigsProv,
+    GoalsProvider goalsProv,
     HolidayProvider holidayProv,
     SettingsProvider settingsProv,
   ) {
@@ -1070,85 +1105,69 @@ class _CalendarScreenState extends State<CalendarScreen> {
             ),
           )
         : <DateTime>[selected];
+    final headerDays = _viewMode == _CalendarViewMode.day
+        ? List<DateTime>.generate(7, (i) => addCalendarDays(selected, i - 3))
+        : days;
     final filtered = _hasActiveFilters
         ? _filteredEvents(eventsProv)
         : eventsProv.activeEvents;
     final eventsByDay = <DateTime, List<Event>>{};
-    for (final day in days) {
+    for (final day in headerDays) {
       eventsByDay[day] = filtered.where((event) => event.occursOn(day)).toList()
         ..sort(compareEventsOnDay);
     }
 
-    final extrasByDay = <DateTime, List<CalendarAllDayEntry>>{};
-    if (settingsProv.preferences.showTasksInCalendar) {
-      for (final task in tasksProv.tasks) {
-        if (!task.isActive ||
-            !_matchesSearch('${task.title} ${task.description}')) {
-          continue;
-        }
-        final due = task.dueDate;
-        if (due == null) continue;
-        final key = _dateOnly(due);
-        if (!days.any((day) => day == key)) continue;
-        extrasByDay
-            .putIfAbsent(key, () => [])
-            .add(
-              CalendarAllDayEntry(
-                label: task.title,
-                color: colors.blue,
-                icon: Icons.checklist_rounded,
-                onTap: () =>
-                    Navigator.pushNamed(context, '/task', arguments: task.id),
-              ),
-            );
-      }
-    }
-    if (settingsProv.preferences.showProjectsInCalendar) {
-      for (final project in projectsProv.projects) {
-        if (project.status != ProjectStatus.active ||
-            !_matchesSearch(project.title)) {
-          continue;
-        }
-        final deadline = project.deadline;
-        if (deadline == null) continue;
-        final key = _dateOnly(deadline);
-        if (!days.any((day) => day == key)) continue;
-        extrasByDay
-            .putIfAbsent(key, () => [])
-            .add(
-              CalendarAllDayEntry(
-                label: project.title,
-                color: colors.orange,
-                icon: Icons.folder_rounded,
-                onTap: () => Navigator.pushNamed(
-                  context,
-                  '/project',
-                  arguments: project.id,
-                ),
-              ),
-            );
-      }
-    }
-
-    final holidayNames = <DateTime, String>{};
-    if (settingsProv.preferences.showHolidays) {
-      for (final day in days) {
-        if (!holidayProv.isHoliday(day)) continue;
-        final name = holidayProv.holidayName(
-          day,
-          languageCode: settingsProv.preferences.languageCode,
+    // Category counts match the month grid exactly, so the all-day row
+    // mirrors the same chips and opens the same day detail sheet.
+    final allDayChips = <DateTime, List<CalendarAllDayChip>>{};
+    for (final day in headerDays) {
+      final key = _dateOnly(day);
+      final data = _dayData(
+        key,
+        tasksProv,
+        eventsProv,
+        projectsProv,
+        goalsProv,
+        settingsProv,
+        holidayProv,
+        eventsByDay: eventsByDay,
+      );
+      final chips = <CalendarAllDayChip>[];
+      if (data.events.isNotEmpty) {
+        chips.add(
+          CalendarAllDayChip(
+            icon: Icons.calendar_today_outlined,
+            color: colors.textSecondary,
+            count: data.events.length,
+          ),
         );
-        if (name != null && name.isNotEmpty) holidayNames[day] = name;
       }
+      if (data.tasks.isNotEmpty) {
+        chips.add(
+          CalendarAllDayChip(
+            icon: Icons.check_rounded,
+            color: colors.blue,
+            count: data.tasks.length,
+          ),
+        );
+      }
+      if (data.projects.isNotEmpty) {
+        chips.add(
+          CalendarAllDayChip(
+            icon: Icons.folder_rounded,
+            color: colors.purple,
+            count: data.projects.length,
+          ),
+        );
+      }
+      if (chips.isNotEmpty) allDayChips[key] = chips;
     }
 
     return CalendarTimeGridView(
       days: days,
       selectedDate: selected,
       eventsByDay: eventsByDay,
-      allDayExtrasByDay: extrasByDay,
-      colorForEvent: (event) =>
-          typeConfigsProv.getConfigForEventType(event.eventType).color,
+      allDayChipsByDay: allDayChips,
       onOpenEvent: (event) =>
           Navigator.pushNamed(context, '/event', arguments: event.id),
       onCreateEventAt: (dateTime) => _openNewEvent(
@@ -1163,275 +1182,22 @@ class _CalendarScreenState extends State<CalendarScreen> {
         endTime: TimeOfDay.fromDateTime(end),
       ),
       onCreateAllDayEvent: (day) => _openNewEvent(context, day, allDay: true),
+      onOpenDay: _openDayFromTimeGrid,
       onSelectDate: _onGridSelectDate,
-      holidayNamesByDay: holidayNames,
-      holidayColor: Color(settingsProv.preferences.holidayColorValue),
       focusTodaySignal: _todayTick,
-    );
-  }
-
-  Widget _buildAgendaBody(
-    BuildContext context,
-    double topInset,
-    TasksProvider tasksProv,
-    ProjectsProvider projectsProv,
-    EventsProvider eventsProv,
-    EventTypeConfigsProvider typeConfigsProv,
-    SettingsProvider settingsProv,
-  ) {
-    final l10n = AppLocalizations.of(context);
-    final colors = BrainColors.of(context);
-    if (!eventsProv.isLoaded) {
-      if (eventsProv.loadFailed) {
-        return Padding(
-          padding: EdgeInsets.only(top: topInset),
-          child: LoadErrorView(onRetry: () => eventsProv.loadEvents()),
-        );
-      }
-      return Padding(
-        padding: EdgeInsets.only(top: topInset),
-        child: const SkeletonList(itemCount: 4, itemHeight: 64),
-      );
-    }
-    final today = _today;
-    var start = today;
-    final selected = _selectedDay == null ? null : _dateOnly(_selectedDay!);
-    if (selected != null && selected.isAfter(start)) start = selected;
-    final filtered = _hasActiveFilters
-        ? _filteredEvents(eventsProv)
-        : eventsProv.activeEvents;
-    final showTasks = settingsProv.preferences.showTasksInCalendar;
-    final showProjects = settingsProv.preferences.showProjectsInCalendar;
-    final groups = <_AgendaGroup>[];
-    const horizonDays = 120;
-    const maxEntries = 100;
-    var entryCount = 0;
-    for (
-      var offset = 0;
-      offset < horizonDays && entryCount < maxEntries;
-      offset++
-    ) {
-      final day = addCalendarDays(start, offset);
-      final items = <_AgendaItem>[];
-      for (final event in filtered) {
-        if (event.occursOn(day)) items.add(_AgendaItem(event: event));
-      }
-      if (showTasks) {
-        for (final task in tasksProv.tasks) {
-          if (!task.isActive ||
-              !_matchesSearch('${task.title} ${task.description}')) {
-            continue;
-          }
-          final due = task.dueDate;
-          if (due != null && _isSameDay(due, day)) {
-            items.add(_AgendaItem(task: task));
-          }
-        }
-      }
-      if (showProjects) {
-        for (final project in projectsProv.projects) {
-          if (project.status != ProjectStatus.active ||
-              !_matchesSearch(project.title)) {
-            continue;
-          }
-          final deadline = project.deadline;
-          if (deadline != null && _isSameDay(deadline, day)) {
-            items.add(_AgendaItem(project: project));
-          }
-        }
-      }
-      if (items.isEmpty) continue;
-      items.sort(_compareAgendaItems);
-      groups.add(_AgendaGroup(day: day, items: items));
-      entryCount += items.length;
-    }
-    if (groups.isEmpty) {
-      return Padding(
-        padding: EdgeInsets.only(top: topInset),
-        child: RefreshIndicator(
-          onRefresh: () => _refreshAll(tasksProv, projectsProv, eventsProv),
-          child: ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(24, 56, 24, 90),
-            children: [
-              Icon(
-                Icons.event_available_rounded,
-                size: 42,
-                color: colors.textTertiary.withValues(alpha: 0.45),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                l10n.noUpcomingEvents,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: colors.textSecondary,
-                ),
-              ),
-              const SizedBox(height: 8),
-              if (_hasActiveFilters)
-                Center(
-                  child: TextButton(
-                    onPressed: _clearFilters,
-                    child: Text(l10n.clearFilters),
-                  ),
-                ),
-              Center(
-                child: TextButton.icon(
-                  onPressed: () => _openNewEvent(context, start),
-                  icon: const Icon(Icons.add_rounded, size: 18),
-                  label: Text(l10n.newEvent),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-    return RefreshIndicator(
-      onRefresh: () => _refreshAll(tasksProv, projectsProv, eventsProv),
-      child: ListView.builder(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(16, topInset + 4, 16, 90),
-        itemCount: groups.length,
-        itemBuilder: (context, index) {
-          final group = groups[index];
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _buildAgendaDayHeader(context, group.day),
-              for (final item in group.items)
-                _buildAgendaItem(
-                  context,
-                  item,
-                  tasksProv,
-                  typeConfigsProv,
-                  colors,
-                  l10n,
-                ),
-            ],
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildAgendaDayHeader(BuildContext context, DateTime day) {
-    final colors = BrainColors.of(context);
-    final l10n = AppLocalizations.of(context);
-    final today = _today;
-    final relative = _isSameDay(day, today)
-        ? l10n.today
-        : _isSameDay(day, addCalendarDays(today, 1))
-        ? l10n.tomorrow
-        : null;
-    return Padding(
-      padding: const EdgeInsets.only(top: 12, bottom: 8),
-      child: Row(
-        children: [
-          if (relative != null) ...[
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
-                color: colors.accent.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(7),
-              ),
-              child: Text(
-                relative,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: colors.accentText,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-          ],
-          Expanded(
-            child: Text(
-              _weekdayDate(context, day),
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-                color: colors.textPrimary,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildAgendaItem(
-    BuildContext context,
-    _AgendaItem item,
-    TasksProvider tasksProv,
-    EventTypeConfigsProvider typeConfigsProv,
-    BrainColors colors,
-    AppLocalizations l10n,
-  ) {
-    final event = item.event;
-    if (event != null) {
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 6),
-        child: SelectableCard(
-          selectionMode: _selectionMode,
-          selected: _selectedIds.contains(_eventKey(event.id)),
-          onLongPress: () => _enterSelection(_eventKey(event.id)),
-          onSelect: () => _toggleSelection(_eventKey(event.id)),
-          child: _EventTile(
-            event: event,
-            typeConfig: typeConfigsProv.getConfigForEventType(event.eventType),
-            onTap: () =>
-                Navigator.pushNamed(context, '/event', arguments: event.id),
-          ),
-        ),
-      );
-    }
-    final task = item.task;
-    if (task != null) {
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 6),
-        child: SelectableCard(
-          selectionMode: _selectionMode,
-          selected: _selectedIds.contains(_taskKey(task.id)),
-          onLongPress: () => _enterSelection(_taskKey(task.id)),
-          onSelect: () => _toggleSelection(_taskKey(task.id)),
-          child: TaskCard(
-            task: task,
-            onTap: () =>
-                Navigator.pushNamed(context, '/task', arguments: task.id),
-            onToggle: () => tasksProv.toggleTaskStatus(task.id),
-          ),
-        ),
-      );
-    }
-    final project = item.project!;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
-      child: SelectableCard(
-        selectionMode: _selectionMode,
-        selected: _selectedIds.contains(_projectKey(project.id)),
-        onLongPress: () => _enterSelection(_projectKey(project.id)),
-        onSelect: () => _toggleSelection(_projectKey(project.id)),
-        child: _ItemTile(
-          icon: Icons.folder_open_rounded,
-          title: project.title,
-          subtitle: l10n.project,
-          color: colors.orange,
-          onTap: () =>
-              Navigator.pushNamed(context, '/project', arguments: project.id),
-        ),
-      ),
+      headerDays: _viewMode == _CalendarViewMode.day ? headerDays : null,
     );
   }
 
   Widget _buildDayHeaders() {
     final colors = BrainColors.of(context);
     final weekStart = context.watch<SettingsProvider>().weekStart;
+    final weekendColumns = {
+      (DateTime.saturday - weekStart + 7) % 7,
+      (DateTime.sunday - weekStart + 7) % 7,
+    };
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: Row(
         children: List.generate(
           7,
@@ -1440,10 +1206,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
               child: Text(
                 _dayHeader(context, i, weekStart),
                 style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w700,
-                  color: colors.textTertiary,
-                  letterSpacing: 0.5,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  color: weekendColumns.contains(i)
+                      ? colors.accentText
+                      : colors.textTertiary,
+                  letterSpacing: 0.4,
                 ),
               ),
             ),
@@ -1457,9 +1225,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
     BuildContext context,
     TasksProvider tasksProv,
     EventsProvider eventsProv,
-    ProjectsProvider projectsProv,
     SettingsProvider settingsProv,
-    HolidayProvider holidayProv, {
+    HolidayProvider holidayProv,
+    ProjectsProvider projectsProv,
+    GoalsProvider goalsProv, {
     required double availableHeight,
   }) {
     final firstDay = DateTime(_currentMonth.year, _currentMonth.month, 1);
@@ -1494,6 +1263,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         tasksProv,
         eventsProv,
         projectsProv,
+        goalsProv,
         settingsProv,
         holidayProv,
         eventsByDay: eventsByDay,
@@ -1502,9 +1272,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
       );
     }
 
-    final rowHeight = (availableHeight / numRows).clamp(62.0, 180.0);
+    final rowHeight = (availableHeight / numRows).clamp(76.0, 200.0);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      padding: const EdgeInsets.symmetric(horizontal: BrainSpacing.sm),
       child: SizedBox(
         height: rowHeight * numRows,
         child: Column(
@@ -1556,17 +1326,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
     required Color holidayColor,
   }) {
     final colors = BrainColors.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final weekendBg = isDark
-        ? const Color(0xFF1E1B14)
-        : const Color(0xFFFFF7E8);
-    final weekendBorder = isDark
-        ? const Color(0xFF2B2618)
-        : const Color(0xFFF1E2C2);
+    final weekendBg = colors.surfaceVariant;
+    final weekendBorder = colors.borderSubtle;
     final holiday = data.holidayName != null;
     final l10n = AppLocalizations.of(context);
     final semanticsLabel = [
       _weekdayDate(context, date),
+      if (isToday) l10n.today,
       ?data.holidayName,
       if (data.tasks.isNotEmpty)
         l10n.labelWithCount(l10n.tasks, data.tasks.length),
@@ -1616,31 +1382,21 @@ class _CalendarScreenState extends State<CalendarScreen> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           curve: Curves.easeOut,
-          margin: const EdgeInsets.all(1.5),
+          margin: const EdgeInsets.all(BrainSpacing.xxs),
           decoration: BoxDecoration(
-            gradient: isSelected
-                ? LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      colors.accent.withValues(alpha: 0.20),
-                      colors.accent.withValues(alpha: 0.07),
-                    ],
-                  )
-                : null,
-            color: isSelected
-                ? null
-                : holiday
-                ? holidayColor.withValues(alpha: isDark ? 0.11 : 0.07)
+            color: holiday
+                ? holidayColor.withValues(alpha: 0.14)
+                : isSelected
+                ? colors.accent.withValues(alpha: 0.07)
                 : isWeekend
                 ? weekendBg
                 : colors.card,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(BrainRadius.md),
             border: Border.all(
               color: isSelected
                   ? colors.accent
                   : holiday
-                  ? holidayColor.withValues(alpha: 0.26)
+                  ? holidayColor.withValues(alpha: 0.4)
                   : isWeekend
                   ? weekendBorder
                   : colors.border,
@@ -1654,67 +1410,70 @@ class _CalendarScreenState extends State<CalendarScreen> {
           child: Opacity(
             opacity: isCurrentMonth ? 1 : 0.4,
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(BrainRadius.md),
               child: LayoutBuilder(
                 builder: (context, constraints) {
-                  final compactCell = constraints.maxHeight < 80;
+                  final compactCell = constraints.maxHeight < 68;
+                  final dayNumber = Text(
+                    '${date.day}',
+                    style: TextStyle(
+                      fontSize: isToday ? 15 : 13,
+                      fontWeight: isSelected || isToday
+                          ? FontWeight.w800
+                          : FontWeight.w600,
+                      color: isToday
+                          ? colors.onAccent
+                          : holiday
+                          ? holidayColor
+                          : colors.textPrimary,
+                    ),
+                  );
                   return MediaQuery.withClampedTextScaling(
                     maxScaleFactor: 1.0,
                     child: Padding(
                       padding: EdgeInsets.fromLTRB(
-                        3,
-                        compactCell ? 2 : 4,
-                        3,
-                        compactCell ? 2 : 4,
+                        BrainSpacing.sm - 2,
+                        compactCell ? BrainSpacing.xs : BrainSpacing.sm - 2,
+                        BrainSpacing.xs + 1,
+                        compactCell ? BrainSpacing.xs : BrainSpacing.sm - 2,
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           SizedBox(
                             height: 24,
-                            child: Stack(
-                              alignment: Alignment.center,
+                            child: Row(
                               children: [
-                                Container(
-                                  width: 24,
-                                  height: 24,
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                    color: isToday ? colors.accent : null,
-                                    shape: BoxShape.circle,
-                                  ),
+                                Expanded(
                                   child: FittedBox(
                                     fit: BoxFit.scaleDown,
-                                    child: Text(
-                                      '${date.day}',
-                                      style: TextStyle(
-                                        fontSize: 12.5,
-                                        fontWeight: isToday || isSelected
-                                            ? FontWeight.w800
-                                            : FontWeight.w600,
-                                        color: isToday
-                                            ? colors.onAccent
-                                            : holiday
-                                            ? holidayColor
-                                            : colors.textPrimary,
-                                      ),
-                                    ),
+                                    alignment: Alignment.centerLeft,
+                                    child: isToday
+                                        ? Container(
+                                            width: 26,
+                                            height: 26,
+                                            alignment: Alignment.center,
+                                            decoration: BoxDecoration(
+                                              color: colors.accent,
+                                              shape: BoxShape.circle,
+                                            ),
+                                            child: dayNumber,
+                                          )
+                                        : dayNumber,
                                   ),
                                 ),
-                                if (holiday)
-                                  Positioned(
-                                    right: 1,
-                                    top: 0,
-                                    child: Icon(
-                                      Icons.celebration_rounded,
-                                      size: 13,
-                                      color: holidayColor,
-                                    ),
+                                if (holiday) ...[
+                                  const SizedBox(width: BrainSpacing.xxs),
+                                  Icon(
+                                    Icons.celebration_rounded,
+                                    size: 14,
+                                    color: holidayColor,
                                   ),
+                                ],
                               ],
                             ),
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: BrainSpacing.xs),
                           Expanded(
                             child: _buildMonthIndicators(
                               data,
@@ -1740,82 +1499,45 @@ class _CalendarScreenState extends State<CalendarScreen> {
     BrainColors colors, {
     bool compact = false,
   }) {
-    // Every active category keeps its symbol visible; FittedBox scales the
-    // stack down on short cells instead of replacing a symbol with "+N".
+    // Every active category keeps a solid icon + count chip; FittedBox scales
+    // the stack down on short cells instead of hiding a symbol behind "+N".
     return FittedBox(
       fit: BoxFit.scaleDown,
-      alignment: Alignment.center,
+      alignment: Alignment.centerLeft,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (data.tasks.isNotEmpty)
-            Padding(
-              padding: EdgeInsets.only(bottom: compact ? 0 : 2),
-              child: _buildMonthChip(
-                icon: Icons.check_circle_outline_rounded,
-                count: data.tasks.length,
-                color: colors.blue,
-                tint: colors.blue.withValues(alpha: 0.16),
-                compact: compact,
-              ),
-            ),
           if (data.events.isNotEmpty)
             Padding(
-              padding: EdgeInsets.only(bottom: compact ? 0 : 2),
-              child: _buildMonthChip(
+              padding: EdgeInsets.only(
+                bottom: compact ? 0 : BrainSpacing.xxs + 1,
+              ),
+              child: CalendarCountChip(
                 icon: Icons.calendar_today_outlined,
                 count: data.events.length,
-                color: colors.textSecondary,
-                tint: colors.cardElevated,
-                compact: compact,
+                tint: colors.textSecondary.withValues(alpha: 0.24),
+                foreground: colors.textPrimary,
+              ),
+            ),
+          if (data.tasks.isNotEmpty)
+            Padding(
+              padding: EdgeInsets.only(bottom: compact ? 0 : BrainSpacing.xs),
+              child: CalendarCountChip(
+                icon: Icons.check_rounded,
+                count: data.tasks.length,
+                tint: colors.blue.withValues(alpha: 0.24),
+                foreground: colors.readableText(colors.blue),
               ),
             ),
           if (data.projects.isNotEmpty)
-            _buildMonthChip(
+            CalendarCountChip(
               icon: Icons.folder_rounded,
               count: data.projects.length,
-              color: colors.accentText,
-              tint: colors.accent.withValues(alpha: 0.18),
-              compact: compact,
+              tint: colors.purple.withValues(alpha: 0.24),
+              foreground: colors.readableText(colors.purple),
             ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildMonthChip({
-    required IconData icon,
-    required int count,
-    required Color color,
-    required Color tint,
-    bool compact = false,
-  }) {
-    return Container(
-      height: compact ? 16 : 20,
-      padding: const EdgeInsets.symmetric(horizontal: 5),
-      decoration: BoxDecoration(
-        color: tint,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: Alignment.centerLeft,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: compact ? 11 : 13, color: color),
-            const SizedBox(width: 2),
-            Text(
-              '$count',
-              style: TextStyle(
-                fontSize: compact ? 10 : 11,
-                fontWeight: FontWeight.w800,
-                color: color,
-                height: 1.0,
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -1886,6 +1608,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     TasksProvider tasksProv,
     EventsProvider eventsProv,
     ProjectsProvider projectsProv,
+    GoalsProvider goalsProv,
     SettingsProvider settingsProv,
     HolidayProvider holidayProv, {
     Map<DateTime, List<Event>>? eventsByDay,
@@ -1921,6 +1644,16 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   )
                   .toList())
         : <Project>[];
+    // Goals carry no per-day date in the model: they belong to the closing day
+    // of their current horizon window (GoalSchedule).
+    final goals = goalsProv.goals
+        .where(
+          (g) =>
+              !g.isDeleted &&
+              _isSameDay(GoalSchedule.current(g.horizon).end, date) &&
+              _matchesSearch(g.title),
+        )
+        .toList();
     String? holidayName;
     if (settingsProv.preferences.showHolidays &&
         date.year == _currentMonth.year &&
@@ -1936,6 +1669,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
       events: dayEvents,
       tasks: tasks,
       projects: projects,
+      goals: goals,
       holidayName: holidayName,
     );
   }
@@ -1944,7 +1678,53 @@ class _CalendarScreenState extends State<CalendarScreen> {
   static const double _sheetMinChildSize = 0.0;
   static const double _sheetMaxChildSize = 0.75;
   static const int _sheetCollapseLimit = 4;
-  static const double _sheetTitleMaxWidth = 140;
+
+  Widget _buildDaySheetOverlay(
+    BuildContext context,
+    double topInset, {
+    required TasksProvider tasksProv,
+    required ProjectsProvider projectsProv,
+    required EventsProvider eventsProv,
+    required GoalsProvider goalsProv,
+    required EventTypeConfigsProvider typeConfigsProv,
+    required SettingsProvider settingsProv,
+    required HolidayProvider holidayProv,
+  }) {
+    return Positioned(
+      top: topInset,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      child: NotificationListener<DraggableScrollableNotification>(
+        onNotification: (notification) {
+          if (notification.extent < 0.12 && _daySheetOpen) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted && _daySheetOpen) _closeDaySheet();
+            });
+          }
+          return true;
+        },
+        child: DraggableScrollableSheet(
+          key: const ValueKey('calendar-day-sheet-scroller'),
+          initialChildSize: _sheetInitialChildSize,
+          minChildSize: _sheetMinChildSize,
+          maxChildSize: _sheetMaxChildSize,
+          builder: (sheetContext, scrollController) => _buildDayDetailsSheet(
+            sheetContext,
+            scrollController,
+            tasksProv: tasksProv,
+            projectsProv: projectsProv,
+            eventsProv: eventsProv,
+            goalsProv: goalsProv,
+            typeConfigsProv: typeConfigsProv,
+            settingsProv: settingsProv,
+            holidayProv: holidayProv,
+            fullScreen: false,
+          ),
+        ),
+      ),
+    );
+  }
 
   Widget _buildDayDetailsSheet(
     BuildContext context,
@@ -1952,6 +1732,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
     required TasksProvider tasksProv,
     required ProjectsProvider projectsProv,
     required EventsProvider eventsProv,
+    required GoalsProvider goalsProv,
+    required EventTypeConfigsProvider typeConfigsProv,
     required SettingsProvider settingsProv,
     required HolidayProvider holidayProv,
     required bool fullScreen,
@@ -1964,6 +1746,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
       tasksProv,
       eventsProv,
       projectsProv,
+      goalsProv,
       settingsProv,
       holidayProv,
     );
@@ -1977,7 +1760,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         color: colors.surface,
         borderRadius: fullScreen
             ? BorderRadius.zero
-            : const BorderRadius.vertical(top: Radius.circular(20)),
+            : const BorderRadius.vertical(top: Radius.circular(BrainRadius.xl)),
         border: fullScreen
             ? null
             : Border(top: BorderSide(color: colors.border)),
@@ -2000,10 +1783,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   Column(
                     children: [
                       if (handleHeight > 0) SizedBox(height: handleHeight),
+                      if (fullScreen && showHeader) _buildSheetDayStrip(day),
                       if (showHeader)
                         _buildSheetHeader(
                           context,
                           day: day,
+                          holidayName: data.holidayName,
                           colors: colors,
                           l10n: l10n,
                           fullScreen: fullScreen,
@@ -2019,6 +1804,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
                             colors: colors,
                             l10n: l10n,
                             settingsProv: settingsProv,
+                            tasksProv: tasksProv,
+                            projectsProv: projectsProv,
+                            goalsProv: goalsProv,
+                            typeConfigsProv: typeConfigsProv,
                           ),
                         ),
                       ),
@@ -2034,7 +1823,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                         child: InkWell(
                           key: const ValueKey('calendar-day-sheet-handle'),
                           onTap: _closeDaySheet,
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(BrainRadius.xs),
                           child: Padding(
                             padding: const EdgeInsets.fromLTRB(24, 6, 24, 6),
                             child: Container(
@@ -2042,7 +1831,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
                               height: 4,
                               decoration: BoxDecoration(
                                 color: colors.border,
-                                borderRadius: BorderRadius.circular(2),
+                                borderRadius: BorderRadius.circular(
+                                  BrainRadius.xs,
+                                ),
                               ),
                             ),
                           ),
@@ -2058,9 +1849,89 @@ class _CalendarScreenState extends State<CalendarScreen> {
     );
   }
 
+  /// Five-day strip shown above the full-screen day sheet, centred on [day].
+  Widget _buildSheetDayStrip(DateTime day) {
+    final colors = BrainColors.of(context);
+    final locale = AppLocalizations.of(context).localeName;
+    final days = List<DateTime>.generate(5, (i) => addCalendarDays(day, i - 2));
+    return Container(
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: colors.border)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: BrainSpacing.sm,
+          vertical: BrainSpacing.sm,
+        ),
+        child: Row(
+          children: [
+            for (final d in days)
+              Expanded(
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: () {
+                      HapticHelper.selection();
+                      setState(() => _selectedDay = _dateOnly(d));
+                    },
+                    borderRadius: BorderRadius.circular(BrainRadius.md),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: BrainSpacing.sm,
+                      ),
+                      decoration: BoxDecoration(
+                        color: _isSameDay(d, day)
+                            ? colors.accent.withValues(alpha: 0.12)
+                            : null,
+                        borderRadius: BorderRadius.circular(BrainRadius.md),
+                      ),
+                      child: MediaQuery.withClampedTextScaling(
+                        maxScaleFactor: 1.0,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                _capitalize(DateFormat.EEEE(locale).format(d)),
+                                maxLines: 1,
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                  color: _isSameDay(d, day)
+                                      ? colors.accentText
+                                      : colors.textTertiary,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: BrainSpacing.xs),
+                            Text(
+                              '${d.day}',
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: _isSameDay(d, day)
+                                    ? colors.accentText
+                                    : colors.textPrimary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildSheetHeader(
     BuildContext context, {
     required DateTime day,
+    required String? holidayName,
     required BrainColors colors,
     required AppLocalizations l10n,
     required bool fullScreen,
@@ -2068,7 +1939,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.2,
       child: Padding(
-        padding: EdgeInsets.fromLTRB(16, fullScreen ? 12 : 8, 16, 10),
+        padding: EdgeInsets.fromLTRB(
+          BrainSpacing.lg,
+          fullScreen ? BrainSpacing.md : BrainSpacing.sm,
+          BrainSpacing.lg,
+          BrainSpacing.sm + 2,
+        ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -2081,74 +1957,117 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: fullScreen ? 26 : 23,
+                      fontSize: fullScreen
+                          ? BrainCalendarTokens.sheetTitleFontSize + 3
+                          : BrainCalendarTokens.sheetTitleFontSize,
                       fontWeight: FontWeight.w800,
                       color: colors.textPrimary,
                     ),
                   ),
-                  Text(
-                    _sheetFullDate(day, l10n.localeName),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: colors.textPrimary,
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          _sheetFullDate(day, l10n.localeName),
+                          maxLines: 1,
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            color: colors.textSecondary,
+                          ),
+                        ),
+                        if (holidayName != null) ...[
+                          const SizedBox(width: BrainSpacing.xs + 1),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: BrainSpacing.sm - 2,
+                              vertical: BrainSpacing.xxs,
+                            ),
+                            decoration: BoxDecoration(
+                              color: colors.red.withValues(alpha: 0.16),
+                              borderRadius: BorderRadius.circular(
+                                BrainRadius.xs,
+                              ),
+                            ),
+                            child: Text(
+                              holidayName,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: BrainColors.readableOn(
+                                  Color.alphaBlend(
+                                    colors.red.withValues(alpha: 0.16),
+                                    colors.surface,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: BrainSpacing.sm),
+            Material(
+              color: colors.accent,
+              borderRadius: BorderRadius.circular(BrainRadius.md),
+              child: InkWell(
+                onTap: () => _showCreateOptions(context, day),
+                borderRadius: BorderRadius.circular(BrainRadius.md),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: BrainSpacing.md,
+                    vertical: BrainSpacing.sm + 2,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.add_rounded, size: 18, color: colors.onAccent),
+                      const SizedBox(width: BrainSpacing.xxs + 2),
+                      Text(
+                        _addLabel(l10n),
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: colors.onAccent,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: BrainSpacing.xs + 2),
             Material(
               color: Colors.transparent,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(BrainRadius.md),
               child: InkWell(
                 key: const ValueKey('calendar-day-fullscreen-toggle'),
                 onTap: () {
                   setState(() => _daySheetFullScreen = !fullScreen);
                 },
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(BrainRadius.md),
                 child: Container(
                   width: 40,
                   height: 40,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: colors.border),
+                    borderRadius: BorderRadius.circular(BrainRadius.md),
+                    border: Border.all(color: BrainColors.of(context).border),
                   ),
                   child: Icon(
                     fullScreen ? Icons.fullscreen_exit : Icons.fullscreen,
                     size: 21,
                     color: colors.textPrimary,
                   ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            OutlinedButton.icon(
-              onPressed: () => _showCreateOptions(context, day),
-              icon: Icon(
-                Icons.add_rounded,
-                size: 18,
-                color: colors.textPrimary,
-              ),
-              label: Text(_addLabel(l10n)),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: colors.textPrimary,
-                side: BorderSide(color: colors.border),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                minimumSize: const Size(0, 40),
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                textStyle: const TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),
@@ -2165,6 +2084,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
     required BrainColors colors,
     required AppLocalizations l10n,
     required SettingsProvider settingsProv,
+    required TasksProvider tasksProv,
+    required ProjectsProvider projectsProv,
+    required GoalsProvider goalsProv,
+    required EventTypeConfigsProvider typeConfigsProv,
   }) {
     bool expanded(String key) => _expandedSheetSections.contains(key);
     void toggle(String key) => setState(() {
@@ -2196,65 +2119,110 @@ class _CalendarScreenState extends State<CalendarScreen> {
     List<T> visible<T>(List<T> items, String key) =>
         expanded(key) ? items : items.take(_sheetCollapseLimit).toList();
 
+    final projectNames = <String, String>{
+      for (final project in projectsProv.projects) project.id: project.title,
+    };
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Order: Festivos -> Eventos -> Tareas -> Proyectos relacionados.
+        // Order: Festivos -> Eventos -> Tareas -> Proyectos -> Objetivos.
         if (monthHolidays.isNotEmpty) ...[
-          const SizedBox(height: 10),
+          const SizedBox(height: BrainSpacing.sm + 2),
           _buildSheetSectionLabel(
             icon: Icons.celebration_rounded,
             label: '${_monthHolidaysLabel(l10n)} (${monthHolidays.length}):',
             color: Color(settingsProv.preferences.holidayColorValue),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: BrainSpacing.sm),
           _buildMonthHolidaysStrip(context, monthHolidays, settingsProv),
         ],
         if (data.events.isNotEmpty) ...[
-          const SizedBox(height: 14),
+          const SizedBox(height: BrainSpacing.md + 2),
           _buildSheetSectionLabel(
             icon: Icons.calendar_today_outlined,
             label: '${l10n.events} (${data.events.length})',
-            color: colors.textSecondary,
+            color: _sheetCategoryInk(context, colors.textSecondary),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: BrainSpacing.sm),
           for (final event in visible(data.events, 'events'))
-            _buildSheetEventRow(context, event, colors: colors, l10n: l10n),
+            _buildSheetEventRow(
+              context,
+              event,
+              colors: colors,
+              l10n: l10n,
+              typeConfigsProv: typeConfigsProv,
+            ),
           if (data.events.length > _sheetCollapseLimit)
             toggleButton('events', data.events.length),
         ],
         if (data.tasks.isNotEmpty) ...[
-          const SizedBox(height: 14),
+          const SizedBox(height: BrainSpacing.md + 2),
           _buildSheetSectionLabel(
             icon: Icons.check_circle_outline_rounded,
             label: '${l10n.tasks} (${data.tasks.length})',
-            color: colors.blue,
+            color: _sheetCategoryInk(context, colors.blue),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: BrainSpacing.sm),
           for (final task in visible(data.tasks, 'tasks'))
-            _buildSheetTaskRow(context, task, colors: colors, l10n: l10n),
+            _buildSheetTaskRow(
+              context,
+              task,
+              colors: colors,
+              l10n: l10n,
+              projectNames: projectNames,
+              goalsProv: goalsProv,
+            ),
           if (data.tasks.length > _sheetCollapseLimit)
             toggleButton('tasks', data.tasks.length),
         ],
         if (data.projects.isNotEmpty) ...[
-          const SizedBox(height: 14),
+          const SizedBox(height: BrainSpacing.md + 2),
           _buildSheetSectionLabel(
             icon: Icons.folder_rounded,
-            label: 'Proyectos (${data.projects.length})',
-            color: colors.accentText,
+            label: '${l10n.projects} (${data.projects.length})',
+            color: _sheetCategoryInk(context, colors.purple),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: BrainSpacing.sm),
           for (final project in visible(data.projects, 'projects'))
-            _buildSheetProjectRow(context, project, colors: colors, l10n: l10n),
+            _buildSheetProjectRow(
+              context,
+              project,
+              colors: colors,
+              l10n: l10n,
+              tasksProv: tasksProv,
+              goalsProv: goalsProv,
+              projectNames: projectNames,
+            ),
           if (data.projects.length > _sheetCollapseLimit)
             toggleButton('projects', data.projects.length),
+        ],
+        if (data.goals.isNotEmpty) ...[
+          const SizedBox(height: BrainSpacing.md + 2),
+          _buildSheetSectionLabel(
+            icon: Icons.flag_rounded,
+            label: '${l10n.goals} (${data.goals.length})',
+            color: _sheetCategoryInk(context, colors.purple),
+          ),
+          const SizedBox(height: BrainSpacing.sm),
+          for (final goal in visible(data.goals, 'goals'))
+            _buildSheetGoalRow(
+              context,
+              goal,
+              colors: colors,
+              l10n: l10n,
+              projectNames: projectNames,
+            ),
+          if (data.goals.length > _sheetCollapseLimit)
+            toggleButton('goals', data.goals.length),
         ],
         if (data.tasks.isEmpty &&
             data.events.isEmpty &&
             data.projects.isEmpty &&
+            data.goals.isEmpty &&
             data.holidayName == null)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 18),
+            padding: const EdgeInsets.symmetric(vertical: BrainSpacing.xl - 2),
             child: Text(
               l10n.noActivities,
               textAlign: TextAlign.center,
@@ -2273,7 +2241,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     return Row(
       children: [
         Icon(icon, size: 18, color: color),
-        const SizedBox(width: 7),
+        const SizedBox(width: BrainSpacing.sm - 1),
         Flexible(
           child: Text(
             label,
@@ -2290,18 +2258,120 @@ class _CalendarScreenState extends State<CalendarScreen> {
     );
   }
 
-  Color _sheetDateColor(
-    DateTime? date, {
-    DateTime? end,
-    bool allDay = false,
-    required BrainColors colors,
+  /// Wrapped micro-tag used on sheet cards for metadata (type, recurrence,
+  /// priority, estimate, progress, linked project...).
+  Widget _buildSheetTag({required IconData icon, required String label}) {
+    final foreground = Theme.of(context).brightness == Brightness.dark
+        ? Colors.white
+        : Colors.black;
+    return Padding(
+      padding: const EdgeInsets.only(right: BrainSpacing.sm),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: BrainCalendarTokens.tagIconSize, color: foreground),
+          const SizedBox(width: BrainSpacing.xxs),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 180),
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: BrainCalendarTokens.tagFontSize,
+                fontWeight: FontWeight.w600,
+                color: foreground,
+                height: 1.1,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Category ink preserved in hue but adjusted for AA on both themes.
+  Color _sheetCategoryInk(BuildContext context, Color category) =>
+      BrainColors.of(context).readableText(category);
+
+  Widget _buildSheetCard(
+    BuildContext context, {
+    required String selectionKey,
+    required VoidCallback onTap,
+    required Widget child,
   }) {
-    if (date == null) return colors.textSecondary;
-    final reference = end ?? date;
-    final expired = allDay
-        ? _dateOnly(reference).isBefore(_today)
-        : reference.isBefore(DateTime.now());
-    return expired ? colors.dangerText : colors.textSecondary;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: BrainSpacing.sm),
+      child: SelectableCard(
+        selectionMode: _selectionMode,
+        selected: _selectedIds.contains(selectionKey),
+        onLongPress: () => _enterSelection(selectionKey),
+        onSelect: () => _toggleSelection(selectionKey),
+        borderRadius: BorderRadius.circular(BrainRadius.md + 2),
+        child: Material(
+          color: BrainColors.of(context).cardElevated,
+          borderRadius: BorderRadius.circular(BrainRadius.md + 2),
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(BrainRadius.md + 2),
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: BrainSpacing.md + 2,
+                vertical: BrainSpacing.md,
+              ),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(BrainRadius.md + 2),
+                border: Border.all(color: BrainColors.of(context).border),
+              ),
+              child: child,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  String _recurrenceLabel(RecurrenceRule rule, AppLocalizations l10n) =>
+      switch (rule.frequency) {
+        RecurrenceFrequency.daily => l10n.recurrenceDaily,
+        RecurrenceFrequency.weekly => l10n.recurrenceWeekly,
+        RecurrenceFrequency.monthly => l10n.recurrenceMonthly,
+        RecurrenceFrequency.yearly => l10n.recurrenceYearly,
+      };
+
+  String _priorityLabel(TaskPriority priority, AppLocalizations l10n) =>
+      switch (priority) {
+        TaskPriority.low => l10n.priorityLow,
+        TaskPriority.medium => l10n.priorityMedium,
+        TaskPriority.high => l10n.priorityHigh,
+        TaskPriority.urgent => l10n.priorityUrgent,
+      };
+
+  String _statusLabel(TaskStatus status, AppLocalizations l10n) =>
+      switch (status) {
+        TaskStatus.pending => l10n.statusPending,
+        TaskStatus.inProgress => l10n.statusInProgress,
+        TaskStatus.completed => l10n.statusCompleted,
+        TaskStatus.cancelled => l10n.statusCancelled,
+      };
+
+  String _estimateLabel(double hours, AppLocalizations l10n) {
+    final minutes = (hours * 60).round();
+    final time = minutes < 60
+        ? '$minutes min'
+        : '${FormatPrefs.formatNumber(hours)} h';
+    return l10n.calendarEstimated(time);
+  }
+
+  String _eventDurationLabel(DateTime start, DateTime? end) {
+    if (end == null || !end.isAfter(start)) return '';
+    final totalMinutes = end.difference(start).inMinutes;
+    if (totalMinutes <= 0) return '';
+    final hours = totalMinutes ~/ 60;
+    final minutes = totalMinutes % 60;
+    if (hours == 0) return '$minutes min';
+    if (minutes == 0) return '$hours h';
+    return '$hours h $minutes min';
   }
 
   Widget _buildSheetTaskRow(
@@ -2309,93 +2379,84 @@ class _CalendarScreenState extends State<CalendarScreen> {
     Task task, {
     required BrainColors colors,
     required AppLocalizations l10n,
+    required Map<String, String> projectNames,
+    required GoalsProvider goalsProv,
   }) {
     final due = task.dueDate;
     final dateText = due != null
         ? FormatPrefs.formatDateTime(due)
         : l10n.noDueDate;
-    final dateColor = task.isOverdue ? colors.dangerText : colors.textSecondary;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: SelectableCard(
-        selectionMode: _selectionMode,
-        selected: _selectedIds.contains(_taskKey(task.id)),
-        onLongPress: () => _enterSelection(_taskKey(task.id)),
-        onSelect: () => _toggleSelection(_taskKey(task.id)),
-        borderRadius: BorderRadius.circular(14),
-        child: Material(
-          color: colors.blue.withValues(alpha: 0.09),
-          borderRadius: BorderRadius.circular(14),
-          child: InkWell(
-            onTap: () =>
-                Navigator.pushNamed(context, '/task', arguments: task.id),
-            borderRadius: BorderRadius.circular(14),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: colors.blue.withValues(alpha: 0.18)),
+    final linkedProject = task.projectId == null
+        ? null
+        : projectNames[task.projectId!];
+    final linkedGoal = task.linkedGoalIds.isEmpty
+        ? null
+        : goalsProv.getGoalById(task.linkedGoalIds.first)?.title;
+
+    final categoryInk = _sheetCategoryInk(context, colors.blue);
+    return _buildSheetCard(
+      context,
+      selectionKey: _taskKey(task.id),
+      onTap: () => Navigator.pushNamed(context, '/task', arguments: task.id),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.edit_note_rounded,
+                size: BrainSpacing.xl + 4,
+                color: categoryInk,
               ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.check_circle_outline_rounded,
-                    size: 24,
-                    color: colors.blue,
+              const SizedBox(width: BrainSpacing.md),
+              Expanded(
+                child: Text(
+                  task.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: BrainCalendarTokens.rowTitleFontSize,
+                    fontWeight: FontWeight.w700,
+                    color: categoryInk,
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        maxWidth: _sheetTitleMaxWidth,
-                      ),
-                      child: Text(
-                        task.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: colors.textPrimary,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Flexible(
-                    child: Align(
-                      alignment: Alignment.centerRight,
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerRight,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.calendar_today_outlined,
-                              size: 14,
-                              color: dateColor,
-                            ),
-                            const SizedBox(width: 5),
-                            Text(
-                              dateText,
-                              maxLines: 1,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: dateColor,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
+            ],
+          ),
+          const SizedBox(height: BrainSpacing.xs + 2),
+          Padding(
+            padding: const EdgeInsets.only(left: BrainSpacing.xl + 4),
+            child: Wrap(
+              spacing: BrainSpacing.xs,
+              runSpacing: BrainSpacing.xs,
+              children: [
+                _buildSheetTag(icon: Icons.schedule_rounded, label: dateText),
+                _buildSheetTag(
+                  icon: task.priority == TaskPriority.urgent
+                      ? Icons.warning_amber_rounded
+                      : Icons.flag_outlined,
+                  label: _priorityLabel(task.priority, l10n),
+                ),
+                _buildSheetTag(
+                  icon: Icons.hourglass_top_rounded,
+                  label: _estimateLabel(task.estimatedHours, l10n),
+                ),
+                if (task.status != TaskStatus.pending)
+                  _buildSheetTag(
+                    icon: Icons.task_alt_rounded,
+                    label: _statusLabel(task.status, l10n),
+                  ),
+                if (linkedProject != null)
+                  _buildSheetTag(
+                    icon: Icons.folder_rounded,
+                    label: linkedProject,
+                  ),
+                if (linkedGoal != null)
+                  _buildSheetTag(icon: Icons.flag_rounded, label: linkedGoal),
+              ],
             ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -2405,95 +2466,73 @@ class _CalendarScreenState extends State<CalendarScreen> {
     Event event, {
     required BrainColors colors,
     required AppLocalizations l10n,
+    required EventTypeConfigsProvider typeConfigsProv,
   }) {
-    final dateText = FormatPrefs.formatDateTime(event.startDate);
-    final dateColor = _sheetDateColor(
-      event.startDate,
-      end: event.endDate,
-      allDay: event.allDay,
-      colors: colors,
-    );
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: SelectableCard(
-        selectionMode: _selectionMode,
-        selected: _selectedIds.contains(_eventKey(event.id)),
-        onLongPress: () => _enterSelection(_eventKey(event.id)),
-        onSelect: () => _toggleSelection(_eventKey(event.id)),
-        borderRadius: BorderRadius.circular(14),
-        child: Material(
-          color: colors.cardElevated,
-          borderRadius: BorderRadius.circular(14),
-          child: InkWell(
-            onTap: () =>
-                Navigator.pushNamed(context, '/event', arguments: event.id),
-            borderRadius: BorderRadius.circular(14),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: colors.border),
+    final timeText = event.allDay
+        ? l10n.allDay
+        : event.endDate != null && event.endDate!.isAfter(event.startDate)
+        ? '${FormatPrefs.formatTime(event.startDate)} – ${FormatPrefs.formatTime(event.endDate!)} (${_eventDurationLabel(event.startDate, event.endDate)})'
+        : FormatPrefs.formatTime(event.startDate);
+    final place = event.location.isNotEmpty ? event.location : event.url;
+
+    final categoryInk = _sheetCategoryInk(context, colors.textSecondary);
+    return _buildSheetCard(
+      context,
+      selectionKey: _eventKey(event.id),
+      onTap: () => Navigator.pushNamed(context, '/event', arguments: event.id),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.calendar_today_outlined,
+                size: BrainSpacing.xl + 4,
+                color: categoryInk,
               ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.calendar_today_outlined,
-                    size: 24,
-                    color: colors.textSecondary,
+              const SizedBox(width: BrainSpacing.md),
+              Expanded(
+                child: Text(
+                  event.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: BrainCalendarTokens.rowTitleFontSize,
+                    fontWeight: FontWeight.w700,
+                    color: categoryInk,
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        maxWidth: _sheetTitleMaxWidth,
-                      ),
-                      child: Text(
-                        event.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: colors.textPrimary,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Flexible(
-                    child: Align(
-                      alignment: Alignment.centerRight,
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerRight,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.calendar_today_outlined,
-                              size: 14,
-                              color: dateColor,
-                            ),
-                            const SizedBox(width: 5),
-                            Text(
-                              dateText,
-                              maxLines: 1,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: dateColor,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
+            ],
+          ),
+          const SizedBox(height: BrainSpacing.xs + 2),
+          Padding(
+            padding: const EdgeInsets.only(left: BrainSpacing.xl + 4),
+            child: Wrap(
+              spacing: BrainSpacing.xs,
+              runSpacing: BrainSpacing.xs,
+              children: [
+                _buildSheetTag(icon: Icons.schedule_rounded, label: timeText),
+                _buildSheetTag(
+                  icon: Icons.category_outlined,
+                  label: event.eventType.labelOf(l10n),
+                ),
+                if (event.recurrence != null)
+                  _buildSheetTag(
+                    icon: Icons.repeat_rounded,
+                    label: _recurrenceLabel(event.recurrence!, l10n),
+                  ),
+                if (place.isNotEmpty)
+                  _buildSheetTag(
+                    icon: event.url.isNotEmpty && event.location.isEmpty
+                        ? Icons.link_rounded
+                        : Icons.place_outlined,
+                    label: place,
+                  ),
+              ],
             ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -2503,6 +2542,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
     Project project, {
     required BrainColors colors,
     required AppLocalizations l10n,
+    required TasksProvider tasksProv,
+    required GoalsProvider goalsProv,
+    required Map<String, String> projectNames,
   }) {
     final deadline = project.deadline;
     final dateText = deadline != null
@@ -2510,90 +2552,163 @@ class _CalendarScreenState extends State<CalendarScreen> {
         : project.status == ProjectStatus.active
         ? l10n.inProgressTasks
         : project.status.labelOf(l10n);
-    final dateColor = _sheetDateColor(deadline, colors: colors);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: SelectableCard(
-        selectionMode: _selectionMode,
-        selected: _selectedIds.contains(_projectKey(project.id)),
-        onLongPress: () => _enterSelection(_projectKey(project.id)),
-        onSelect: () => _toggleSelection(_projectKey(project.id)),
-        borderRadius: BorderRadius.circular(14),
-        child: Material(
-          color: colors.accent.withValues(alpha: 0.09),
-          borderRadius: BorderRadius.circular(14),
-          child: InkWell(
-            onTap: () =>
-                Navigator.pushNamed(context, '/project', arguments: project.id),
-            borderRadius: BorderRadius.circular(14),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: colors.accent.withValues(alpha: 0.22),
+    final projectTasks = tasksProv.tasks
+        .where((t) => t.projectId == project.id && t.isActive)
+        .toList();
+    final completed = projectTasks
+        .where((t) => t.status == TaskStatus.completed)
+        .length;
+    final percent =
+        (projectProgress(
+                  project,
+                  completedTasks: completed,
+                  totalTasks: projectTasks.length,
+                ) *
+                100)
+            .round();
+    final linkedGoals = goalsProv.goals
+        .where((g) => project.goalIds.contains(g.id))
+        .map((g) => g.title)
+        .toList();
+
+    final categoryInk = _sheetCategoryInk(context, colors.purple);
+    return _buildSheetCard(
+      context,
+      selectionKey: _projectKey(project.id),
+      onTap: () =>
+          Navigator.pushNamed(context, '/project', arguments: project.id),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.folder_rounded,
+                size: BrainSpacing.xl + 4,
+                color: categoryInk,
+              ),
+              const SizedBox(width: BrainSpacing.md),
+              Expanded(
+                child: Text(
+                  project.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: BrainCalendarTokens.rowTitleFontSize,
+                    fontWeight: FontWeight.w700,
+                    color: categoryInk,
+                  ),
                 ),
               ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.folder_rounded,
-                    size: 24,
-                    color: colors.accentText,
+            ],
+          ),
+          const SizedBox(height: BrainSpacing.xs + 2),
+          Padding(
+            padding: const EdgeInsets.only(left: BrainSpacing.xl + 4),
+            child: Wrap(
+              spacing: BrainSpacing.xs,
+              runSpacing: BrainSpacing.xs,
+              children: [
+                _buildSheetTag(icon: Icons.event_rounded, label: dateText),
+                _buildSheetTag(
+                  icon: Icons.flag_outlined,
+                  label: _priorityLabel(project.priority, l10n),
+                ),
+                _buildSheetTag(
+                  icon: Icons.trending_up_rounded,
+                  label: l10n.calendarProgress(percent),
+                ),
+                _buildSheetTag(
+                  icon: Icons.task_alt_rounded,
+                  label: project.status.labelOf(l10n),
+                ),
+                for (final goalTitle in linkedGoals.take(2))
+                  _buildSheetTag(
+                    icon: Icons.track_changes_rounded,
+                    label: goalTitle,
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        maxWidth: _sheetTitleMaxWidth,
-                      ),
-                      child: Text(
-                        project.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: colors.textPrimary,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Flexible(
-                    child: Align(
-                      alignment: Alignment.centerRight,
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerRight,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.calendar_today_outlined,
-                              size: 14,
-                              color: dateColor,
-                            ),
-                            const SizedBox(width: 5),
-                            Text(
-                              dateText,
-                              maxLines: 1,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: dateColor,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+                for (final area in project.areas.take(2))
+                  _buildSheetTag(icon: Icons.category_outlined, label: area),
+              ],
             ),
           ),
-        ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSheetGoalRow(
+    BuildContext context,
+    Goal goal, {
+    required BrainColors colors,
+    required AppLocalizations l10n,
+    required Map<String, String> projectNames,
+  }) {
+    final windowEnd = GoalSchedule.current(goal.horizon).end;
+    final percent = (goal.progress * 100).round();
+    final projects = goal.projectIds
+        .map((id) => projectNames[id])
+        .whereType<String>()
+        .toList();
+
+    final categoryInk = _sheetCategoryInk(context, colors.purple);
+    return _buildSheetCard(
+      context,
+      selectionKey: _goalKey(goal.id),
+      onTap: () => Navigator.pushNamed(context, '/goal', arguments: goal.id),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.flag_rounded,
+                size: BrainSpacing.xl + 4,
+                color: categoryInk,
+              ),
+              const SizedBox(width: BrainSpacing.md),
+              Expanded(
+                child: Text(
+                  goal.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: BrainCalendarTokens.rowTitleFontSize,
+                    fontWeight: FontWeight.w700,
+                    color: categoryInk,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: BrainSpacing.xs + 2),
+          Padding(
+            padding: const EdgeInsets.only(left: BrainSpacing.xl + 4),
+            child: Wrap(
+              spacing: BrainSpacing.xs,
+              runSpacing: BrainSpacing.xs,
+              children: [
+                _buildSheetTag(
+                  icon: Icons.event_rounded,
+                  label: FormatPrefs.formatDate(windowEnd),
+                ),
+                _buildSheetTag(
+                  icon: Icons.trending_up_rounded,
+                  label: l10n.calendarProgress(percent),
+                ),
+                _buildSheetTag(
+                  icon: Icons.calendar_view_month_rounded,
+                  label: goal.horizon.labelOf(l10n),
+                ),
+                for (final projectName in projects.take(2))
+                  _buildSheetTag(
+                    icon: Icons.folder_rounded,
+                    label: projectName,
+                  ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -2603,36 +2718,35 @@ class _CalendarScreenState extends State<CalendarScreen> {
     List<PublicHoliday> holidays,
     SettingsProvider settingsProv,
   ) {
+    final colors = BrainColors.of(context);
     final holidayColor = Color(settingsProv.preferences.holidayColorValue);
     final l10n = AppLocalizations.of(context);
     final df = DateFormat('d MMM', l10n.localeName);
     final selected = _dateOnly(_selectedDay ?? _today);
+    final tint = holidayColor.withValues(alpha: 0.16);
+    final ink = BrainColors.readableOn(Color.alphaBlend(tint, colors.surface));
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
           for (final h in holidays)
             Padding(
-              padding: const EdgeInsets.only(right: 7),
+              padding: const EdgeInsets.only(right: BrainSpacing.sm - 1),
               child: Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 7,
+                  horizontal: BrainSpacing.sm + 2,
+                  vertical: BrainSpacing.sm - 1,
                 ),
                 decoration: BoxDecoration(
-                  color: holidayColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(8),
+                  color: tint,
+                  borderRadius: BorderRadius.circular(BrainRadius.xs),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (_dateOnly(h.date) == selected) ...[
-                      Icon(
-                        Icons.celebration_rounded,
-                        size: 12,
-                        color: holidayColor,
-                      ),
-                      const SizedBox(width: 4),
+                      Icon(Icons.celebration_rounded, size: 12, color: ink),
+                      const SizedBox(width: BrainSpacing.xxs),
                     ],
                     Text(
                       '${df.format(h.date)} · ${_holidayDisplayName(h, settingsProv)}',
@@ -2641,7 +2755,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: holidayColor,
+                        color: ink,
                       ),
                     ),
                   ],
@@ -2823,7 +2937,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           Expanded(
             child: AppSearchField(
               controller: _searchController,
-              hintText: l10n.eventSearchHint,
+              hintText: l10n.calendarSearchHint,
               onChanged: _onSearchChanged,
               onCleared: () => _onSearchChanged(''),
             ),
@@ -2932,8 +3046,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   for (final config in typeConfigsProv.allConfigs)
                     if (config.builtInType != null)
                       CollectionFilterOptionChip(
-                        emoji: config.useIcon ? null : config.icon,
-                        icon: config.useIcon ? config.resolvedIcon : null,
+                        icon: config.resolvedIcon,
                         label: eventTypeDisplayName(l10n, config),
                         color: colors.accent,
                         selected: localTypes.contains(config.builtInType),
@@ -3002,216 +3115,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
       _endDateFilter = localEnd;
       _favoritesOnly = localFavorites;
     });
-  }
-}
-
-class _CalendarRowCard extends StatelessWidget {
-  const _CalendarRowCard({
-    required this.tint,
-    required this.onTap,
-    required this.child,
-  });
-
-  final Color tint;
-  final VoidCallback onTap;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
-      child: Material(
-        color: tint,
-        borderRadius: BorderRadius.circular(10),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(10),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            child: child,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ItemTile extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final Color color;
-  final VoidCallback onTap;
-
-  const _ItemTile({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.color,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = BrainColors.of(context);
-    return _CalendarRowCard(
-      tint: color.withValues(alpha: 0.06),
-      onTap: onTap,
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(6),
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(icon, size: 14, color: color),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: colors.textPrimary,
-                  ),
-                ),
-                Text(
-                  subtitle,
-                  style: TextStyle(fontSize: 10, color: colors.textTertiary),
-                ),
-              ],
-            ),
-          ),
-          Icon(
-            Icons.chevron_right_rounded,
-            size: 16,
-            color: colors.textTertiary,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _EventTile extends StatelessWidget {
-  final Event event;
-  final EventTypeConfig typeConfig;
-  final VoidCallback onTap;
-
-  const _EventTile({
-    required this.event,
-    required this.typeConfig,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = BrainColors.of(context);
-    final l10n = AppLocalizations.of(context);
-    final dateFormat = DateFormat(FormatPrefs.timePattern);
-    final hasTime = !event.allDay;
-    final end = event.endDate;
-    final showRange =
-        hasTime &&
-        end != null &&
-        end.isAfter(event.startDate) &&
-        end.year == event.startDate.year &&
-        end.month == event.startDate.month &&
-        end.day == event.startDate.day;
-    final timeText = !hasTime
-        ? eventTypeDisplayName(l10n, typeConfig)
-        : showRange
-        ? '${dateFormat.format(event.startDate)} – ${dateFormat.format(end)}'
-        : dateFormat.format(event.startDate);
-    final configColor = typeConfig.color;
-
-    return _CalendarRowCard(
-      tint: configColor.withValues(alpha: 0.08),
-      onTap: onTap,
-      child: Row(
-        children: [
-          Container(
-            width: 3,
-            height: 32,
-            decoration: BoxDecoration(
-              color: configColor.withValues(alpha: 0.6),
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-          const SizedBox(width: 10),
-          if (typeConfig.useIcon)
-            Icon(
-              typeConfig.resolvedIcon,
-              size: 16,
-              color: configColor.withValues(alpha: 0.8),
-            )
-          else
-            Text(typeConfig.icon, style: const TextStyle(fontSize: 14)),
-          const SizedBox(width: 6),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  event.title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: colors.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Row(
-                  children: [
-                    Text(
-                      timeText,
-                      style: TextStyle(
-                        fontSize: 10,
-                        color: colors.textTertiary,
-                      ),
-                    ),
-                    if (event.location.isNotEmpty) ...[
-                      const SizedBox(width: 8),
-                      Icon(
-                        Icons.location_on_outlined,
-                        size: 10,
-                        color: colors.textTertiary,
-                      ),
-                      const SizedBox(width: 2),
-                      Flexible(
-                        child: Text(
-                          event.location,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 10,
-                            color: colors.textTertiary,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ],
-            ),
-          ),
-          Icon(
-            Icons.chevron_right_rounded,
-            size: 16,
-            color: colors.textTertiary,
-          ),
-        ],
-      ),
-    );
   }
 }
 
@@ -3339,74 +3242,20 @@ class _MonthCellData {
     this.events = const <Event>[],
     this.tasks = const <Task>[],
     this.projects = const <Project>[],
+    this.goals = const <Goal>[],
     this.holidayName,
   });
 
   final List<Event> events;
   final List<Task> tasks;
   final List<Project> projects;
+  final List<Goal> goals;
+
   final String? holidayName;
 
   /// One micro-chip per active category; each chip shows the real count.
   int get indicatorCount =>
-      (tasks.isNotEmpty ? 1 : 0) +
       (events.isNotEmpty ? 1 : 0) +
+      (tasks.isNotEmpty ? 1 : 0) +
       (projects.isNotEmpty ? 1 : 0);
-}
-
-class _AgendaGroup {
-  const _AgendaGroup({required this.day, required this.items});
-
-  final DateTime day;
-  final List<_AgendaItem> items;
-}
-
-class _AgendaItem {
-  _AgendaItem({this.event, this.task, this.project});
-
-  final Event? event;
-  final Task? task;
-  final Project? project;
-}
-
-int _agendaItemMinutes(_AgendaItem item) {
-  final event = item.event;
-  if (event != null) {
-    return event.allDay
-        ? -1
-        : event.startDate.hour * 60 + event.startDate.minute;
-  }
-  final task = item.task;
-  if (task != null) {
-    final due = task.dueDate!;
-    return task.isDateOnlyDue ? -1 : due.hour * 60 + due.minute;
-  }
-  return -1;
-}
-
-int _agendaItemKindOrder(_AgendaItem item) {
-  if (item.event != null) return 0;
-  if (item.task != null) return 1;
-  return 2;
-}
-
-int _compareAgendaItems(_AgendaItem a, _AgendaItem b) {
-  final minuteCompare = _agendaItemMinutes(a).compareTo(_agendaItemMinutes(b));
-  if (minuteCompare != 0) return minuteCompare;
-  final kindCompare = _agendaItemKindOrder(
-    a,
-  ).compareTo(_agendaItemKindOrder(b));
-  if (kindCompare != 0) return kindCompare;
-  final aEvent = a.event;
-  final bEvent = b.event;
-  if (aEvent != null && bEvent != null) {
-    return compareEventsOnDay(aEvent, bEvent);
-  }
-  final aTitle = aEvent?.title ?? a.task?.title ?? a.project!.title;
-  final bTitle = bEvent?.title ?? b.task?.title ?? b.project!.title;
-  final titleCompare = aTitle.toLowerCase().compareTo(bTitle.toLowerCase());
-  if (titleCompare != 0) return titleCompare;
-  return (aEvent?.id ?? a.task?.id ?? a.project!.id).compareTo(
-    bEvent?.id ?? b.task?.id ?? b.project!.id,
-  );
 }
