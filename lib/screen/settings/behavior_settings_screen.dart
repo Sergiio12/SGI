@@ -108,13 +108,6 @@ class BehaviorSettingsScreen extends StatelessWidget {
     _defaultTile(
       l10n: l10n,
       settings: settings,
-      key: 'tasks_view',
-      icon: Icons.checklist_rounded,
-      title: l10n.tasks,
-    ),
-    _defaultTile(
-      l10n: l10n,
-      settings: settings,
       key: 'notes_view',
       icon: Icons.note_alt_outlined,
       title: l10n.notes,
@@ -153,13 +146,6 @@ class BehaviorSettingsScreen extends StatelessWidget {
     AppLocalizations l10n,
     SettingsProvider settings,
   ) => [
-    _defaultTile(
-      l10n: l10n,
-      settings: settings,
-      key: 'tasks_sort',
-      icon: Icons.checklist_rounded,
-      title: l10n.tasks,
-    ),
     _defaultTile(
       l10n: l10n,
       settings: settings,

@@ -735,4 +735,23 @@ void main() {
       expect(clockProvider.overdueTasks.map((t) => t.id), ['date-only']);
     });
   });
+
+  test(
+    'duplicateTask preserves timed midnight due date and favorite flag',
+    () async {
+      final original = (await provider.addTask(
+        title: 'Midnight deadline',
+        dueDate: DateTime(2026, 12, 31),
+        dateOnlyDueOverride: false,
+      )).unwrap();
+      await provider.toggleFavorite(original.id);
+
+      final copy = (await provider.duplicateTask(original.id)).unwrap();
+
+      expect(copy.id, isNot(original.id));
+      expect(copy.dateOnlyDueOverride, isFalse);
+      expect(copy.isDateOnlyDue, isFalse);
+      expect(copy.isFavorite, isTrue);
+    },
+  );
 }

@@ -3584,12 +3584,6 @@ abstract class AppLocalizations {
   /// **'Write it naturally: “Call the manager tomorrow at 6:30pm #work !high @launch”'**
   String get quickCaptureSyntax;
 
-  /// No description provided for @quickCaptureMenuHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Capture in one line, or choose where it goes.'**
-  String get quickCaptureMenuHint;
-
   /// No description provided for @appearanceThemeLightSubtitle.
   ///
   /// In en, this message translates to:
@@ -9475,12 +9469,6 @@ abstract class AppLocalizations {
   /// **'Reschedule task'**
   String get rescheduleTask;
 
-  /// No description provided for @dragTaskHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Drag this task to My Day or a time block'**
-  String get dragTaskHint;
-
   /// No description provided for @projectTemplateSectionTitle.
   ///
   /// In en, this message translates to:
@@ -9798,18 +9786,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Agenda view'**
   String get agendaView;
-
-  /// No description provided for @tasksListView.
-  ///
-  /// In en, this message translates to:
-  /// **'List'**
-  String get tasksListView;
-
-  /// No description provided for @tasksAgendaView.
-  ///
-  /// In en, this message translates to:
-  /// **'Agenda'**
-  String get tasksAgendaView;
 
   /// No description provided for @settingsSeconds.
   ///
@@ -11651,6 +11627,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Month'**
   String get agendaMonth;
+
+  /// No description provided for @agendaOpenDay.
+  ///
+  /// In en, this message translates to:
+  /// **'View day'**
+  String get agendaOpenDay;
 
   /// No description provided for @previousWeek.
   ///
@@ -14033,6 +14015,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Texts are loaded from the app, offline. SGI\'s own license is under “View full license”.'**
   String get licensesFooterNote;
+
+  /// No description provided for @calendarFullScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen'**
+  String get calendarFullScreen;
+
+  /// No description provided for @calendarExitFullScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit full screen'**
+  String get calendarExitFullScreen;
 }
 
 class _AppLocalizationsDelegate

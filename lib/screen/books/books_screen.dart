@@ -49,6 +49,11 @@ class _BooksScreenState extends State<BooksScreen> {
   @override
   void initState() {
     super.initState();
+    AppNavigation.registerCreationAction(
+      'books',
+      label: (l10n) => l10n.addBookItem,
+      action: () => _addItem(context),
+    );
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => context.read<BooksProvider>().loadItems(),
     );
@@ -57,6 +62,7 @@ class _BooksScreenState extends State<BooksScreen> {
   @override
   void dispose() {
     _searchController.dispose();
+    AppNavigation.unregisterCreationAction('books');
     super.dispose();
   }
 
@@ -479,12 +485,6 @@ class _BooksScreenState extends State<BooksScreen> {
           isActive: _activeFilterCount() > 0,
           badgeCount: _activeFilterCount(),
           onTap: () => _showFilters(provider),
-        ),
-        CollectionToolbarButton(
-          icon: Icons.add_rounded,
-          label: l10n.addBookItem,
-          isActive: false,
-          onTap: () => _addItem(context),
         ),
       ],
       activeFilters: _buildFilterChips(context),

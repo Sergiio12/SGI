@@ -658,7 +658,6 @@
   "helpQuickCapture": "Crea tareas, notas, proyectos y más desde cualquier pantalla con el botón +.",
   "quickCaptureHint": "¿Qué tienes en mente?",
   "quickCaptureSyntax": "Escríbelo natural: «Llamar al gestor mañana a las 18:30 #trabajo !alta @lanzamiento»",
-  "quickCaptureMenuHint": "Captura en una línea o elige dónde va.",
   "appearanceThemeLightSubtitle": "Fondo claro, texto oscuro",
   "appearanceThemeDarkSubtitle": "Fondo oscuro, texto claro",
   "appearanceThemeSystemSubtitle": "Sigue la configuración del dispositivo",
@@ -2506,7 +2505,6 @@
   "financeInvalidInterval": "Introduce un intervalo de repetición de al menos 1.",
   "financeEndDateBeforeStart": "La fecha de fin debe ser igual o posterior a la fecha de inicio.",
   "rescheduleTask": "Reprogramar tarea",
-  "dragTaskHint": "Arrastra esta tarea a Mi día o a un bloque horario",
   "projectTemplateSectionTitle": "Usar una plantilla de proyecto",
   "projectTemplateBrowse": "Ver plantillas",
   "projectTemplateSheetTitle": "Plantillas de proyecto integradas",
@@ -2570,8 +2568,6 @@
   "settingsMessages": "Mensajes y avisos",
   "settingsMessagesSubtitle": "Mensajes de éxito, duración y notificaciones",
   "agendaView": "Vista de agenda",
-  "tasksListView": "Lista",
-  "tasksAgendaView": "Agenda",
   "settingsSeconds": "{seconds} s",
   "@settingsSeconds": {
     "placeholders": {
@@ -3009,6 +3005,7 @@
   "agendaWeek": "Semana",
   "agendaDay": "Día",
   "agendaMonth": "Mes",
+  "agendaOpenDay": "Ver día",
   "previousWeek": "Semana anterior",
   "nextWeek": "Semana siguiente",
   "filterPriority": "Prioridad",
@@ -3539,5 +3536,7 @@
   "licensesTextSection": "Texto de la licencia",
   "licensesTextSectionSubtitle": "Texto íntegro incluido en la aplicación",
   "licensesCopyAll": "Copiar licencias",
-  "licensesFooterNote": "Los textos se cargan desde la app, sin conexión. La licencia propia de SGI está en «Ver licencia completa»."
+  "licensesFooterNote": "Los textos se cargan desde la app, sin conexión. La licencia propia de SGI está en «Ver licencia completa».",
+  "calendarFullScreen": "Pantalla completa",
+  "calendarExitFullScreen": "Salir de pantalla completa"
 }

@@ -25,6 +25,7 @@ import '../../widgets/load_error_screen.dart';
 import '../../widgets/paginated_list_view.dart';
 import '../../widgets/favorite_icon_button.dart';
 import '../../widgets/search_field.dart';
+import '../../widgets/app_chrome.dart';
 
 enum _MedView { log, plans }
 
@@ -49,6 +50,11 @@ class _MedicationsScreenState extends State<MedicationsScreen> {
   void initState() {
     super.initState();
     final now = DateTime.now();
+    AppNavigation.registerCreationAction(
+      'medications',
+      label: (l10n) => _view == _MedView.plans ? l10n.medicationPlanAdd : l10n.medicationAdd,
+      action: () => _openForm(context, context.read<MedicationsProvider>()),
+    );
     _selectedDay = DateTime(now.year, now.month, now.day);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -60,6 +66,7 @@ class _MedicationsScreenState extends State<MedicationsScreen> {
   @override
   void dispose() {
     _searchController.dispose();
+    AppNavigation.unregisterCreationAction('medications');
     super.dispose();
   }
 
@@ -150,14 +157,6 @@ class _MedicationsScreenState extends State<MedicationsScreen> {
           isActive: _activeFilterCount() > 0,
           badgeCount: _activeFilterCount(),
           onTap: _showFilters,
-        ),
-        CollectionToolbarButton(
-          icon: Icons.add_rounded,
-          label: _view == _MedView.plans
-              ? l10n.medicationPlanAdd
-              : l10n.medicationAdd,
-          isActive: false,
-          onTap: () => _openForm(context, provider),
         ),
       ],
       activeFilters: _buildFilterChips(context),

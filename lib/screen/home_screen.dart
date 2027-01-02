@@ -12,16 +12,12 @@ import '../config/design/app_colors.dart';
 import '../config/theme.dart';
 import '../config/design/tokens.dart';
 import '../l10n/app_localizations.dart';
-import '../models/goal.dart';
 import '../models/official_notification.dart';
 import '../providers/tasks_provider.dart';
 import '../providers/projects_provider.dart';
 import '../providers/notes_provider.dart';
 import '../providers/goals_provider.dart';
-import '../providers/trips_provider.dart';
 import '../providers/settings_provider.dart';
-import '../providers/diary_provider.dart';
-import '../providers/finance_provider.dart';
 import '../services/changelog_service.dart';
 import '../services/notification_service.dart';
 import '../services/official_notification_service.dart';
@@ -34,9 +30,6 @@ import '../widgets/app_chrome.dart';
 import '../widgets/collection_header_visibility.dart';
 import '../widgets/fixed_message_rules.dart';
 import '../widgets/quick_capture_fab.dart';
-import '../widgets/quick_capture_sheet.dart';
-import '../widgets/quick_create_sheets.dart';
-import '../widgets/keyboard_aware_padding.dart';
 import '../widgets/app_update_dialog.dart';
 import '../widgets/changelog_dialog.dart';
 import 'dashboard/dashboard_screen.dart';
@@ -53,8 +46,6 @@ import 'media/media_screen.dart';
 import 'games/games_screen.dart';
 import 'medications/medications_screen.dart';
 import 'parking/parking_screen.dart';
-import '../features/finance/presentation/widgets/transaction_dialog.dart';
-import 'trips/trip_form_sheet.dart';
 import 'trips/trips_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -311,114 +302,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     _selectTab(idx == -1 ? 0 : idx);
   }
 
-  void _handleQuickCapture(String type) {
-    switch (type) {
-      case 'task':
-        unawaited(_showQuickTaskDialog());
-        break;
-      case 'project':
-        unawaited(_quickCreateProject());
-        break;
-      case 'goal':
-        unawaited(_quickCreateGoal());
-        break;
-      case 'note':
-        unawaited(_quickCreateNote());
-        break;
-      case 'diary':
-        unawaited(_quickCreateDiary());
-        break;
-      case 'finance':
-        unawaited(_showTransactionDialog());
-        break;
-      case 'trip':
-        unawaited(_quickCreateTrip());
-        break;
-    }
-  }
-
-  Future<void> _quickCreateProject() async {
-    final result = await showQuickProjectSheet(context);
-    if (result == null || !mounted) return;
-    await context.read<ProjectsProvider>().addProject(
-      title: result.title,
-      description: result.body,
-    );
-  }
-
-  Future<void> _quickCreateGoal() async {
-    final result = await showQuickGoalSheet(context);
-    if (result == null || !mounted) return;
-    await context.read<GoalsProvider>().addGoal(
-      title: result.title,
-      description: result.body,
-      horizon: result.horizon ?? GoalHorizon.quarterly,
-    );
-  }
-
-  Future<void> _quickCreateNote() async {
-    final result = await showQuickNoteSheet(context);
-    if (result == null || !mounted) return;
-    await context.read<NotesProvider>().addNote(
-      title: result.title,
-      content: result.body,
-    );
-  }
-
-  Future<void> _quickCreateDiary() async {
-    final result = await showQuickDiarySheet(context);
-    if (result == null || !mounted) return;
-    await context.read<DiaryProvider>().addEntry(
-      title: result.title,
-      content: result.body,
-      date: DateTime.now(),
-    );
-  }
-
-  Future<void> _showTransactionDialog() async {
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: BrainColors.of(context).surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (_) => KeyboardAwarePadding(
-        child: TransactionDialog(provider: context.read<FinanceProvider>()),
-      ),
-    );
-  }
-
-  Future<void> _quickCreateTrip() async {
-    final result = await TripFormSheet.show(context);
-    if (result == null || !mounted) return;
-    await context.read<TripsProvider>().addTrip(
-      title: result.title,
-      description: result.description,
-      destination: result.destination,
-      latitude: result.latitude,
-      longitude: result.longitude,
-      startDate: result.startDate,
-      endDate: result.endDate,
-      status: result.status,
-      photos: result.photos,
-      notes: result.notes,
-      companion: result.companion,
-      rating: result.rating,
-    );
-  }
-
-  /// Opens the parsed quick capture sheet and stores the resulting task.
-  ///
-  /// The sheet understands dates, priorities, tags and projects written in
-  /// plain language, so capturing a task no longer means filling a form.
-  Future<void> _showQuickTaskDialog() async {
-    final result = await QuickCaptureSheet.show(context);
-    if (result == null || !mounted) return;
-    await QuickCaptureSheet.commit(context, result);
-  }
-
   @override
   Widget build(BuildContext context) {
     final colors = BrainColors.of(context);
@@ -475,9 +358,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         // Finance owns its adaptive shell inside SGI; the host keeps its app
         // bar (module switcher) but yields the navigation chrome to it.
         final isFinance = currentTab.id == 'finance';
-        // Calendar already has its own day creation action and tap-to-create
-        // slots; a second floating button would cover it at the fold.
-        final ownsCreationAction = isFinance || currentTab.id == 'calendar';
         // Read it from the LayoutBuilder's own context: Provider only allows
         // select during the build of that widget, not from the State's context
         // while the builder runs during layout.
@@ -514,9 +394,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         screenId: currentTab.id,
                       ),
                     ),
-                    floatingActionButton: ownsCreationAction
-                        ? null
-                        : _buildQuickCaptureFab(context),
+                    floatingActionButton: _buildQuickCaptureFab(
+                      context,
+                      currentTab.id,
+                    ),
                   ),
                 ),
               ],
@@ -545,9 +426,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           body: SafeArea(
             child: _buildBodyArea(context, tabs, screenId: currentTab.id),
           ),
-          floatingActionButton: ownsCreationAction
-              ? null
-              : _buildQuickCaptureFab(context),
+          floatingActionButton: _buildQuickCaptureFab(
+            context,
+            currentTab.id,
+          ),
           bottomNavigationBar: navbarEnabled && navTabs.isNotEmpty && !isFinance
               ? _buildBottomNav(navTabs, labelsMode)
               : null,
@@ -571,36 +453,34 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     return false;
   }
 
-  Widget _buildQuickCaptureFab(BuildContext context) {
-    const captureTypes = [
-      'task',
-      'note',
-      'project',
-      'goal',
-      'diary',
-      'finance',
-      'trip',
-    ];
-    if (captureTypes.isEmpty) {
-      return const SizedBox.shrink();
-    }
-    final animate = !MediaQuery.of(context).disableAnimations;
-    final duration = animate
-        ? BrainTheme.scaleDuration(BrainAnimation.fast)
-        : Duration.zero;
-    return AnimatedOpacity(
-      opacity: _fabVisible ? 1 : 0,
-      duration: duration,
-      curve: Curves.easeOutCubic,
-      child: AnimatedScale(
-        scale: _fabVisible ? 1 : 0.85,
-        duration: duration,
-        curve: Curves.easeOutCubic,
-        child: IgnorePointer(
-          ignoring: !_fabVisible,
-          child: QuickCaptureFAB(onCapture: _handleQuickCapture),
-        ),
-      ),
+  Widget _buildQuickCaptureFab(BuildContext context, String tabId) {
+    return ValueListenableBuilder<int>(
+      valueListenable: AppNavigation.creationActionsRevision,
+      builder: (context, _, __) {
+        final action = AppNavigation.creationActionFor(tabId);
+        if (action == null) return const SizedBox.shrink();
+        final animate = !MediaQuery.of(context).disableAnimations;
+        final duration = animate
+            ? BrainTheme.scaleDuration(BrainAnimation.fast)
+            : Duration.zero;
+        return AnimatedOpacity(
+          opacity: _fabVisible ? 1 : 0,
+          duration: duration,
+          curve: Curves.easeOutCubic,
+          child: AnimatedScale(
+            scale: _fabVisible ? 1 : 0.85,
+            duration: duration,
+            curve: Curves.easeOutCubic,
+            child: IgnorePointer(
+              ignoring: !_fabVisible,
+              child: QuickCaptureFAB(
+                onPressed: action.action,
+                tooltip: action.label(AppLocalizations.of(context)),
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 

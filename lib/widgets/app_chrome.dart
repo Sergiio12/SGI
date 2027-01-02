@@ -31,6 +31,47 @@ abstract final class AppNavigation {
     if (activeTabId.value != tabId) activeTabId.value = tabId;
   }
 
+  /// Creation action registered by each module for its floating "+" button.
+  static final Map<
+    String,
+    ({String Function(AppLocalizations) label, VoidCallback action})
+  >
+  _creationActions = {};
+
+  /// Bumped whenever a module registers or removes its action, so the FAB
+  /// rebuilds even when the action lands while the module body is mounting.
+  static final ValueNotifier<int> creationActionsRevision = ValueNotifier<int>(
+    0,
+  );
+
+  static void _notifyCreationActionsChanged() {
+    // Modules register in initState, while the host's FAB is built earlier in
+    // the same frame; defer the notification until that build has finished.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (creationActionsRevision.hasListeners) {
+        creationActionsRevision.value++;
+      }
+    });
+  }
+
+  static void registerCreationAction(
+    String tabId, {
+    required String Function(AppLocalizations) label,
+    required VoidCallback action,
+  }) {
+    _creationActions[tabId] = (label: label, action: action);
+    _notifyCreationActionsChanged();
+  }
+
+  static void unregisterCreationAction(String tabId) {
+    if (_creationActions.remove(tabId) != null) {
+      _notifyCreationActionsChanged();
+    }
+  }
+
+  static ({String Function(AppLocalizations) label, VoidCallback action})?
+      creationActionFor(String tabId) => _creationActions[tabId];
+
   /// Selects [tabId] and returns to the tab host, closing any pushed screens.
   static void openTab(BuildContext context, String tabId) {
     if (AppNavTabs.indexOf(tabId) < 0) return;

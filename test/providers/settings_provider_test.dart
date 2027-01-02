@@ -1007,7 +1007,7 @@ void main() {
       await provider.setMoneyDecimals(0);
       await provider.setShimmerEnabled(false);
       await provider.setToastDurationSeconds(8);
-      await provider.setScreenDefault('tasks_view', 'list');
+      await provider.setScreenDefault('projects_view', 'board');
 
       expect(provider.fontFamily, 'Roboto');
       expect(provider.cornerRadius, 0.5);
@@ -1026,7 +1026,7 @@ void main() {
       expect(provider.moneyDecimals, 0);
       expect(provider.shimmerEnabled, isFalse);
       expect(provider.toastDurationSeconds, 8);
-      expect(provider.screenDefault('tasks_view'), 'list');
+      expect(provider.screenDefault('projects_view'), 'board');
 
       expect(BrainTypography.currentFontFamily, 'Roboto');
       expect(BrainTheme.cornerRadius, 0.5);
@@ -1079,7 +1079,7 @@ void main() {
       expect(restored.shimmerEnabled, isFalse);
       expect(restored.toastDurationSeconds, 6);
       expect(restored.screenDefault('notes_view'), 'grid');
-      expect(restored.screenDefault('tasks_view'), 'agenda');
+      expect(restored.screenDefault('projects_view'), 'list');
 
       provider.dispose();
     });
@@ -1159,7 +1159,7 @@ void main() {
           'money_decimals': 42,
           'shimmer_enabled': false,
           'toast_duration_seconds': 999,
-          'screen_defaults': jsonEncode({'tasks_view': 'agenda', 'bogus': 'x'}),
+          'screen_defaults': jsonEncode({'notes_view': 'grid', 'bogus': 'x'}),
         }),
       );
 
@@ -1185,7 +1185,7 @@ void main() {
       expect(restored.toastDurationSeconds, 10);
       expect(restored.screenDefaults, {
         ...BehaviorPreferences.defaultScreenDefaults,
-        'tasks_view': 'agenda',
+        'notes_view': 'grid',
       });
     });
 

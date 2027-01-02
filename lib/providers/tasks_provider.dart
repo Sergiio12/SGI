@@ -484,7 +484,7 @@ class TasksProvider extends ChangeNotifier with LoadGuard {
         ),
       );
     }
-    return addTask(
+    final duplicate = await addTask(
       title: currentLocalizations().taskCopyTitle(original.title),
       description: original.description,
       priority: original.priority,
@@ -501,8 +501,15 @@ class TasksProvider extends ChangeNotifier with LoadGuard {
       linkedGoalIds: original.linkedGoalIds,
       tags: original.tags,
       recurrence: original.recurrence,
+      dateOnlyDueOverride: original.dateOnlyDueOverride,
       colorValue: original.colorValue,
     );
+    final copy = duplicate.valueOrNull;
+    if (copy != null && original.isFavorite) {
+      await toggleFavorite(copy.id);
+      return Result.success(copy.copyWith(isFavorite: true));
+    }
+    return duplicate;
   }
 
   /// Applies several task edits and saves the collection once.

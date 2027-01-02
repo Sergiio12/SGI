@@ -10,7 +10,6 @@ import '../config/design/tokens.dart';
 import '../models/note.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/settings_provider.dart';
-import '../providers/tasks_provider.dart';
 import '../providers/trash_provider.dart';
 import '../providers/notes_provider.dart';
 import '../utils/haptic_helper.dart';
@@ -65,7 +64,6 @@ class _NavigationSidebarState extends State<NavigationSidebar> {
   Widget build(BuildContext context) {
     final colors = BrainColors.of(context);
     final l10n = AppLocalizations.of(context);
-    final tasks = context.watch<TasksProvider>();
     final trash = context.watch<TrashProvider>();
     final settings = context.watch<SettingsProvider>();
     final notes = context.watch<NotesProvider>();
@@ -74,7 +72,6 @@ class _NavigationSidebarState extends State<NavigationSidebar> {
       tab.icon,
       tab.label(l10n),
       AppNavTabs.indexOf(tab.id),
-      tab.id == 'tasks' ? tasks.totalTasks : null,
       null,
     );
 
@@ -189,7 +186,6 @@ class _NavigationSidebarState extends State<NavigationSidebar> {
       return _SidebarNavItem(
         icon: item.icon,
         label: item.label,
-        badgeCount: item.count,
         onTap: item.customTap!,
       );
     }
@@ -198,7 +194,6 @@ class _NavigationSidebarState extends State<NavigationSidebar> {
       icon: item.icon,
       label: item.label,
       isActive: active,
-      badgeCount: item.count,
       onTap: () {
         HapticHelper.selection();
         widget.onItemSelected(item.index!);
@@ -538,13 +533,11 @@ class _SidebarItemData {
   final IconData icon;
   final String label;
   final int? index;
-  final int? count;
   final VoidCallback? customTap;
   const _SidebarItemData(
     this.icon,
     this.label,
     this.index,
-    this.count,
     this.customTap,
   );
 }
@@ -632,27 +625,6 @@ class _SidebarNavItem extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (badgeCount != null)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 5,
-                        vertical: 1,
-                      ),
-                      decoration: BoxDecoration(
-                        color: isActive
-                            ? accent.withValues(alpha: 0.12)
-                            : colors.border.withValues(alpha: 0.25),
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                      child: Text(
-                        badgeCount! > 99 ? '99+' : '$badgeCount',
-                        style: TextStyle(
-                          fontSize: 9,
-                          fontWeight: FontWeight.w700,
-                          color: isActive ? accent : colors.textTertiary,
-                        ),
-                      ),
-                    ),
                 ],
               ),
             ),

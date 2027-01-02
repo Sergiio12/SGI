@@ -145,7 +145,13 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.tap(find.text('${today.day}'));
+      await tester.tap(
+        find.byKey(
+          ValueKey(
+            'calendar-day-number-${today.toIso8601String().substring(0, 10)}',
+          ),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(find.byKey(const ValueKey('calendar-day-sheet')), findsOneWidget);
@@ -175,7 +181,13 @@ void main() {
       expect(find.byKey(const ValueKey('calendar-day-sheet')), findsNothing);
 
       // Dragging all the way down closes the sheet without layout overflow.
-      await tester.tap(find.text('${today.day}'));
+      await tester.tap(
+        find.byKey(
+          ValueKey(
+            'calendar-day-number-${today.toIso8601String().substring(0, 10)}',
+          ),
+        ),
+      );
       await tester.pumpAndSettle();
       await tester.drag(
         find.byKey(const ValueKey('calendar-day-sheet')),
@@ -1009,7 +1021,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       final todayCell = find.ancestor(
-        of: find.text('${today.day}').first,
+        of: find.byKey(
+          ValueKey(
+            'calendar-day-number-${today.toIso8601String().substring(0, 10)}',
+          ),
+        ),
         matching: find.byType(AnimatedContainer),
       );
       expect(
@@ -1315,7 +1331,11 @@ void main() {
       );
       final holidayColor = Color(settings.preferences.holidayColorValue);
       final todayCell = find.ancestor(
-        of: find.text('${today.day}').first,
+        of: find.byKey(
+          ValueKey(
+            'calendar-day-number-${today.toIso8601String().substring(0, 10)}',
+          ),
+        ),
         matching: find.byType(AnimatedContainer),
       );
       final decoration =

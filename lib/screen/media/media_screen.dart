@@ -49,6 +49,11 @@ class _MediaScreenState extends State<MediaScreen> {
   @override
   void initState() {
     super.initState();
+    AppNavigation.registerCreationAction(
+      'media',
+      label: (l10n) => l10n.addMediaItem,
+      action: () => _addItem(context),
+    );
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => context.read<MediaProvider>().loadItems(),
     );
@@ -57,6 +62,7 @@ class _MediaScreenState extends State<MediaScreen> {
   @override
   void dispose() {
     _searchController.dispose();
+    AppNavigation.unregisterCreationAction('media');
     super.dispose();
   }
 
@@ -532,12 +538,6 @@ class _MediaScreenState extends State<MediaScreen> {
           isActive: _activeFilterCount() > 0,
           badgeCount: _activeFilterCount(),
           onTap: () => _showFilters(provider),
-        ),
-        CollectionToolbarButton(
-          icon: Icons.add_rounded,
-          label: l10n.addMediaItem,
-          isActive: false,
-          onTap: () => _addItem(context),
         ),
       ],
       activeFilters: _buildFilterChips(context),

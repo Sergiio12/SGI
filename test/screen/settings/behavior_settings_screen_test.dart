@@ -104,15 +104,15 @@ void main() {
     await tester.pump();
     expect(settings.screenDefault('finance_view'), 'daily');
 
-    final taskSortTiles = find.ancestor(
-      of: find.text('Tasks'),
+    final notesSortTiles = find.ancestor(
+      of: find.text('Notes'),
       matching: find.byType(SettingsDropdownTile),
     );
-    expect(taskSortTiles, findsNWidgets(2));
-    await openDropdown(tester, taskSortTiles.last);
+    expect(notesSortTiles, findsNWidgets(2));
+    await openDropdown(tester, notesSortTiles.last);
     await tester.tap(find.text('Title').last);
     await tester.pump();
-    expect(settings.screenDefault('tasks_sort'), 'title');
+    expect(settings.screenDefault('notes_sort'), 'title');
 
     await closeScreen(tester, settings);
   });

@@ -193,6 +193,15 @@ class _TaskAgendaViewState extends State<TaskAgendaView> {
 
   void _open(Task task) => widget.onOpenTask(task);
 
+  /// Height of the scrollable grid: 24 hours plus whatever a late task needs
+  /// to show its full block without overflowing past the 24:00 edge.
+  double _gridHeight(Map<DateTime, List<Task>> timedByDay) => timedByDay.values
+      .expand((tasks) => tasks)
+      .fold<double>(
+        _hourHeight * 24,
+        (height, task) => max(height, _topFor(task) + _heightFor(task) + 8),
+      );
+
   @override
   Widget build(BuildContext context) {
     if (_span == _AgendaSpan.month) {
@@ -275,9 +284,9 @@ class _TaskAgendaViewState extends State<TaskAgendaView> {
                     child: SingleChildScrollView(
                       key: const ValueKey('tasks-agenda'),
                       controller: _scrollController,
-                      padding: const EdgeInsets.only(bottom: 80),
+                      padding: const EdgeInsets.only(bottom: 140),
                       child: SizedBox(
-                        height: _hourHeight * 24,
+                        height: _gridHeight(timedByDay),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -312,17 +321,20 @@ class _TaskAgendaViewState extends State<TaskAgendaView> {
     final colors = BrainColors.of(context);
     final l10n = AppLocalizations.of(context);
     final locale = l10n.localeName;
-    final isWeek = _span == _AgendaSpan.week;
-    final label = isWeek
-        ? DateFormat.yMMMM(locale).format(_rangeStart)
-        : DateFormat.yMMMMd(locale).format(_rangeStart);
+    final isDay = _span == _AgendaSpan.day;
+    final isMonth = _span == _AgendaSpan.month;
+    final label = isDay
+        ? DateFormat.yMMMMd(locale).format(_rangeStart)
+        : DateFormat.yMMMM(locale).format(_rangeStart);
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
       child: Row(
         children: [
           IconButton(
             onPressed: () => _move(-1),
-            tooltip: isWeek ? l10n.previousWeek : l10n.previousDay,
+            tooltip: isMonth
+                ? l10n.previousMonth
+                : (isDay ? l10n.previousDay : l10n.previousWeek),
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(minWidth: 30, minHeight: 30),
             iconSize: 20,
@@ -374,7 +386,7 @@ class _TaskAgendaViewState extends State<TaskAgendaView> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    isWeek ? l10n.agendaWeek : l10n.agendaDay,
+                    _spanLabel(l10n),
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
@@ -407,7 +419,9 @@ class _TaskAgendaViewState extends State<TaskAgendaView> {
           ),
           IconButton(
             onPressed: () => _move(1),
-            tooltip: isWeek ? l10n.nextWeek : l10n.nextDay,
+            tooltip: isMonth
+                ? l10n.nextMonth
+                : (isDay ? l10n.nextDay : l10n.nextWeek),
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(minWidth: 30, minHeight: 30),
             iconSize: 20,
@@ -518,38 +532,53 @@ class _TaskAgendaViewState extends State<TaskAgendaView> {
             SizedBox(
               width: dayWidth,
               height: _allDayRowHeight,
-              child: Container(
-                key: ValueKey(
-                  // ISO date keeps one interpolation and is unique per day.
-                  'agenda-all-day-${day.toIso8601String().substring(0, 10)}',
-                ),
-                margin: const EdgeInsets.all(1),
-                padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
-                decoration: BoxDecoration(
-                  color: colors.card.withValues(alpha: 0.7),
-                  borderRadius: BorderRadius.circular(4),
-                  border: Border.all(
-                    color: colors.border.withValues(alpha: 0.4),
+              child: GestureDetector(
+                onTapUp: (details) async {
+                  final action = await _showCellMenu(
+                    context,
+                    details.globalPosition,
+                  );
+                  if (action == 'create' && mounted) {
+                    widget.onCreateTaskAt(
+                      DateTime(day.year, day.month, day.day),
+                    );
+                  }
+                },
+                child: Container(
+                  key: ValueKey(
+                    // ISO date keeps one interpolation and is unique per day.
+                    'agenda-all-day-${day.toIso8601String().substring(0, 10)}',
                   ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (final task in (tasksByDay[day] ?? const <Task>[]).take(
-                      2,
-                    ))
-                      _buildAllDayTaskLine(context, task, colors),
-                    if ((tasksByDay[day]?.length ?? 0) > 2)
-                      Text(
-                        '+${tasksByDay[day]!.length - 2}',
-                        style: TextStyle(
-                          fontSize: 8,
-                          color: colors.textTertiary,
+                  margin: const EdgeInsets.all(1),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 2,
+                    vertical: 1,
+                  ),
+                  decoration: BoxDecoration(
+                    color: colors.card.withValues(alpha: 0.7),
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border.all(
+                      color: colors.border.withValues(alpha: 0.4),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (final task
+                          in (tasksByDay[day] ?? const <Task>[]).take(2))
+                        _buildAllDayTaskLine(context, task, colors),
+                      if ((tasksByDay[day]?.length ?? 0) > 2)
+                        Text(
+                          '+${tasksByDay[day]!.length - 2}',
+                          style: TextStyle(
+                            fontSize: 8,
+                            color: colors.textTertiary,
+                          ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -659,7 +688,7 @@ class _TaskAgendaViewState extends State<TaskAgendaView> {
     double dayWidth,
   ) {
     final colors = BrainColors.of(context);
-    final totalHeight = _hourHeight * 24;
+    final gridHeight = _gridHeight(tasksByDay);
     final now = DateTime.now();
     final todayIndex = days.indexWhere((day) => _isSameDay(day, now));
     final hasToday = todayIndex >= 0;
@@ -668,7 +697,7 @@ class _TaskAgendaViewState extends State<TaskAgendaView> {
 
     return SizedBox(
       width: dayWidth * days.length,
-      height: totalHeight,
+      height: gridHeight,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -677,7 +706,7 @@ class _TaskAgendaViewState extends State<TaskAgendaView> {
               for (final day in days)
                 _DayColumn(
                   width: dayWidth,
-                  height: totalHeight,
+                  height: gridHeight,
                   isToday: _isSameDay(day, now),
                   isWeekend: day.weekday >= DateTime.saturday,
                   color: colors.accent,
@@ -713,8 +742,15 @@ class _TaskAgendaViewState extends State<TaskAgendaView> {
             child: GestureDetector(
               key: const ValueKey('agenda-grid-tap'),
               behavior: HitTestBehavior.translucent,
-              onTapUp: (details) =>
-                  _createTaskAt(details.localPosition, days, dayWidth),
+              onTapUp: (details) async {
+                final action = await _showCellMenu(
+                  context,
+                  details.globalPosition,
+                );
+                if (action == 'create' && mounted) {
+                  _createTaskAt(details.localPosition, days, dayWidth);
+                }
+              },
             ),
           ),
           for (var index = 0; index < days.length; index++)
@@ -753,6 +789,36 @@ class _TaskAgendaViewState extends State<TaskAgendaView> {
     );
   }
 
+  String _spanLabel(AppLocalizations l10n) => switch (_span) {
+    _AgendaSpan.week => l10n.agendaWeek,
+    _AgendaSpan.day => l10n.agendaDay,
+    _AgendaSpan.month => l10n.agendaMonth,
+  };
+
+  Future<String?> _showCellMenu(
+    BuildContext context,
+    Offset globalPosition, {
+    bool includeOpenDay = false,
+  }) {
+    final l10n = AppLocalizations.of(context);
+    final size = MediaQuery.sizeOf(context);
+    final rect = RelativeRect.fromLTRB(
+      globalPosition.dx.clamp(0.0, size.width - 180),
+      globalPosition.dy.clamp(0.0, size.height - (includeOpenDay ? 100 : 56)),
+      globalPosition.dx,
+      globalPosition.dy,
+    );
+    return showMenu<String>(
+      context: context,
+      position: rect,
+      items: [
+        PopupMenuItem(value: 'create', child: Text(l10n.createTask)),
+        if (includeOpenDay)
+          PopupMenuItem(value: 'day', child: Text(l10n.agendaOpenDay)),
+      ],
+    );
+  }
+
   void _createTaskAt(Offset local, List<DateTime> days, double dayWidth) {
     final dayIndex = (local.dx / dayWidth).floor();
     if (dayIndex < 0 || dayIndex >= days.length) return;
@@ -783,6 +849,7 @@ class _TaskAgendaViewState extends State<TaskAgendaView> {
           child: _TimedTaskBlock(
             key: ValueKey('agenda-task-${block.task.id}'),
             task: block.task,
+            width: blockWidth - 2,
             color: _cardColor(context, block.task),
             height: _heightFor(block.task),
             durationHours: _durationOf(block.task),
@@ -949,11 +1016,29 @@ class _TaskAgendaViewState extends State<TaskAgendaView> {
                   );
                   return Expanded(
                     child: GestureDetector(
-                      onTap: () {
-                        widget.onDateChanged(
-                          DateTime(first.year, first.month, day),
+                      onTapUp: (details) async {
+                        final action = await _showCellMenu(
+                          context,
+                          details.globalPosition,
+                          includeOpenDay: true,
                         );
-                        setState(() => _span = _AgendaSpan.day);
+                        if (!mounted || action == null) return;
+                        final cellDate = DateTime(first.year, first.month, day);
+                        if (action == 'create') {
+                          // Month cells have no hour: end of day by default.
+                          widget.onCreateTaskAt(
+                            DateTime(
+                              cellDate.year,
+                              cellDate.month,
+                              cellDate.day,
+                              23,
+                              59,
+                            ),
+                          );
+                        } else if (action == 'day') {
+                          widget.onDateChanged(cellDate);
+                          setState(() => _span = _AgendaSpan.day);
+                        }
                       },
                       child: Container(
                         height: 96,
@@ -1181,6 +1266,7 @@ class _DayColumn extends StatelessWidget {
 
 class _TimedTaskBlock extends StatelessWidget {
   final Task task;
+  final double width;
   final Color color;
   final double height;
   final double durationHours;
@@ -1193,6 +1279,7 @@ class _TimedTaskBlock extends StatelessWidget {
   const _TimedTaskBlock({
     super.key,
     required this.task,
+    required this.width,
     required this.color,
     required this.height,
     required this.durationHours,
@@ -1210,122 +1297,116 @@ class _TimedTaskBlock extends StatelessWidget {
     final cancelled = task.status == TaskStatus.cancelled;
     final dimmed = done || cancelled;
     final due = task.dueDate;
-    final showTime = due != null && !task.isDateOnlyDue && height >= 38;
-    final showDescription = height >= 62 && task.description.trim().isNotEmpty;
+    final showTime =
+        due != null && !task.isDateOnlyDue && height >= 38 && width >= 60;
+    final horizontalPadding = width < 60 ? 2.0 : 5.0;
+    final showDescription =
+        height >= 62 && width >= 80 && task.description.trim().isNotEmpty;
 
     return SizedBox(
       height: height,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          Material(
-            color: Colors.transparent,
-            borderRadius: BorderRadius.circular(8),
-            clipBehavior: Clip.antiAlias,
-            child: Ink(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    color.withValues(alpha: dimmed ? 0.07 : 0.20),
-                    color.withValues(alpha: dimmed ? 0.035 : 0.09),
-                  ],
-                ),
-                border: Border.all(
-                  color: selected
-                      ? BrainColors.readableOn(color).withValues(alpha: 0.9)
-                      : color.withValues(alpha: dimmed ? 0.18 : 0.38),
-                  width: selected ? 1.6 : 1,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: color.withValues(alpha: 0.10),
-                    blurRadius: 7,
-                    offset: const Offset(0, 2),
+          Positioned.fill(
+            child: Material(
+              color: Colors.transparent,
+              borderRadius: BorderRadius.circular(8),
+              clipBehavior: Clip.antiAlias,
+              child: Ink(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      color.withValues(alpha: dimmed ? 0.07 : 0.20),
+                      color.withValues(alpha: dimmed ? 0.035 : 0.09),
+                    ],
                   ),
-                ],
-              ),
-              child: InkWell(
-                onTap: inSelectionMode ? onSelect : onOpen,
-                onLongPress: inSelectionMode ? onSelect : onPick,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Container(width: 3, color: color),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(5, 3, 5, 3),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              task.title,
-                              maxLines: height >= 52 ? 2 : 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 10.5,
-                                height: 1.15,
-                                fontWeight: FontWeight.w700,
-                                color: dimmed
-                                    ? colors.textTertiary
-                                    : colors.textPrimary,
-                                decoration: done
-                                    ? TextDecoration.lineThrough
-                                    : null,
-                              ),
-                            ),
-                            if (showTime)
-                              Padding(
-                                padding: const EdgeInsets.only(top: 2),
-                                child: Row(
-                                  children: [
-                                    Icon(
-                                      done
-                                          ? Icons.check_circle_rounded
-                                          : Icons.schedule_rounded,
-                                      size: 8,
-                                      color: done
-                                          ? colors.green
-                                          : colors.textSecondary,
-                                    ),
-                                    const SizedBox(width: 3),
-                                    Expanded(
-                                      child: Text(
-                                        _timeRange(due),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontSize: 8,
-                                          height: 1.1,
-                                          fontWeight: FontWeight.w500,
-                                          color: colors.textSecondary,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            if (showDescription) ...[
-                              const SizedBox(height: 3),
-                              Text(
-                                task.description.trim(),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 8.5,
-                                  height: 1.1,
-                                  color: colors.textSecondary,
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
+                  border: Border.all(
+                    color: selected
+                        ? BrainColors.readableOn(color).withValues(alpha: 0.9)
+                        : color.withValues(alpha: dimmed ? 0.18 : 0.38),
+                    width: selected ? 1.6 : 1,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: color.withValues(alpha: 0.10),
+                      blurRadius: 7,
+                      offset: const Offset(0, 2),
                     ),
                   ],
+                ),
+                child: InkWell(
+                  onTap: inSelectionMode ? onSelect : onOpen,
+                  onLongPress: inSelectionMode ? onSelect : onPick,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Container(width: 3, color: color),
+                      Expanded(
+                        child: Padding(
+                          padding: EdgeInsets.fromLTRB(
+                            horizontalPadding,
+                            3,
+                            horizontalPadding,
+                            3,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                task.title,
+                                maxLines: height >= 52 ? 2 : 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 10.5,
+                                  height: 1.15,
+                                  fontWeight: FontWeight.w700,
+                                  color: dimmed
+                                      ? colors.textTertiary
+                                      : colors.textPrimary,
+                                  decoration: done
+                                      ? TextDecoration.lineThrough
+                                      : null,
+                                ),
+                              ),
+                              if (showTime)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 2),
+                                  child: Text(
+                                    _timeRange(due),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 8,
+                                      height: 1.1,
+                                      fontWeight: FontWeight.w500,
+                                      color: colors.textSecondary,
+                                    ),
+                                  ),
+                                ),
+                              if (showDescription) ...[
+                                const SizedBox(height: 3),
+                                Text(
+                                  task.description.trim(),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 8.5,
+                                    height: 1.1,
+                                    color: colors.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

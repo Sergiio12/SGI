@@ -557,21 +557,24 @@ class _EventTypeConfigScreenState extends State<_EventTypeConfigScreen> {
                     children: [
                       Row(
                         children: [
-                          GestureDetector(
-                            onTap: _showMaterialIconPicker,
-                            child: Container(
-                              padding: const EdgeInsets.all(14),
-                              decoration: BoxDecoration(
-                                color: colors.surface,
-                                borderRadius: BorderRadius.circular(14),
-                                border: Border.all(color: colors.border),
-                              ),
-                              child: Icon(
-                                EventTypeConfig.iconForCodePoint(
-                                  _iconCodePoint,
+                          Tooltip(
+                            message: l10n.eventTypeChooseIcon,
+                            child: GestureDetector(
+                              onTap: _showMaterialIconPicker,
+                              child: Container(
+                                padding: const EdgeInsets.all(14),
+                                decoration: BoxDecoration(
+                                  color: colors.surface,
+                                  borderRadius: BorderRadius.circular(14),
+                                  border: Border.all(color: colors.border),
                                 ),
-                                size: 32,
-                                color: Color(_colorValue),
+                                child: Icon(
+                                  EventTypeConfig.iconForCodePoint(
+                                    _iconCodePoint,
+                                  ),
+                                  size: 32,
+                                  color: Color(_colorValue),
+                                ),
                               ),
                             ),
                           ),
@@ -660,34 +663,38 @@ class _EventTypeConfigScreenState extends State<_EventTypeConfigScreen> {
                   _settingRow(
                     icon: Icons.palette_outlined,
                     label: l10n.color,
-                    trailing: GestureDetector(
-                      onTap: () async {
-                        final color = await showDialog<int>(
-                          context: context,
-                          builder: (_) =>
-                              _ColorPickerDialog(initialColor: _colorValue),
-                        );
-                        if (color != null) setState(() => _colorValue = color);
-                      },
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 28,
-                            height: 28,
-                            decoration: BoxDecoration(
-                              color: Color(_colorValue),
-                              shape: BoxShape.circle,
-                              border: Border.all(color: colors.border),
+                    trailing: Tooltip(
+                      message: l10n.eventTypeChooseColor,
+                      child: GestureDetector(
+                        onTap: () async {
+                          final color = await showDialog<int>(
+                            context: context,
+                            builder: (_) =>
+                                _ColorPickerDialog(initialColor: _colorValue),
+                          );
+                          if (color != null)
+                            setState(() => _colorValue = color);
+                        },
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 28,
+                              height: 28,
+                              decoration: BoxDecoration(
+                                color: Color(_colorValue),
+                                shape: BoxShape.circle,
+                                border: Border.all(color: colors.border),
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: 8),
-                          Icon(
-                            Icons.chevron_right_rounded,
-                            size: 18,
-                            color: colors.textTertiary,
-                          ),
-                        ],
+                            const SizedBox(width: 8),
+                            Icon(
+                              Icons.chevron_right_rounded,
+                              size: 18,
+                              color: colors.textTertiary,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

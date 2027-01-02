@@ -206,8 +206,6 @@ class BehaviorPreferences {
   static const int maxToastDurationSeconds = 10;
 
   static const Map<String, String> defaultScreenDefaults = {
-    'tasks_view': 'agenda',
-    'tasks_sort': 'priority',
     'notes_view': 'grid',
     'notes_sort': 'updated',
     'projects_view': 'list',
@@ -222,8 +220,6 @@ class BehaviorPreferences {
   /// here so a preference can never be written with a value the screen that
   /// reads it would not understand.
   static const Map<String, List<String>> screenDefaultOptions = {
-    'tasks_view': ['list', 'agenda'],
-    'tasks_sort': ['priority', 'dueDate', 'title'],
     'notes_view': ['list', 'grid'],
     'notes_sort': ['updated', 'title'],
     'projects_view': ['list', 'board'],
@@ -2557,26 +2553,6 @@ class SettingsProvider extends ChangeNotifier
       } catch (_) {
         // A malformed value falls back to the current defaults.
       }
-    }
-    // Installs created before Agenda became the default still carry the old
-    // "list" or "board" value even if the user never changed it. Apply the new
-    // default once; after this marker the user's explicit choice is preserved.
-    const migrationKey = 'tasks_agenda_default_migrated_v1';
-    if (!_settings.getBool(migrationKey)) {
-      if (merged['tasks_view'] == 'list') {
-        merged['tasks_view'] = 'agenda';
-      }
-      unawaited(
-        _settings.setBool(migrationKey, true).catchError((_) {
-          // A full or read-only disk must not turn the migration marker into
-          // an unhandled startup error; the next load retries it.
-        }),
-      );
-    }
-    // The Board view no longer exists, so an old stored value falls back to
-    // Agenda even when the migration marker was already written.
-    if (merged['tasks_view'] == 'board') {
-      merged['tasks_view'] = 'agenda';
     }
     return merged;
   }

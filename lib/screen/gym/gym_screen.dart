@@ -29,6 +29,7 @@ import '../../widgets/collection_ui.dart';
 import '../../widgets/load_error_screen.dart';
 import '../../widgets/favorite_icon_button.dart';
 import '../../widgets/search_field.dart';
+import '../../widgets/app_chrome.dart';
 
 enum _GymView { training, progress }
 
@@ -51,6 +52,11 @@ class _GymScreenState extends State<GymScreen> {
   @override
   void initState() {
     super.initState();
+    AppNavigation.registerCreationAction(
+      'gym',
+      label: (l10n) => l10n.gymAdd,
+      action: () => _openForm(context, context.read<GymProvider>()),
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final provider = context.read<GymProvider>();
@@ -61,6 +67,7 @@ class _GymScreenState extends State<GymScreen> {
   @override
   void dispose() {
     _searchController.dispose();
+    AppNavigation.unregisterCreationAction('gym');
     super.dispose();
   }
 
@@ -218,12 +225,6 @@ class _GymScreenState extends State<GymScreen> {
               template: provider.mostRecentEntry,
             ),
           ),
-        CollectionToolbarButton(
-          icon: Icons.add_rounded,
-          label: l10n.gymAdd,
-          isActive: false,
-          onTap: () => _openForm(context, provider),
-        ),
       ],
       activeFilters: _buildFilterChips(context),
       onClearFilters: _clearFilters,

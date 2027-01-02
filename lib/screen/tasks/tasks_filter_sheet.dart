@@ -9,46 +9,6 @@ import '../../utils/format_prefs.dart';
 import '../../utils/status_helpers.dart';
 import '../../widgets/collection_filter_sheet.dart';
 
-enum TaskSortOption { priority, dueDate, createdAt, title }
-
-class FilterSheetResult {
-  final Set<TaskPriority> selectedPriorities;
-  final TaskStatus? selectedStatus;
-  final DateTimeRange? dueDateRange;
-  final DateTimeRange? createdDateRange;
-  final bool onlyWithDescription;
-  final bool onlyWithProject;
-  final bool onlyFavorites;
-  final TaskSortOption sortOption;
-  final bool clearAll;
-
-  const FilterSheetResult({
-    required this.selectedPriorities,
-    required this.selectedStatus,
-    required this.dueDateRange,
-    required this.createdDateRange,
-    required this.onlyWithDescription,
-    required this.onlyWithProject,
-    required this.onlyFavorites,
-    required this.sortOption,
-    this.clearAll = false,
-  });
-}
-
-String sortOptionLabel(TaskSortOption option, BuildContext context) {
-  final l10n = AppLocalizations.of(context);
-  switch (option) {
-    case TaskSortOption.priority:
-      return l10n.sortPriority;
-    case TaskSortOption.dueDate:
-      return l10n.sortDueDate;
-    case TaskSortOption.createdAt:
-      return l10n.sortCreatedAt;
-    case TaskSortOption.title:
-      return l10n.sortTitle;
-  }
-}
-
 /// Whether [date] falls inside [range], comparing whole calendar days.
 /// A missing range filters nothing; a missing date never matches a range.
 bool matchesDateRange(DateTime? date, DateTimeRange? range) {
@@ -62,6 +22,28 @@ String dateRangeLabel(DateTimeRange range) =>
     '${FormatPrefs.formatDate(range.start)} – '
     '${FormatPrefs.formatDate(range.end)}';
 
+class FilterSheetResult {
+  final Set<TaskPriority> selectedPriorities;
+  final TaskStatus? selectedStatus;
+  final DateTimeRange? dueDateRange;
+  final DateTimeRange? createdDateRange;
+  final bool onlyWithDescription;
+  final bool onlyWithProject;
+  final bool onlyFavorites;
+  final bool clearAll;
+
+  const FilterSheetResult({
+    required this.selectedPriorities,
+    required this.selectedStatus,
+    required this.dueDateRange,
+    required this.createdDateRange,
+    required this.onlyWithDescription,
+    required this.onlyWithProject,
+    required this.onlyFavorites,
+    this.clearAll = false,
+  });
+}
+
 Future<FilterSheetResult?> showTaskFilterSheet(
   BuildContext context, {
   required Set<TaskPriority> initialPriorities,
@@ -71,7 +53,6 @@ Future<FilterSheetResult?> showTaskFilterSheet(
   required bool initialDescription,
   required bool initialProject,
   required bool initialFavorites,
-  required TaskSortOption initialSort,
 }) async {
   final selectedPriorities = initialPriorities.toSet();
   var selectedStatus = initialStatus;
@@ -80,7 +61,6 @@ Future<FilterSheetResult?> showTaskFilterSheet(
   var onlyWithDescription = initialDescription;
   var onlyWithProject = initialProject;
   var onlyFavorites = initialFavorites;
-  var sortOption = initialSort;
 
   final action = await showCollectionFilterSheet(
     context,
@@ -188,23 +168,6 @@ Future<FilterSheetResult?> showTaskFilterSheet(
               ],
             ),
           ),
-          CollectionFilterSection(
-            icon: Icons.sort_rounded,
-            title: l10n.sortBy,
-            child: Wrap(
-              spacing: 7,
-              runSpacing: 7,
-              children: [
-                for (final option in TaskSortOption.values)
-                  CollectionFilterOptionChip(
-                    label: sortOptionLabel(option, context),
-                    color: colors.accent,
-                    selected: sortOption == option,
-                    onTap: () => setModalState(() => sortOption = option),
-                  ),
-              ],
-            ),
-          ),
         ],
       );
     },
@@ -220,7 +183,6 @@ Future<FilterSheetResult?> showTaskFilterSheet(
       onlyWithDescription: false,
       onlyWithProject: false,
       onlyFavorites: false,
-      sortOption: TaskSortOption.priority,
       clearAll: true,
     );
   }
@@ -233,7 +195,6 @@ Future<FilterSheetResult?> showTaskFilterSheet(
     onlyWithDescription: onlyWithDescription,
     onlyWithProject: onlyWithProject,
     onlyFavorites: onlyFavorites,
-    sortOption: sortOption,
   );
 }
 

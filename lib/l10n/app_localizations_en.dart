@@ -1808,10 +1808,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Write it naturally: “Call the manager tomorrow at 6:30pm #work !high @launch”';
 
   @override
-  String get quickCaptureMenuHint =>
-      'Capture in one line, or choose where it goes.';
-
-  @override
   String get appearanceThemeLightSubtitle => 'Light background, dark text';
 
   @override
@@ -5178,9 +5174,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rescheduleTask => 'Reschedule task';
 
   @override
-  String get dragTaskHint => 'Drag this task to My Day or a time block';
-
-  @override
   String get projectTemplateSectionTitle => 'Use a project template';
 
   @override
@@ -5360,12 +5353,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agendaView => 'Agenda view';
-
-  @override
-  String get tasksListView => 'List';
-
-  @override
-  String get tasksAgendaView => 'Agenda';
 
   @override
   String settingsSeconds(int seconds) {
@@ -6382,6 +6369,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agendaMonth => 'Month';
+
+  @override
+  String get agendaOpenDay => 'View day';
 
   @override
   String get previousWeek => 'Previous week';
@@ -7826,4 +7816,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get licensesFooterNote =>
       'Texts are loaded from the app, offline. SGI\'s own license is under “View full license”.';
+
+  @override
+  String get calendarFullScreen => 'Full screen';
+
+  @override
+  String get calendarExitFullScreen => 'Exit full screen';
 }

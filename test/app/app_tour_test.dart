@@ -16,11 +16,9 @@ import 'package:second_brain/models/task.dart';
 import 'package:second_brain/providers/tags_provider.dart';
 import 'package:second_brain/providers/tasks_provider.dart';
 import 'package:second_brain/screen/calendar/calendar_screen.dart';
-import 'package:second_brain/features/finance/presentation/widgets/transaction_dialog.dart';
 import 'package:second_brain/screen/help/help_screen.dart';
 import 'package:second_brain/screen/home_screen.dart';
 import 'package:second_brain/screen/settings/settings_screen.dart';
-import 'package:second_brain/screen/trips/trip_form_sheet.dart';
 import 'package:second_brain/services/security/secure_data_cipher.dart';
 import 'package:second_brain/services/security/secure_screen_service.dart';
 import 'package:second_brain/services/storage/backup/backup_manager.dart';
@@ -29,7 +27,6 @@ import 'package:second_brain/services/storage/file_storage_service.dart';
 import 'package:second_brain/utils/notification_service_v2.dart';
 import 'package:second_brain/widgets/navigation_sidebar.dart';
 import 'package:second_brain/widgets/search_field.dart';
-import 'package:second_brain/widgets/quick_capture_sheet.dart';
 
 import '../helpers/memory_secure_value_store.dart';
 
@@ -128,9 +125,6 @@ Future<void> withAppTour(
 Finder _mainFab() => find.byWidgetPredicate(
   (widget) => widget is FloatingActionButton && widget.tooltip != null,
 );
-
-Finder _captureAction(String type) =>
-    find.byKey(ValueKey('quick-capture-$type'));
 
 Finder _appBarIcon(IconData icon) =>
     find.descendant(of: find.byType(AppBar), matching: find.byIcon(icon));
@@ -261,24 +255,6 @@ void main() {
     await pumpSteps(tester, steps: 6);
   }
 
-  /// Opens the quick capture menu and waits for its destinations to settle.
-  Future<void> openQuickCaptureMenu(WidgetTester tester) async {
-    await tester.tap(_mainFab());
-    final opened = await settleDisk(
-      tester,
-      () => _captureAction('task').evaluate().isNotEmpty,
-    );
-    expect(opened, isTrue, reason: 'The quick capture menu did not open');
-    await pumpSteps(tester, steps: 6);
-  }
-
-  /// Pops whatever dialog or route is on top and lets the transition land.
-  Future<void> closeTop(WidgetTester tester) async {
-    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
-    navigator.pop();
-    await pumpSteps(tester, steps: 12);
-  }
-
   testWidgets('the app boots to the home screen', (tester) async {
     await withAppTour(tester, () async {
       await bootHome(tester);
@@ -372,125 +348,115 @@ void main() {
     });
   }, timeout: const Timeout(Duration(minutes: 3)));
 
-  testWidgets('quick capture creates a task', (tester) async {
+  /// Pops whatever dialog or route is on top and lets the transition land.
+  Future<void> closeTop(WidgetTester tester) async {
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    navigator.pop();
+    await pumpSteps(tester, steps: 12);
+  }
+
+  Future<void> openTabByIcon(WidgetTester tester, IconData icon) async {
+    final sidebar = find.byType(NavigationSidebar);
+    final destination = find.descendant(
+      of: sidebar,
+      matching: find.byIcon(icon),
+    );
+    await tester.ensureVisible(destination.last);
+    await pumpSteps(tester, steps: 4);
+    await tester.tap(destination.last);
+    await pumpSteps(tester, steps: 12);
+  }
+
+  testWidgets('the floating + creates a task on the tasks screen', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await withAppTour(tester, () async {
       await bootHome(tester);
-      await openQuickCaptureMenu(tester);
+      await openTabByIcon(tester, Icons.checklist_rounded);
 
-      await tester.tap(_captureAction('task'));
-      final sheet = find.byType(QuickCaptureSheet);
-      final sheetShown = await settleDisk(
+      final context = tester.element(find.byType(HomeScreen));
+      final l10n = AppLocalizations.of(context);
+      await tester.tap(find.byTooltip(l10n.createTask));
+      final sheet = await settleDisk(
         tester,
-        () => sheet.evaluate().isNotEmpty,
+        () => find.widgetWithText(TextField, l10n.createTask)
+            .evaluate()
+            .isNotEmpty,
       );
-      expect(sheetShown, isTrue, reason: 'The quick task sheet did not open');
-      await pumpSteps(tester);
+      expect(sheet, isTrue, reason: 'The task creation sheet did not open');
+      await pumpSteps(tester, steps: 6);
 
       await tester.enterText(
-        find.descendant(of: sheet, matching: find.byType(TextField)),
-        'Comprar leche mañana !alta #casa',
+        find.widgetWithText(TextField, l10n.createTask),
+        'Comprar leche',
       );
       await tester.pump();
-      await tester.tap(
-        find.descendant(of: sheet, matching: find.byType(FilledButton)),
-      );
+
+
+      await tester.tap(find.widgetWithText(FilledButton, l10n.createTask));
+
+      await pumpSteps(tester, steps: 10);
+
 
       final created = await settleDisk(tester, () {
-        if (sheet.evaluate().isNotEmpty) return false;
-        final tasks = tester
-            .element(find.byType(HomeScreen))
-            .read<TasksProvider>()
-            .tasks;
+        final tasks = Provider.of<TasksProvider>(
+          tester.element(find.byType(HomeScreen)),
+          listen: false,
+        ).tasks;
         return tasks.any((task) => task.title == 'Comprar leche');
       });
-
       expect(
         created,
         isTrue,
         reason: 'The task never reached the provider after saving',
       );
-      final saved = tester
-          .element(find.byType(HomeScreen))
-          .read<TasksProvider>()
-          .tasks
-          .firstWhere((task) => task.title == 'Comprar leche');
-      expect(saved.priority, TaskPriority.high);
-      final casa = tester
-          .element(find.byType(HomeScreen))
-          .read<TagsProvider>()
-          .tags
-          .firstWhere((tag) => tag.name == 'casa');
-      expect(casa.type, TagType.task);
-      expect(saved.tags, contains(casa.id));
-      expect(saved.dueDate, isNotNull);
-      expect(saved.isDateOnlyDue, isTrue);
-
-      // Let any toast raised by the save play out so it cannot cover the
-      // screen for the next interaction.
       await tester.pump(const Duration(seconds: 5));
-      await tester.pump(const Duration(seconds: 1));
       await pumpSteps(tester);
     });
   }, timeout: const Timeout(Duration(minutes: 3)));
 
-  testWidgets('every quick capture destination opens', (tester) async {
+  testWidgets('the floating + adapts to the active module', (tester) async {
+    tester.view.physicalSize = const Size(1200, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await withAppTour(tester, () async {
       await bootHome(tester);
+      // Visiting the calendar starts a holiday lookup; its pooled HTTP
+      // connection would otherwise leave an idle timer after the test.
+      final settings = Provider.of<SettingsProvider>(
+        tester.element(find.byType(HomeScreen)),
+        listen: false,
+      );
+      await settings.setShowHolidays(false);
+      await pumpSteps(tester, steps: 2);
+      final l10n = AppLocalizations.of(tester.element(find.byType(HomeScreen)));
 
-      Future<void> visitCapture(
-        String type,
-        Finder Function() opened, {
-        required String name,
-      }) async {
-        await openQuickCaptureMenu(tester);
-        await tester.tap(_captureAction(type));
-        final appeared = await settleDisk(
-          tester,
-          () => opened().evaluate().isNotEmpty,
+      // Dashboard has no creation action of its own.
+      expect(_mainFab(), findsNothing);
+
+      final cases = <IconData, String>{
+        Icons.checklist_rounded: l10n.createTask,
+        Icons.sticky_note_2_outlined: l10n.createNote,
+        Icons.folder_open_outlined: l10n.createProject,
+        Icons.track_changes_outlined: l10n.createGoal,
+      };
+      for (final entry in cases.entries) {
+        await openTabByIcon(tester, entry.key);
+        expect(
+          find.byTooltip(entry.value),
+          findsOneWidget,
+          reason: 'No contextual + for ${entry.value}',
         );
-        expect(appeared, isTrue, reason: 'The $name destination never opened');
-        await pumpSteps(tester);
-        await closeTop(tester);
       }
 
-      await visitCapture(
-        'note',
-        () => find.byKey(const ValueKey('quick-create-sheet')),
-        name: 'note',
-      );
-      await visitCapture(
-        'task',
-        () => find.byType(QuickCaptureSheet),
-        name: 'task',
-      );
-      await visitCapture(
-        'project',
-        () => find.byKey(const ValueKey('quick-create-sheet')),
-        name: 'project',
-      );
-      await visitCapture(
-        'goal',
-        () => find.byKey(const ValueKey('quick-create-sheet')),
-        name: 'goal',
-      );
-      await visitCapture(
-        'diary',
-        () => find.byKey(const ValueKey('quick-create-sheet')),
-        name: 'diary',
-      );
-      await visitCapture(
-        'finance',
-        () => find.byType(TransactionDialog),
-        name: 'finance',
-      );
-      await visitCapture(
-        'trip',
-        () => find.byType(TripFormSheet),
-        name: 'trip',
-      );
+      // Calendar owns its own day creation action.
+      await openTabByIcon(tester, Icons.calendar_month_rounded);
+      expect(_mainFab(), findsNothing);
     });
-  }, timeout: const Timeout(Duration(minutes: 5)));
-
+  }, timeout: const Timeout(Duration(minutes: 3)));
   testWidgets('help opens the help center', (tester) async {
     await withAppTour(tester, () async {
       await bootHome(tester);

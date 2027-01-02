@@ -76,7 +76,13 @@ void main() {
     await tester.pumpAndSettle();
 
     final now = DateTime.now();
-    await tester.tap(find.text('${now.day}'));
+    await tester.tap(
+      find.byKey(
+        ValueKey(
+          'calendar-day-number-${now.toIso8601String().substring(0, 10)}',
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
 
     final addButton = find.text('Añadir');

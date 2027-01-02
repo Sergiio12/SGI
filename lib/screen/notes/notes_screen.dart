@@ -34,6 +34,7 @@ import '../../models/tag.dart';
 import '../../widgets/load_error_screen.dart';
 import '../../widgets/search_field.dart';
 import '../../widgets/selection_header.dart';
+import '../../widgets/app_chrome.dart';
 
 class NotesScreen extends StatefulWidget {
   const NotesScreen({super.key});
@@ -138,6 +139,11 @@ class _NotesScreenState extends State<NotesScreen> {
   void initState() {
     super.initState();
     final settings = context.read<SettingsProvider>();
+    AppNavigation.registerCreationAction(
+      'notes',
+      label: (l10n) => l10n.createNote,
+      action: () => Navigator.pushNamed(context, '/note'),
+    );
     _weekStart = settings.weekStart;
     _isGridView = settings.screenDefault('notes_view') == 'grid';
     _sortOption = settings.screenDefault('notes_sort') == 'title'
@@ -149,6 +155,7 @@ class _NotesScreenState extends State<NotesScreen> {
   void dispose() {
     _searchDebouncer.dispose();
     _searchController.dispose();
+    AppNavigation.unregisterCreationAction('notes');
     super.dispose();
   }
 
@@ -782,12 +789,6 @@ class _NotesScreenState extends State<NotesScreen> {
           isActive: activeFilters > 0,
           badgeCount: activeFilters,
           onTap: () => _showFilterSheet(context),
-        ),
-        CollectionToolbarButton(
-          icon: Icons.add_rounded,
-          label: l10n.createNote,
-          isActive: false,
-          onTap: () => Navigator.pushNamed(context, '/note'),
         ),
       ],
       activeFilters: _buildFilterChips(context),

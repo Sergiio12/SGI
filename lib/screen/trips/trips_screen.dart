@@ -65,6 +65,11 @@ class _TripsScreenState extends State<TripsScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
+    AppNavigation.registerCreationAction(
+      'trips',
+      label: (l10n) => l10n.createTrip,
+      action: () => _createTrip(context),
+    );
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => context.read<TripsProvider>().loadTrips(),
     );
@@ -74,6 +79,7 @@ class _TripsScreenState extends State<TripsScreen>
   void dispose() {
     _searchController.dispose();
     _tabController.dispose();
+    AppNavigation.unregisterCreationAction('trips');
     super.dispose();
   }
 
@@ -432,12 +438,6 @@ class _TripsScreenState extends State<TripsScreen>
           isActive: _activeFilterCount() > 0,
           badgeCount: _activeFilterCount(),
           onTap: _showFilters,
-        ),
-        CollectionToolbarButton(
-          icon: Icons.add_rounded,
-          label: l10n.createTrip,
-          isActive: false,
-          onTap: () => _createTrip(context),
         ),
       ],
       activeFilters: _buildFilterChips(context),

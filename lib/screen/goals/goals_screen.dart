@@ -34,6 +34,7 @@ import '../../widgets/load_error_screen.dart';
 import '../../widgets/pagination_bar.dart';
 import '../../widgets/search_field.dart';
 import 'widgets/goals_overview.dart';
+import '../../widgets/app_chrome.dart';
 
 enum _GoalSortBy { updatedAt, title, progress, target }
 
@@ -67,6 +68,11 @@ class _GoalsScreenState extends State<GoalsScreen> {
   @override
   void initState() {
     super.initState();
+    AppNavigation.registerCreationAction(
+      'goals',
+      label: (l10n) => l10n.createGoal,
+      action: () => Navigator.pushNamed(context, '/goal'),
+    );
     final settings = context.read<SettingsProvider>();
     _sortBy = settings.screenDefault('goals_sort') == 'title'
         ? _GoalSortBy.title
@@ -86,6 +92,7 @@ class _GoalsScreenState extends State<GoalsScreen> {
   void dispose() {
     _searchDebounce?.cancel();
     _searchController.dispose();
+    AppNavigation.unregisterCreationAction('goals');
     super.dispose();
   }
 
@@ -781,12 +788,6 @@ class _GoalsScreenState extends State<GoalsScreen> {
           isActive: _activeFilterCount() > 0,
           badgeCount: _activeFilterCount(),
           onTap: _showAdvancedFilters,
-        ),
-        CollectionToolbarButton(
-          icon: Icons.add_rounded,
-          label: l10n.createGoal,
-          isActive: false,
-          onTap: () => Navigator.pushNamed(context, '/goal'),
         ),
       ],
       activeFilters: _buildFilterChips(context),

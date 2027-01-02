@@ -49,6 +49,11 @@ class _GamesScreenState extends State<GamesScreen> {
   @override
   void initState() {
     super.initState();
+    AppNavigation.registerCreationAction(
+      'games',
+      label: (l10n) => l10n.addGameItem,
+      action: () => _addItem(context),
+    );
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => context.read<GameProvider>().loadItems(),
     );
@@ -57,6 +62,7 @@ class _GamesScreenState extends State<GamesScreen> {
   @override
   void dispose() {
     _searchController.dispose();
+    AppNavigation.unregisterCreationAction('games');
     super.dispose();
   }
 
@@ -535,12 +541,6 @@ class _GamesScreenState extends State<GamesScreen> {
           isActive: _activeFilterCount() > 0,
           badgeCount: _activeFilterCount(),
           onTap: () => _showFilters(provider),
-        ),
-        CollectionToolbarButton(
-          icon: Icons.add_rounded,
-          label: l10n.addGameItem,
-          isActive: false,
-          onTap: () => _addItem(context),
         ),
       ],
       activeFilters: _buildFilterChips(context),

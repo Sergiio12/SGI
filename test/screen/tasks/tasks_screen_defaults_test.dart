@@ -11,6 +11,7 @@ import 'package:second_brain/providers/projects_provider.dart';
 import 'package:second_brain/providers/settings_provider.dart';
 import 'package:second_brain/providers/tasks_provider.dart';
 import 'package:second_brain/screen/tasks/tasks_screen.dart';
+import 'package:second_brain/widgets/app_chrome.dart';
 import '../../helpers/in_memory_settings_storage.dart';
 import '../../helpers/memory_secure_value_store.dart';
 import '../../helpers/mock_storage_service.dart';
@@ -101,6 +102,9 @@ void main() {
 
     expect(find.byKey(const ValueKey('tasks-agenda')), findsOneWidget);
     expect(find.text('Default agenda task'), findsOneWidget);
+    expect(find.text('Lista'), findsNothing);
+    expect(find.text('Agenda'), findsNothing);
+    expect(AppNavigation.creationActionFor('tasks'), isNotNull);
 
     await cleanup(tester);
   });
@@ -116,7 +120,6 @@ void main() {
     await buildProviders([
       _task('t1', 'Alpha', dueDate: DateTime(now.year, now.month, now.day, 9)),
     ]);
-    await settings.setScreenDefault('tasks_view', 'agenda');
 
     await pumpTasks(tester);
 
@@ -128,29 +131,4 @@ void main() {
     await cleanup(tester);
   });
 
-  testWidgets('tasks open with the default sort preference applied', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(1080, 3000);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-
-    await buildProviders([
-      _task('t1', 'Charlie', priority: TaskPriority.high),
-      _task('t2', 'Alpha', priority: TaskPriority.low),
-      _task('t3', 'Bravo', priority: TaskPriority.medium),
-    ]);
-    await settings.setScreenDefault('tasks_view', 'list');
-    await settings.setScreenDefault('tasks_sort', 'title');
-
-    await pumpTasks(tester);
-
-    final alpha = tester.getTopLeft(find.text('Alpha'));
-    final bravo = tester.getTopLeft(find.text('Bravo'));
-    final charlie = tester.getTopLeft(find.text('Charlie'));
-    expect(alpha.dy, lessThan(bravo.dy));
-    expect(bravo.dy, lessThan(charlie.dy));
-
-    await cleanup(tester);
-  });
 }

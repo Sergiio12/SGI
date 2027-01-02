@@ -35,6 +35,7 @@ import '../../widgets/skeleton_card.dart';
 import '../../widgets/load_error_screen.dart';
 import '../../widgets/search_field.dart';
 import 'widgets/projects_overview.dart';
+import '../../widgets/app_chrome.dart';
 
 enum _ProjectSortBy { updatedAt, title, deadline, progress, priority }
 
@@ -73,6 +74,11 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
   void initState() {
     super.initState();
     _carouselController = PageController(viewportFraction: 0.84);
+    AppNavigation.registerCreationAction(
+      'projects',
+      label: (l10n) => l10n.createProject,
+      action: () => Navigator.pushNamed(context, '/project'),
+    );
     _settings = context.read<SettingsProvider>();
     _lastSettingsView = _settings.screenDefault('projects_view');
     _lastSettingsSort = _settings.screenDefault('projects_sort');
@@ -116,6 +122,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
     _searchDebounce?.cancel();
     _searchController.dispose();
     _carouselController.dispose();
+    AppNavigation.unregisterCreationAction('projects');
     super.dispose();
   }
 
@@ -235,12 +242,6 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
           isActive: _activeFilterCount() > 0,
           badgeCount: _activeFilterCount(),
           onTap: _showAdvancedFilters,
-        ),
-        CollectionToolbarButton(
-          icon: Icons.add_rounded,
-          label: l10n.createProject,
-          isActive: false,
-          onTap: () => Navigator.pushNamed(context, '/project'),
         ),
       ],
       activeFilters: _buildFilterChips(context),

@@ -1810,9 +1810,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Escríbelo natural: «Llamar al gestor mañana a las 18:30 #trabajo !alta @lanzamiento»';
 
   @override
-  String get quickCaptureMenuHint => 'Captura en una línea o elige dónde va.';
-
-  @override
   String get appearanceThemeLightSubtitle => 'Fondo claro, texto oscuro';
 
   @override
@@ -5200,10 +5197,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get rescheduleTask => 'Reprogramar tarea';
 
   @override
-  String get dragTaskHint =>
-      'Arrastra esta tarea a Mi día o a un bloque horario';
-
-  @override
   String get projectTemplateSectionTitle => 'Usar una plantilla de proyecto';
 
   @override
@@ -5386,12 +5379,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get agendaView => 'Vista de agenda';
-
-  @override
-  String get tasksListView => 'Lista';
-
-  @override
-  String get tasksAgendaView => 'Agenda';
 
   @override
   String settingsSeconds(int seconds) {
@@ -6421,6 +6408,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get agendaMonth => 'Mes';
+
+  @override
+  String get agendaOpenDay => 'Ver día';
 
   @override
   String get previousWeek => 'Semana anterior';
@@ -7882,4 +7872,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get licensesFooterNote =>
       'Los textos se cargan desde la app, sin conexión. La licencia propia de SGI está en «Ver licencia completa».';
+
+  @override
+  String get calendarFullScreen => 'Pantalla completa';
+
+  @override
+  String get calendarExitFullScreen => 'Salir de pantalla completa';
 }

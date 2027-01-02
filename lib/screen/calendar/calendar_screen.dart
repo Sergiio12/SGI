@@ -1416,6 +1416,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   final compactCell = constraints.maxHeight < 68;
                   final dayNumber = Text(
                     '${date.day}',
+                    key: ValueKey(
+                      'calendar-day-number-${date.toIso8601String().substring(0, 10)}',
+                    ),
                     style: TextStyle(
                       fontSize: isToday ? 15 : 13,
                       fontWeight: isSelected || isToday
@@ -2049,24 +2052,29 @@ class _CalendarScreenState extends State<CalendarScreen> {
             Material(
               color: Colors.transparent,
               borderRadius: BorderRadius.circular(BrainRadius.md),
-              child: InkWell(
-                key: const ValueKey('calendar-day-fullscreen-toggle'),
-                onTap: () {
-                  setState(() => _daySheetFullScreen = !fullScreen);
-                },
-                borderRadius: BorderRadius.circular(BrainRadius.md),
-                child: Container(
-                  width: 40,
-                  height: 40,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(BrainRadius.md),
-                    border: Border.all(color: BrainColors.of(context).border),
-                  ),
-                  child: Icon(
-                    fullScreen ? Icons.fullscreen_exit : Icons.fullscreen,
-                    size: 21,
-                    color: colors.textPrimary,
+              child: Tooltip(
+                message: fullScreen
+                    ? l10n.calendarExitFullScreen
+                    : l10n.calendarFullScreen,
+                child: InkWell(
+                  key: const ValueKey('calendar-day-fullscreen-toggle'),
+                  onTap: () {
+                    setState(() => _daySheetFullScreen = !fullScreen);
+                  },
+                  borderRadius: BorderRadius.circular(BrainRadius.md),
+                  child: Container(
+                    width: 40,
+                    height: 40,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(BrainRadius.md),
+                      border: Border.all(color: BrainColors.of(context).border),
+                    ),
+                    child: Icon(
+                      fullScreen ? Icons.fullscreen_exit : Icons.fullscreen,
+                      size: 21,
+                      color: colors.textPrimary,
+                    ),
                   ),
                 ),
               ),
